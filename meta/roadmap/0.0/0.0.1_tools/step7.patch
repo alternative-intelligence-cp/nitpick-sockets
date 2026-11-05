@@ -92,7 +92,7 @@ index acb3d2c..bee273d 100644
  ---
  
 diff --git a/meta/research/CURRENCY.md b/meta/research/CURRENCY.md
-index 079f691..8bf1f2d 100644
+index 079f691..a6d6c45 100644
 --- a/meta/research/CURRENCY.md
 +++ b/meta/research/CURRENCY.md
 @@ -14,7 +14,7 @@ are never rows here; they are read in the compiler's tree at the pinned commit.
@@ -104,46 +104,50 @@ index 079f691..8bf1f2d 100644
  | The kernel feature floor (`COMPAT.md` W-3) | `accept4` 2.6.28, `SOCK_NONBLOCK`/`SOCK_CLOEXEC` 2.6.27, `MSG_CMSG_CLOEXEC` 2.6.23, `SO_REUSEPORT` 3.9; the floor Linux 3.9 | not yet — cycle 0.2.0, before it starts | man-pages at a named release | `SK-003`, `SK-007` |
  | `net.core.somaxconn`'s default (`SOCKET_MODEL.md` K-16) | 4096 "since Linux 5.4" | not yet — cycle 0.2.3, which writes `listen` and its note | the kernel's documentation at a named release | none; K-16 states it |
  | `SCM_MAX_FD` (`ANCILLARY_MODEL.md` N-5) | 253 | not yet — cycle 0.5, which writes the descriptor-passing path | the kernel's source at a named release | none; N-5 states it |
-@@ -62,7 +62,8 @@ workbench plan skill's note of 2026-10-16). What each digest found, and where ea
+@@ -62,7 +62,9 @@ workbench plan skill's note of 2026-10-16). What each digest found, and where ea
    octet's leading zero read as octal (CVE-2021-29921, -29922 and -29923) is held by `ADDRESS_MODEL.md` A-19 and
    `SK-036`'s dated note; `::` and group counting by A-20 and A-22, with `TESTING.md` V-9's fixed cases; an overlong
    `sun_path` by A-13. Initialisation on the IPv4-in-IPv6 path asked the language, and probe 15 answers its direct read:
 -  refused, `NITPICK-ASSIGN-001` (A-22's dated note). The `cmsghdr` walk's arithmetic, its final empty header and its
-+  refused, `NITPICK-ASSIGN-001` (A-22's dated note); its `$$m` face stays open until a re-pin carries the compiler's
-+  DEF-345 fix (probe 15b, A-22's second dated note). The `cmsghdr` walk's arithmetic, its final empty header and its
++  refused, `NITPICK-ASSIGN-001` (A-22's dated note), which closes D3 for that read, not for every road to it (A-22's
++  second dated note names the roads); its `$$m` face stays open until a re-pin carries the compiler's DEF-345 fix
++  (probe 15b, the same note). The `cmsghdr` walk's arithmetic, its final empty header and its
    tail padding, which no rule held, are `ANCILLARY_MODEL.md` N-19, with V-12's fixed cases, and the `uint64`
    subtraction N-19 relies on traps as `IntOverflow` (cycle 0.0.0's §1.4, the gate's P1'). The credential defects are
    held by N-13 … N-17.
 diff --git a/meta/roadmap/0.0/0.0.0.md b/meta/roadmap/0.0/0.0.0.md
-index 0e8ebbe..a817b3b 100644
+index 0e8ebbe..f13d1b5 100644
 --- a/meta/roadmap/0.0/0.0.0.md
 +++ b/meta/roadmap/0.0/0.0.0.md
-@@ -627,6 +627,10 @@ so. **The other branches**, had a read compiled: one that saw zero would close D
+@@ -627,6 +627,11 @@ so. **The other branches**, had a read compiled: one that saw zero would close D
  path", with a test row under `TESTING.md` V-9. A block 2 that shows either is a difference, and a stop for the
  libraries' seat, which re-cuts the note.
  
 +*(@@DATE@@, cycle 0.0.1: withdrawn in part — each read is `NITPICK-ASSIGN-001`, as this says, so D3 is closed for a
-+direct read; a result handed on as `$$m` to a callee that writes part of it is not, and D3 stays open for that handoff
-+until a re-pin carries the compiler's DEF-345 fix (probe 15b, `ADDRESS_MODEL.md` A-22's second dated note).)*
++direct read, not for every road to it (`ADDRESS_MODEL.md` A-22's second dated note names the roads); a result handed
++on as `$$m` to a callee that writes part of it is not, and D3 stays open for that handoff until a re-pin carries the
++compiler's DEF-345 fix (probe 15b, the same note).)*
 +
  ```bash
  # block 2
  . "$REPO/meta/roadmap/0.0/tools/env.sh"
-@@ -923,6 +927,13 @@ The run's blocks re-measure every row; a row that differs is a stop.
+@@ -923,6 +928,15 @@ The run's blocks re-measure every row; a row that differs is a stop.
  | 15 | an array element read before it is written | REFUSED `NITPICK-ASSIGN-001` at 20:16 and 21:18 | a local `uint8[16]` and a struct's `uint8[108]` field, each read unassigned | A-22's dated note: the research gate's D3 closed by the language |
  | §1.4 | a `uint64` subtraction below zero (the gate's P1') | ACCEPTED exit 93 | `payload_len(15u64)` traps as `IntOverflow`, the `failsafe`'s 93; a wrap would exit 11 | N-19's order of checks holds |
  
-+*(@@DATE@@, cycle 0.0.1: two rows are corrected in part. Row 02's "A-4 holds" holds for `sockaddr_in` and
++*(@@DATE@@, cycle 0.0.1: three rows are corrected in part. Row 02's "A-4 holds" holds for `sockaddr_in` and
 +`sockaddr_in6`: probe 02 sizes `sockaddr_storage`'s 128 by `#size_of` alone, and `sockaddr_un`'s 110 the same way,
 +its round trip being the 8 bytes of an autobound abstract name; probe 16, cycle 0.0.1's, round-trips
-+`sockaddr_storage`, and no probe yet `sockaddr_un` at its 110 (`ADDRESS_MODEL.md` A-4's dated note). Row 15's
-+consequence holds for a direct read: the research gate's D3 stays open for the `$$m` face until a re-pin carries the
-+compiler's DEF-345 fix (probe 15b; `ADDRESS_MODEL.md` A-22's second dated note).)*
++`sockaddr_storage`, and no probe yet `sockaddr_un` at its 110 (`ADDRESS_MODEL.md` A-4's dated note). Row 03's round
++trip is `msghdr`'s and `iovec`'s: probe 03 sends no control payload, so it sizes `cmsghdr`'s 16 and `ucred`'s 12 by
++`#size_of` alone, and probe 16 round-trips both (`ANCILLARY_MODEL.md` N-13's dated note). Row 15's consequence holds
++for a direct read, not for every road to it (`ADDRESS_MODEL.md` A-22's second dated note names the roads): the
++research gate's D3 stays open for the `$$m` face until a re-pin carries the compiler's DEF-345 fix (probe 15b).)*
 +
  ---
  
  ## 7. The sweep's candidates, and the verdict on each
-@@ -1305,6 +1316,13 @@ return-to: the orchestrator, filed as meta/research/security-vectors.md by cycle
+@@ -1305,6 +1319,13 @@ return-to: the orchestrator, filed as meta/research/security-vectors.md by cycle
    and read through `same<T: Copy>`, with the exit status `#size_of<SocketAddr>()`, 32. Probe 15: the two reads of a
    never-written element — a local `uint8[16]` at 20:16 and a struct's `uint8[108]` field at 21:18, each column the
    read's first character — under two `expect-error` lines, as the header's 'at each of the two reads' says.
@@ -157,7 +161,7 @@ index 0e8ebbe..a817b3b 100644
  - **Each dated note against what it cites.** SK-012's note (probe 01) says what the probe does, and block 2 holds it
    (`-O0 0, -O2 0`). SK-016's note: every size it names is asserted, probe 02's four, probe 03's four and probe 12's, and
    block 2 holds each (its 'round-tripped' is the second finding below). SK-022's note (probe 12): the 4 096 values, the
-@@ -1353,6 +1371,10 @@ return-to: the orchestrator, filed as meta/research/security-vectors.md by cycle
+@@ -1353,6 +1374,13 @@ return-to: the orchestrator, filed as meta/research/security-vectors.md by cycle
    every size of its §2 is asserted by a probe that fills a structure, hands it to the kernel and checks a sentinel.
    Every size is as the specifications state it. **For the seat:** tighten the notes' wording to what the programs do,
    or give `sockaddr_storage`, `cmsghdr` and `ucred` the round trips the notes and A-4 read as.
@@ -165,10 +169,13 @@ index 0e8ebbe..a817b3b 100644
 +  autobound abstract name, with the sentinel checked from byte 8, and its 110 is asserted by `#size_of` alone, as
 +  `sockaddr_storage`'s 128 is; probe 16 round-trips `sockaddr_storage`, `cmsghdr` and `ucred`, and no probe yet
 +  `sockaddr_un` at its 110 (`SK-016`'s second dated note).)*
++  *(@@DATE@@, cycle 0.0.1: corrected in part. The first branch the Block bullet above names, and (1)'s "The
++  second holds for a result built by a literal, by a whole assignment, or a part at a time", close D3 for the direct
++  read probe 15 measures, not for every road to it (`ADDRESS_MODEL.md` A-22's second dated note names the roads).)*
  - **This step's commit**, the 10 files `apply.py` staged and this file, added by name: `cycle 0.0.0: step 2 — the kernel
    layouts, the address types and a read before a write, probes 01, 02, 03, 12 and 15`. Its push is for run 4's entry to
    record, read by `git ls-remote`.
-@@ -1626,6 +1648,9 @@ return-to: the orchestrator, filed as meta/research/security-vectors.md by cycle
+@@ -1626,6 +1654,9 @@ return-to: the orchestrator, filed as meta/research/security-vectors.md by cycle
    findings above are for the libraries' seat and are not this chain's to act on. Run 6's row is blocks 5 and 6 `SAME`,
    §6's 21 rows against the five entries (this one records 07, 08, 11, 13 and 13b `SAME` in block 4), and the sweep.
  
@@ -178,7 +185,16 @@ index 0e8ebbe..a817b3b 100644
  ### Step 5 — run 6, 2026-10-29: the probes' README, the cycle map's paragraph and the title DONE
  
  - **Times**, all from `date`: run 6's first `date` read 12:06:55 (the dispatch's own, 12:06:24, precedes it), with the
-@@ -1800,6 +1825,11 @@ return-to: the orchestrator, filed as meta/research/security-vectors.md by cycle
+@@ -1707,6 +1738,8 @@ return-to: the orchestrator, filed as meta/research/security-vectors.md by cycle
+      itself. It holds of a direct read, which is probe 15; a result filled through `$$m` is the face the compiler seat
+      has since measured open in every compiler. The patch is applied as it stands, as the ruling says, and the item
+      is the REPORT block's `open-questions-raised`.
++     *(@@DATE@@, cycle 0.0.1: "It holds of a direct read" is corrected in part: D3 is closed for the direct read
++     probe 15 measures, not for every road to it (`ADDRESS_MODEL.md` A-22's second dated note names the roads).)*
+ - **This step's commit**, the 2 files `apply.py` staged and this file, added by name: `cycle 0.0.0: step 5 — the probes'
+   README and the cycle map's paragraph; the title DONE`. Its push is for step 6's entry to record, read by `git
+   ls-remote`.
+@@ -1800,6 +1833,15 @@ return-to: the orchestrator, filed as meta/research/security-vectors.md by cycle
    ran as `--no-optional-locks`; no identity but the repository's configured one was used, and no hook was bypassed.
    *Model*: `claude-sonnet-5-5`.
  
@@ -186,6 +202,10 @@ index 0e8ebbe..a817b3b 100644
 +`049afd0aa61e902b9d34c4f3fb399f0449dd998d`, subject `cycle 0.0.0: the record — the probes' verdicts at 2e1cb4a`, and
 +its parent is commit 5, `f0c7b16a3863609fe0551fe8955775da1ad4779c`. The next step is cycle 0.0.1's step 0, from the
 +commit its dispatch names.)*
++
++*(@@DATE@@, cycle 0.0.1: the REPORT block's A-22 item below, "At 2e1cb4a that holds for a direct read (… D3 is closed
++there)", is corrected in part: D3 is closed for the direct read probe 15 measures, not for every road to it
++(`ADDRESS_MODEL.md` A-22's second dated note names the roads).)*
 +
  ### The REPORT block — 0.0.0, closed by run 6
  
@@ -213,7 +233,7 @@ index 0b8d524..e7b74a4 100644
  run the `OwnedFd` channel refusal and the spawn move**, with their twins 09b and
  10b, which is `SK-035`'s entire foundation — confirmed. Then the harness, the
 diff --git a/meta/specs/ADDRESS_MODEL.md b/meta/specs/ADDRESS_MODEL.md
-index d400b46..f956b8d 100644
+index d400b46..2707c6e 100644
 --- a/meta/specs/ADDRESS_MODEL.md
 +++ b/meta/specs/ADDRESS_MODEL.md
 @@ -38,7 +38,7 @@ pub struct:UnixAddr = {     // 110 bytes
@@ -238,7 +258,7 @@ index d400b46..f956b8d 100644
  ---
  
  ## 3. Encoding and decoding
-@@ -276,6 +282,16 @@ read before it is written: each read is `NITPICK-ASSIGN-001` (`tests/probe/refus
+@@ -276,6 +282,20 @@ read before it is written: each read is `NITPICK-ASSIGN-001` (`tests/probe/refus
  So no parser's result can carry a byte its path never wrote, and the research gate's D3, a result's bytes on the
  IPv4-in-IPv6 path (`meta/research/security-defects.md`), is closed by the language.)*
  
@@ -249,8 +269,12 @@ index d400b46..f956b8d 100644
 +`2e1cb4a` the handoff compiles, the part-write compiles, and element 0 reads back as the callee wrote it
 +(`tests/probe/probe15b_unassigned_handoff.npk`, which reads nothing else). So D3 is closed for a direct read (probe 15,
 +`NITPICK-ASSIGN-001`) and open for the `$$m` face (probe 15b, DEF-345) until a re-pin carries DEF-345's fix, the
-+author's ruling (b) of 2026-10-29. The house rule, never to hand an unassigned binding on as `$$m`, and its grep stay
-+a belt after any fix, never the guarantee.)*
++author's ruling (b) of 2026-10-29. D3 is closed for the direct read probe 15 measures, not for every road to it. At
++compiler `2e1cb4a` the analysis doesn't follow a `give` from an inner `if` or loop, or a write in an operand that may
++not run (the compiler's DEF-526 and DEF-527, pre-existing: `int64:x;` read after such a `give` compiles, where
++`int64:x; pass x;` is `NITPICK-ASSIGN-001`). The workbench `PLAYBOOK.md` §2 :351's rules 81, 82, 94 and 96 keep
++library code off these roads and the others they name until a re-pin carries the fixes. The house rule, never to hand
++an unassigned binding on as `$$m`, and its grep stay a belt after any fix, never the guarantee.)*
 +
  ---
  
@@ -304,7 +328,7 @@ index 226cd77..9363bce 100644
     `connect`; go to step 3. A second `connect` on a socket already connecting
     returns `EALREADY`, and a loop that retries on `EINTR` by re-calling
 diff --git a/tests/probe/README.md b/tests/probe/README.md
-index 5355a1a..eed1c0a 100644
+index 5355a1a..84a07df 100644
 --- a/tests/probe/README.md
 +++ b/tests/probe/README.md
 @@ -2,7 +2,7 @@
@@ -324,8 +348,8 @@ index 5355a1a..eed1c0a 100644
 +  note). *(@@DATE@@, cycle 0.0.1: withdrawn in part. A direct read is refused, but an array declared without an
 +  initialiser may be handed on as `$$m` to a callee that leaves part of it unwritten, holding the previous frame's
 +  bytes (the compiler's DEF-345). Probe 15b pins that handoff and reads only the element its callee wrote: the
-+  research gate's D3 is closed for a direct read, and open for the `$$m` face until a re-pin carries DEF-345's fix,
-+  as A-22's second dated note says.)*
++  research gate's D3 is closed for a direct read, not for every road to it, and open for the `$$m` face until a
++  re-pin carries DEF-345's fix, as A-22's second dated note says, which names the roads.)*
 +- **`sockaddr_storage`, `cmsghdr` and `ucred` round-trip through the kernel** (probe 16, cycle 0.0.1's): a 128-byte
 +  `sockaddr_storage` bound and read back, a `cmsghdr` carrying a `ucred` sent and received, and `SO_PEERCRED`'s 12
 +  bytes, each with a sentinel past its end untouched, so every size A-4 names is measured as it asks but
@@ -801,7 +825,7 @@ index 0757785..4e69d0b 100644
  
  fixed int64:SYS_CLOSE = 3i64;
 diff --git a/tests/probe/refused/probe15_unassigned_read.npk b/tests/probe/refused/probe15_unassigned_read.npk
-index 2129cf7..a8b2737 100644
+index 2129cf7..a07c03b 100644
 --- a/tests/probe/refused/probe15_unassigned_read.npk
 +++ b/tests/probe/refused/probe15_unassigned_read.npk
 @@ -37,3 +37,9 @@ func:failsafe = int32(Error:e) {
@@ -812,5 +836,5 @@ index 2129cf7..a8b2737 100644
 +// (@@DATE@@, cycle 0.0.1: the header's last clause is withdrawn in part. A direct read is refused, as EXPECTED
 +// says, but a binding declared without an initialiser may be handed on, unassigned, by the handoff probe 15b pins,
 +// to a callee that leaves part of it unwritten (the compiler's DEF-345), so a parser's result can carry such a byte
-+// by that road. The research gate's D3 is closed for a direct read, and open for that handoff until a re-pin
-+// carries DEF-345's fix (ADDRESS_MODEL.md A-22's second dated note).)
++// by that road. The research gate's D3 is closed for a direct read, not for every road to it, and open for that
++// handoff until a re-pin carries DEF-345's fix (ADDRESS_MODEL.md A-22's second dated note, which names the roads).)

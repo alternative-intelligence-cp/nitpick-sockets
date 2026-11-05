@@ -105,6 +105,7 @@ class: item7 | A | meta/roadmap/0.0/0.0.0.md | every kernel layout is the tables
 class: item7 | A | meta/roadmap/0.0/0.0.0.md | the kernel layouts and the address types at their measured sizes
 class: item7 | A | meta/roadmap/0.0/0.0.0.md | the kernel layouts, the address types and a read before a write
 class: item7 | T | meta/roadmap/0.0/0.0.0.md | holds for sockaddr_in and sockaddr_in6: probe 02 sizes sockaddr_storage's 128 by #size_of alone | corrected
+class: item7 | T | meta/roadmap/0.0/0.0.0.md | row 03's round trip is msghdr's and iovec's | corrected
 # fix round 2 (T17fix2): step 2's account of probe 02's header, "neither is a false claim", carries its dated note
 class: item7 | D | meta/roadmap/0.0/0.0.0.md | every block the body allocates is 64 bytes | corrected
 class: item7 | N | meta/roadmap/0.0/0.0.0.md | is a false claim: every block is 64 bytes, and sockaddr_un's 110 bytes | corrected
@@ -168,6 +169,7 @@ class: probes | T | meta/DECISIONS.md | the measurement above is corrected in pa
 class: probes | T | meta/research/CURRENCY.md | which round-trips sockaddr_storage, cmsghdr and ucred through the kernel as a-4 asks
 class: probes | A | meta/roadmap/0.0/0.0.0.md | the planning decisions p-0 … p-6 of the plan's first writing stand
 class: probes | T | meta/roadmap/0.0/0.0.0.md | holds for sockaddr_in and sockaddr_in6: probe 02 sizes sockaddr_storage's 128 by #size_of alone | corrected
+class: probes | T | meta/roadmap/0.0/0.0.0.md | row 03's round trip is msghdr's and iovec's | corrected
 class: probes | D | meta/roadmap/0.0/0.0.0.md | probe 02: three structures over 64-byte blocks | corrected
 class: probes | A | meta/roadmap/0.0/0.0.0.md | probe 03: four #size_of checks, 56, 16, 16 and 12
 class: probes | A | meta/roadmap/0.0/0.0.0.md | probe 12: six #size_of checks
@@ -309,6 +311,7 @@ class: status | A | meta/roadmap/0.0/0.0.0.md | its status pattern stops at the 
 class: status | T | meta/roadmap/0.0/0.0.1.md | the cycle readme's "reads each status"
 class: status | T | meta/roadmap/0.0/0.0.1.md | its status row those and the cycle readme
 class: status | T | meta/roadmap/0.0/0.0.1.md | compare, status, datefile and title for t17's claims
+class: status | T | meta/roadmap/0.0/0.0.1.md | its status, datefile and title rows this cycle's plans
 class: status | A | meta/roadmap/0.0/0.0.2.md | ci reads the runner's status on its own line
 class: status | A | meta/roadmap/0.0/0.0.5.md | block 4 prints the last one's status
 class: status | A | meta/roadmap/0.0/0.0.5.md | a title with a comma after its status word
