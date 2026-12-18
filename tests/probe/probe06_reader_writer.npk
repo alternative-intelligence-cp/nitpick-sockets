@@ -31,7 +31,7 @@ impl:Sock:Writer = {
         int64:give_up = (mono_now()) + within.ns;
         // a retry loop over WouldBlock, bounded by the deadline `within` (DeadlineExceeded), not by a count
         while (true) unbounded {
-            Result<int64>:r = sys(SYS_SENDTO, self.descr.value, wsrc.ptr, wsrc.len, MSG_NOSIGNAL, 0i64, 0i64);
+            Result<int64>:r = sys(SYS_SENDTO, self.descr.value, (wsrc.ptr =>! uint8->), wsrc.len, MSG_NOSIGNAL, 0i64, 0i64);
             if (!r.is_error) { pass r.value; }
             if (r.err != WouldBlock) { fail r.err; }
             int64:rem = give_up - (mono_now());
@@ -134,3 +134,8 @@ func:failsafe = int32(Error:e) {
     }
     exit 9i32;
 };
+
+// (2026-12-17, cycle 0.0.0a) Line 34 passes the `fixed` view's pointer to `sendto` as `(wsrc.ptr =>! uint8->)`: at compiler 84f79d41
+// a `fixed` header's bare `.ptr` is no `sys` register (NITPICK-TYPE-106, DEF-425, D-287), and the crossing states what the
+// call asserts -- the kernel only READS the bytes, `wsrc.len` of them, the same header's own count. Nothing else in
+// this file moved; the verdict at 2e1cb4a and at 84f79d41 is the one above: exit 0 at -O0 and through `opt -O2`.
