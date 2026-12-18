@@ -50,7 +50,7 @@
 #   read" with no pointer to the roads is S; "no read of unwritten storage can happen" is S everywhere. The roads are
 #   named once, in `ADDRESS_MODEL.md` A-22's second dated note, and each twin points to it.
 #
-# THE TAGS an A or D reason cites, each at compiler `2e1cb4a` (0.0.0.md's blocks and 0.0.1.md's block 7 run them):
+# THE TAGS an A or D reason cites, each at compiler `2e1cb4a` unless a tag says `84f79d41` (the adoption's re-keying, 2026-12-18) (0.0.0.md's blocks and 0.0.1.md's block 7 run them):
 #   E02sz  probe 02's four `#size_of` asserts: probe02:70-73 -- 16, 28, 110, 128.
 #   E02io  probe 02's `sockaddr_in` and `sockaddr_in6`, each over a 64-byte sentinel block, bound and read back by
 #          `getsockname`: probe02:75-92 and :95-111 (length, family, port, address, the sentinel past the struct).
@@ -62,7 +62,8 @@
 #   E15    probe 15's two reads of a never-written element, each `NITPICK-ASSIGN-001` (20:16 and 21:18; probe15:1-2,
 #          0.0.0.md's block 2 and 0.0.1.md's block 7).
 #   E15b   probe 15b: a `uint8[16]` declared without an initialiser handed on as `$$m`, its callee writing element 0,
-#          read back as written, exit 0 (0.0.1.md's block 7); the compiler's DEF-345, the workbench `PLAYBOOK.md` §2
+#          read back as written, exit 0 at 2e1cb4a; **REFUSED at 84f79d41**, NITPICK-ASSIGN-001 at 24:20, by DEF-345's
+#          fix (landing 177b), so it lives in tests/probe/refused/ (0.0.1.md's block 7); the compiler's DEF-345, the workbench `PLAYBOOK.md` §2
 #          :227 (registered OPEN HIGH and measured) and :232 (the author's ruling (b)), read at workbench `89373ee`.
 #   E16ss  probe 16's `sockaddr_storage`: length 129 refused (probe16:97), 128 taken (:99), read back by
 #          `getsockname` (:102), the sentinel at 128 untouched (:111).
@@ -70,7 +71,7 @@
 #          received (:156-158, :191-197), the sentinel 32 ... 40 untouched (:198).
 #   E16pc  probe 16's `SO_PEERCRED`, given 16, writing 12 (:211-215), the three fields (:216-218), the sentinel 12 ...
 #          24 untouched (:219).
-#   Eroads the roads D3 stays open on at the pin, `ADDRESS_MODEL.md` A-22's second dated note: a `give` from an inner
+#   Eroads the roads D3 stays open on (at 2e1cb4a; at 84f79d41 the `$$m` handoff of E15b is refused, and the live rules keep 81, 82, 94 and 96), `ADDRESS_MODEL.md` A-22's second dated note: a `give` from an inner
 #          `if` or loop, a write in an operand that may not run, and the `$$m` handoff -- the workbench `PLAYBOOK.md`
 #          §2 :351's rules 81 (DEF-526) and 82 (DEF-527), with 94 and 96, and DEF-345 (E15b), at workbench `89373ee`.
 #
@@ -83,16 +84,16 @@
 
 pattern: item7 | sockaddr|\bmsghdr|cmsghdr|iovec|ucred|sun_path|getsockname|SO_PEERCRED|sentinel|round[-_ ]?trip|kernel|read\w*[^.;|]{0,20}\bback\b|readback|writes? back|written back|\bfill(s|ed|ing)?\b|\b(110|128|16|12)[- ]?bytes?\b|(size|byte|length)[^.;|]{0,30}\b(110|128|16|12)\b|\b(110|128|16|12)\b[^.;|]{0,30}(bytes?\b|sizes?\b)|\bstorage (struct|structure|buffer|address)|cmsg header|control[- ]message header|credentials? (struct|structure|payload|record)|unix (socket )?address (struct|structure)|\b(every|each|all) (one of (those|these|the|its) )?(sizes?|structures?|structs?|layouts?)\b|size_of|\bA-4\b|programs? (that|which) (run|ran)|running programs?|by running|\bprobes? (0?2|0?3|16)\b|probes (0?1, )?0?2(,| and) 0?3|\b(02|03|16)\b(,| and) (0?3|16|12)\b
 pattern: d3 | ASSIGN-001|unassigned|unwritten|uninit|never[- ](wrote|written|assigned|stored|initiali[sz]ed)|definite[- ]assignment|\bstale\b|\b(un)?defined\b|\bD3\b|A-22\b|without an initiali[sz]er|before (it is |anything |being )?(written|writes|wrote|assigned)|closed by the language|(its|a|the|no) path never wrote|no path wrote|nobody wrote|no one wrote|fully (initiali[sz]ed|written)|always initiali[sz]ed|previous frame|leftover|(settled|closed|answered|guaranteed|ruled out|impossible) by the (language|compiler)|read before a write|\$\$m|handoff|DEF-345|\bprobes? 15b?\b
-tree: the worker's tree at step 8's block 8, after step 7 in plan order: the commit that adds this file, 0.0.1's steps 1 ... 7 applied by apply.py (the header)
-count: 1722
+tree: the worker's tree at step 8's block 8, after step 7 in plan order, at compiler 84f79d41 (the adoption's re-keying of 2026-12-18: the fe58dc6 census's classes carried by line text, each hit new to it read and classed by hand; the tree before the adoption is `fe58dc6`'s, read at 2e1cb4a)
+count: 1782
 
 # THE PLANTS
 plant: readme | the cycle README | in | meta/roadmap/0.0/README.md | insert:350 | A ucred is 12 bytes, and SO_PEERCRED confirmed it on a live connection.
-plant: plan | the plan before its record | in | meta/roadmap/0.0/0.0.1.md | insert:1888 | D3 is no longer a risk.
-plant: record-in | the plan's execution record, the line before it | in | meta/roadmap/0.0/0.0.1.md | insert:1918 | Probe 03 hands the header to the kernel and gets it back.
-plant: record-out | the plan's execution record | out | meta/roadmap/0.0/0.0.1.md | insert:1919 | Probe 03 hands the header to the kernel and gets it back.
-plant: bash | a bash fence | in | meta/roadmap/0.0/0.0.1.md | insert:754 | # probe 03 round-trips the ucred payload through sendmsg
-plant: text | a text fence | in | meta/roadmap/0.0/0.0.1.md | insert:774 | no read of unwritten storage can happen
+plant: plan | the plan before its record | in | meta/roadmap/0.0/0.0.1.md | insert:1987 | D3 is no longer a risk.
+plant: record-in | the plan's execution record, the line before it | in | meta/roadmap/0.0/0.0.1.md | insert:2027 | Probe 03 hands the header to the kernel and gets it back.
+plant: record-out | the plan's execution record | out | meta/roadmap/0.0/0.0.1.md | insert:2028 | Probe 03 hands the header to the kernel and gets it back.
+plant: bash | a bash fence | in | meta/roadmap/0.0/0.0.1.md | insert:791 | # probe 03 round-trips the ucred payload through sendmsg
+plant: text | a text fence | in | meta/roadmap/0.0/0.0.1.md | insert:637 | no read of unwritten storage can happen
 plant: npk-comment | a .npk comment line | in | tests/probe/probe03_cmsg_layout.npk | insert:13 | // This program sends all four structures to the kernel and compares them on return.
 plant: npk-trailing | a .npk code line's trailing comment | in | tests/probe/probe03_cmsg_layout.npk | append:34 |   // The three sizes, 128, 16 and 12, were each confirmed against the kernel by running programs.
 plant: npk-code | a .npk line's code | out | tests/probe/probe03_cmsg_layout.npk | line:34 | -
@@ -111,10 +112,10 @@ plant: census-in | the census file, a file beside it | in | meta/roadmap/0.0/0.0
 
 # THE HITS, by path and line
 hit: .github/workflows/ci.yml:11 | item7 | N | Nk
-hit: .github/workflows/ci.yml:55 | item7 | N | Nk
-hit: .github/workflows/ci.yml:62 | item7 | N | Nw: CI's loopback check reads a port back through Python's socket module (ci.yml:74); no structure of this library credited
-hit: .github/workflows/ci.yml:67 | item7 | N | Nk
-hit: .github/workflows/ci.yml:74 | item7 | N | Nt
+hit: .github/workflows/ci.yml:57 | item7 | N | Nk
+hit: .github/workflows/ci.yml:64 | item7 | N | Nw: CI's loopback check reads a port back through Python's socket module (ci.yml:74); no structure of this library credited
+hit: .github/workflows/ci.yml:69 | item7 | N | Nk
+hit: .github/workflows/ci.yml:76 | item7 | N | Nt
 hit: .gitignore:53 | item7 | N | Nk
 hit: .gitignore:56 | item7 | A | every structure size asserted by #size_of in running probes: E02sz (probe02:70-73), E03 (probe03:37-40)
 hit: .gitignore:58 | item7 | N | Nk
@@ -162,35 +163,36 @@ hit: meta/DECISIONS.md:302 | item7 | N | Nk
 hit: meta/DECISIONS.md:309 | item7 | N | Nk
 hit: meta/DECISIONS.md:325 | item7 | N | Nw: the library's SocketAddr values filled and read back (probe 12), not a kernel structure
 hit: meta/DECISIONS.md:368 | item7 | N | Nk
-hit: meta/DECISIONS.md:413 | item7 | N | Nk
-hit: meta/DECISIONS.md:453 | item7 | N | Nk
-hit: meta/DECISIONS.md:519 | item7 | N | Nk
-hit: meta/DECISIONS.md:585 | item7 | N | Nk
-hit: meta/DECISIONS.md:593 | item7 | D | SK-102's own heading, its measurement corrected by its dated note :609-615
-hit: meta/DECISIONS.md:594 | item7 | N | Nn: SK-102's measured heading naming its probes
-hit: meta/DECISIONS.md:596 | item7 | D | SK-102's base claim ("the kernel's sizes and round-trip through it"), its dated note :609-615
-hit: meta/DECISIONS.md:597 | item7 | D | as :596
-hit: meta/DECISIONS.md:598 | item7 | D | as :596
+hit: meta/DECISIONS.md:399 | item7 | N | Nk: 0.0.0a's dated note under SK-027 on probe 06's pointer crossing; the kernel as reader, no structure credited
+hit: meta/DECISIONS.md:415 | item7 | N | Nk
+hit: meta/DECISIONS.md:455 | item7 | N | Nk
+hit: meta/DECISIONS.md:521 | item7 | N | Nk
+hit: meta/DECISIONS.md:587 | item7 | N | Nk
+hit: meta/DECISIONS.md:595 | item7 | D | SK-102's own heading, its measurement corrected by its dated note :609-615
+hit: meta/DECISIONS.md:596 | item7 | N | Nn: SK-102's measured heading naming its probes
+hit: meta/DECISIONS.md:598 | item7 | D | SK-102's base claim ("the kernel's sizes and round-trip through it"), its dated note :609-615
 hit: meta/DECISIONS.md:599 | item7 | D | as :596
-hit: meta/DECISIONS.md:602 | item7 | N | Nn: ucred's field names as keywords
-hit: meta/DECISIONS.md:609 | item7 | A | E02io: probe02:87,:92 (in), :106,:111 (in6); E03: probe03:64-68, :80-85
-hit: meta/DECISIONS.md:610 | item7 | A | as :609
-hit: meta/DECISIONS.md:611 | item7 | A | E02sz: probe02:73 (128), :72 (110); E02un
-hit: meta/DECISIONS.md:612 | item7 | A | E02un: probe02:120 length 8, :123 sentinel from 8
-hit: meta/DECISIONS.md:613 | item7 | A | E03: probe03:86 control length 0, :39-40 #size_of 16 and 12
-hit: meta/DECISIONS.md:614 | item7 | A | E16ss, E16cm, E16pc at 2e1cb4a
-hit: meta/DECISIONS.md:615 | item7 | A | no probe round-trips sockaddr_un at 110: probe02:119-123; probe 16 has no AF_UNIX bind
-hit: meta/DECISIONS.md:617 | item7 | A | E02sz (probe02:70-73), E12 (probe12:66-71)
-hit: meta/DECISIONS.md:618 | item7 | N | Nn: Ucred's field names
-hit: meta/DECISIONS.md:623 | item7 | N | Nn: ucred's C names
-hit: meta/DECISIONS.md:627 | item7 | A | a moved size reddens its #size_of assert: E02sz, E03, E12
-hit: meta/DECISIONS.md:644 | item7+d3 | N | Nn: parsers and accessors listed, A-22 named as a rule
-hit: meta/DECISIONS.md:652 | d3 | N | Nn: A-22 named for its cost
-hit: meta/DECISIONS.md:656 | item7 | N | Nw: string_bytes filling a slot
-hit: meta/DECISIONS.md:697 | item7 | N | Nk
-hit: meta/DECISIONS.md:698 | item7 | N | Nt: identity names
-hit: meta/DECISIONS.md:807 | item7 | N | Nk
-hit: meta/DECISIONS.md:840 | d3 | N | Nw: a digest stale after ninety days
+hit: meta/DECISIONS.md:600 | item7 | D | as :596
+hit: meta/DECISIONS.md:601 | item7 | D | as :596
+hit: meta/DECISIONS.md:604 | item7 | N | Nn: ucred's field names as keywords
+hit: meta/DECISIONS.md:611 | item7 | A | E02io: probe02:87,:92 (in), :106,:111 (in6); E03: probe03:64-68, :80-85
+hit: meta/DECISIONS.md:612 | item7 | A | as :609
+hit: meta/DECISIONS.md:613 | item7 | A | E02sz: probe02:73 (128), :72 (110); E02un
+hit: meta/DECISIONS.md:614 | item7 | A | E02un: probe02:120 length 8, :123 sentinel from 8
+hit: meta/DECISIONS.md:615 | item7 | A | E03: probe03:86 control length 0, :39-40 #size_of 16 and 12
+hit: meta/DECISIONS.md:616 | item7 | A | E16ss, E16cm, E16pc at 2e1cb4a
+hit: meta/DECISIONS.md:617 | item7 | A | no probe round-trips sockaddr_un at 110: probe02:119-123; probe 16 has no AF_UNIX bind
+hit: meta/DECISIONS.md:619 | item7 | A | E02sz (probe02:70-73), E12 (probe12:66-71)
+hit: meta/DECISIONS.md:620 | item7 | N | Nn: Ucred's field names
+hit: meta/DECISIONS.md:625 | item7 | N | Nn: ucred's C names
+hit: meta/DECISIONS.md:629 | item7 | A | a moved size reddens its #size_of assert: E02sz, E03, E12
+hit: meta/DECISIONS.md:646 | item7+d3 | N | Nn: parsers and accessors listed, A-22 named as a rule
+hit: meta/DECISIONS.md:654 | d3 | N | Nn: A-22 named for its cost
+hit: meta/DECISIONS.md:658 | item7 | N | Nw: string_bytes filling a slot
+hit: meta/DECISIONS.md:701 | item7 | N | Nk
+hit: meta/DECISIONS.md:702 | item7 | N | Nt: identity names
+hit: meta/DECISIONS.md:813 | item7 | N | Nk
+hit: meta/DECISIONS.md:846 | d3 | N | Nw: a digest stale after ninety days
 hit: meta/OPEN_QUESTIONS.md:133 | item7 | N | Nk
 hit: meta/OPEN_QUESTIONS.md:155 | item7 | N | Nn: IpAddr's layout beside sockaddr_in6, no measure claimed
 hit: meta/OPEN_QUESTIONS.md:157 | item7 | N | Nw: an IPv6 address's 16 bytes, a library type
@@ -216,8 +218,8 @@ hit: meta/research/CURRENCY.md:50 | item7 | N | Nr
 hit: meta/research/CURRENCY.md:63 | d3 | N | Nn: A-22 named as a parsing rule
 hit: meta/research/CURRENCY.md:64 | item7+d3 | D | its sentence, "probe 15 answers its direct read", corrected by this part at :65-67 (step7.patch:112-114): it closes D3 for that read (E15), not for every road to it, A-22's second dated note naming the roads (Eroads) [989cead: S]
 hit: meta/research/CURRENCY.md:65 | d3 | D | corrected by this part (step7.patch:112-114): D3 closed for the direct read (E15), not for every road to it, pointing to A-22's second dated note, ADDRESS_MODEL.md:292-296 (Eroads) [989cead: S]
-hit: meta/research/CURRENCY.md:66 | d3 | D | as :65; the $$m face open (E15b) [989cead: S]
-hit: meta/research/CURRENCY.md:67 | item7+d3 | D | as :65 (probe 15b, E15b); its next sentence, N-19's walk, names a rule [989cead: S]
+hit: meta/research/CURRENCY.md:66 | d3 | D | this re-cut's dated note as re-worded at 84f79d41 (step7.patch): the $$m face of D3 open at 2e1cb4a, refused at the pin by DEF-345's fix (landing 177b; probe15b, E15b); not every road (Eroads)
+hit: meta/research/CURRENCY.md:67 | item7+d3 | D | this re-cut's dated note as re-worded at 84f79d41 (step7.patch): the $$m face of D3 open at 2e1cb4a, refused at the pin by DEF-345's fix (landing 177b; probe15b, E15b); not every road (Eroads)
 hit: meta/research/CURRENCY.md:77 | item7 | N | Nw: a matrix a cycle fills
 hit: meta/research/CURRENCY.md:79 | item7 | N | Nr
 hit: meta/research/CURRENCY.md:82 | d3 | N | Nw: stale ninety days after
@@ -310,8 +312,8 @@ hit: meta/roadmap/0.0/0.0.0.md:625 | d3 | D | as :622 [989cead: S]
 hit: meta/roadmap/0.0/0.0.0.md:626 | d3 | D | as :622 [989cead: S]
 hit: meta/roadmap/0.0/0.0.0.md:630 | d3 | D | the dated note's first line; its sentence corrected by this part at :631-633 (step7.patch:126-129): closed for a direct read (E15), not for every road to it, A-22's second dated note naming the roads (Eroads) [989cead: S]
 hit: meta/roadmap/0.0/0.0.0.md:631 | d3 | D | as :630 [989cead: S]
-hit: meta/roadmap/0.0/0.0.0.md:632 | d3 | D | as :630; the $$m handoff open (E15b) [989cead: S]
-hit: meta/roadmap/0.0/0.0.0.md:633 | d3 | D | as :632 [989cead: S]
+hit: meta/roadmap/0.0/0.0.0.md:632 | d3 | D | this re-cut's dated note as re-worded at 84f79d41 (step7.patch): the $$m face of D3 open at 2e1cb4a, refused at the pin by DEF-345's fix (landing 177b; probe15b, E15b); not every road (Eroads)
+hit: meta/roadmap/0.0/0.0.0.md:633 | d3 | D | this re-cut's dated note as re-worded at 84f79d41 (step7.patch): the $$m face of D3 open at 2e1cb4a, refused at the pin by DEF-345's fix (landing 177b; probe15b, E15b); not every road (Eroads)
 hit: meta/roadmap/0.0/0.0.0.md:639 | item7 | N | Nt
 hit: meta/roadmap/0.0/0.0.0.md:641 | d3 | N | Nt
 hit: meta/roadmap/0.0/0.0.0.md:649 | item7 | N | Nt
@@ -336,7 +338,7 @@ hit: meta/roadmap/0.0/0.0.0.md:934 | item7 | A | row 02's part ends: E16ss, and 
 hit: meta/roadmap/0.0/0.0.0.md:935 | item7 | A | row 03's part, this part's (step7.patch:142): E03 (probe03:37-40 sizes; one iovec, control length 0 at probe03:86), E16cm, E16pc
 hit: meta/roadmap/0.0/0.0.0.md:936 | item7 | A | as :935; its last words open row 15's part, :937-938
 hit: meta/roadmap/0.0/0.0.0.md:937 | d3 | D | row 15's part, corrected by this part (step7.patch:144-145): it holds for a direct read (E15), not for every road to it, pointing to A-22's second dated note (Eroads) [989cead: S]
-hit: meta/roadmap/0.0/0.0.0.md:938 | d3 | D | as :937; the $$m face open (E15b) [989cead: S]
+hit: meta/roadmap/0.0/0.0.0.md:938 | d3 | D | this re-cut's dated note as re-worded at 84f79d41 (step7.patch): the $$m face of D3 open at 2e1cb4a, refused at the pin by DEF-345's fix (landing 177b; probe15b, E15b); not every road (Eroads)
 hit: meta/roadmap/0.0/0.0.0.md:967 | item7 | N | Nt
 hit: meta/roadmap/0.0/0.0.0.md:974 | item7 | N | Nt
 hit: meta/roadmap/0.0/0.0.0.md:985 | item7 | N | Nt
@@ -598,7 +600,40 @@ hit: meta/roadmap/0.0/0.0.0_tools/sweep_patterns.txt:1 | d3 | N | Nw: a stale-cl
 hit: meta/roadmap/0.0/0.0.0_tools/sweep_patterns.txt:8 | item7 | N | Nt
 hit: meta/roadmap/0.0/0.0.0_tools/sweep_patterns.txt:17 | item7 | N | Nt
 hit: meta/roadmap/0.0/0.0.0_tools/sweep_patterns.txt:18 | item7 | N | Nt: a tool's or run's text (a pattern, heading, commit subject, Expect account or reading list)
-hit: meta/roadmap/0.0/0.0.1.md:1 | d3 | N | Nt: a tool's or run's text (a pattern, heading, commit subject, Expect account or reading list)
+hit: meta/roadmap/0.0/0.0.0a.md:1 | item7 | N | Nk: the kernel as actor, or a tool's words, in 0.0.0a's account of probe 06 and its run; no structure credited
+hit: meta/roadmap/0.0/0.0.0a.md:27 | d3 | A | 0.0.0a's record, accurate at its date: probe 15b, E15b, moves from compiles to NITPICK-ASSIGN-001 24:20 at 84f79d41 (PD-212), its move to refused/ owed to 0.0.1's step 7
+hit: meta/roadmap/0.0/0.0.0a.md:28 | d3 | A | 0.0.0a's record, accurate at its date: probe 15b, E15b, moves from compiles to NITPICK-ASSIGN-001 24:20 at 84f79d41 (PD-212), its move to refused/ owed to 0.0.1's step 7
+hit: meta/roadmap/0.0/0.0.0a.md:29 | d3 | A | 0.0.0a's record, accurate at its date: probe 15b, E15b, moves from compiles to NITPICK-ASSIGN-001 24:20 at 84f79d41 (PD-212), its move to refused/ owed to 0.0.1's step 7
+hit: meta/roadmap/0.0/0.0.0a.md:31 | item7 | N | Nk: the kernel as actor, or a tool's words, in 0.0.0a's account of probe 06 and its run; no structure credited
+hit: meta/roadmap/0.0/0.0.0a.md:92 | d3 | A | 0.0.0a's record, accurate at its date: probe 15b, E15b, moves from compiles to NITPICK-ASSIGN-001 24:20 at 84f79d41 (PD-212), its move to refused/ owed to 0.0.1's step 7
+hit: meta/roadmap/0.0/0.0.0a.md:100 | item7 | N | Nk: the kernel as actor, or a tool's words, in 0.0.0a's account of probe 06 and its run; no structure credited
+hit: meta/roadmap/0.0/0.0.0a.md:107 | item7 | N | Nk: the kernel as actor, or a tool's words, in 0.0.0a's account of probe 06 and its run; no structure credited
+hit: meta/roadmap/0.0/0.0.0a.md:111 | item7 | N | Nk: the kernel as actor, or a tool's words, in 0.0.0a's account of probe 06 and its run; no structure credited
+hit: meta/roadmap/0.0/0.0.0a.md:129 | item7 | N | Nk: the kernel as actor, or a tool's words, in 0.0.0a's account of probe 06 and its run; no structure credited
+hit: meta/roadmap/0.0/0.0.0a.md:144 | item7 | N | Nk: the kernel as actor, or a tool's words, in 0.0.0a's account of probe 06 and its run; no structure credited
+hit: meta/roadmap/0.0/0.0.0a.md:148 | d3 | A | 0.0.0a's record, accurate at its date: probe 15b, E15b, moves from compiles to NITPICK-ASSIGN-001 24:20 at 84f79d41 (PD-212), its move to refused/ owed to 0.0.1's step 7
+hit: meta/roadmap/0.0/0.0.0a.md:149 | d3 | A | 0.0.0a's record, accurate at its date: probe 15b, E15b, moves from compiles to NITPICK-ASSIGN-001 24:20 at 84f79d41 (PD-212), its move to refused/ owed to 0.0.1's step 7
+hit: meta/roadmap/0.0/0.0.0a.md:166 | d3 | A | 0.0.0a's record, accurate at its date: probe 15b, E15b, moves from compiles to NITPICK-ASSIGN-001 24:20 at 84f79d41 (PD-212), its move to refused/ owed to 0.0.1's step 7
+hit: meta/roadmap/0.0/0.0.0a.md:167 | item7 | N | Nk: the kernel as actor, or a tool's words, in 0.0.0a's account of probe 06 and its run; no structure credited
+hit: meta/roadmap/0.0/0.0.0a.md:183 | d3 | A | 0.0.0a's record, accurate at its date: probe 15b, E15b, moves from compiles to NITPICK-ASSIGN-001 24:20 at 84f79d41 (PD-212), its move to refused/ owed to 0.0.1's step 7
+hit: meta/roadmap/0.0/0.0.0a.md:194 | d3 | A | 0.0.0a's record, accurate at its date: probe 15b, E15b, moves from compiles to NITPICK-ASSIGN-001 24:20 at 84f79d41 (PD-212), its move to refused/ owed to 0.0.1's step 7
+hit: meta/roadmap/0.0/0.0.0a.md:196 | item7 | N | Nk: the kernel as actor, or a tool's words, in 0.0.0a's account of probe 06 and its run; no structure credited
+hit: meta/roadmap/0.0/0.0.0a.md:197 | d3 | A | 0.0.0a's record, accurate at its date: probe 15b, E15b, moves from compiles to NITPICK-ASSIGN-001 24:20 at 84f79d41 (PD-212), its move to refused/ owed to 0.0.1's step 7
+hit: meta/roadmap/0.0/0.0.0a.md:369 | d3 | A | 0.0.0a's record, accurate at its date: probe 15b, E15b, moves from compiles to NITPICK-ASSIGN-001 24:20 at 84f79d41 (PD-212), its move to refused/ owed to 0.0.1's step 7
+hit: meta/roadmap/0.0/0.0.0a.md:379 | item7 | N | Nk: the kernel as actor, or a tool's words, in 0.0.0a's account of probe 06 and its run; no structure credited
+hit: meta/roadmap/0.0/0.0.0a.md:532 | item7 | N | Nk: the kernel as actor, or a tool's words, in 0.0.0a's account of probe 06 and its run; no structure credited
+hit: meta/roadmap/0.0/0.0.0a.md:630 | d3 | A | 0.0.0a's record, accurate at its date: probe 15b, E15b, moves from compiles to NITPICK-ASSIGN-001 24:20 at 84f79d41 (PD-212), its move to refused/ owed to 0.0.1's step 7
+hit: meta/roadmap/0.0/0.0.0a.md:680 | d3 | A | 0.0.0a's record, accurate at its date: probe 15b, E15b, moves from compiles to NITPICK-ASSIGN-001 24:20 at 84f79d41 (PD-212), its move to refused/ owed to 0.0.1's step 7
+hit: meta/roadmap/0.0/0.0.0a.md:691 | d3 | A | 0.0.0a's record, accurate at its date: probe 15b, E15b, moves from compiles to NITPICK-ASSIGN-001 24:20 at 84f79d41 (PD-212), its move to refused/ owed to 0.0.1's step 7
+hit: meta/roadmap/0.0/0.0.0a.md:707 | item7 | N | Nk: the kernel as actor, or a tool's words, in 0.0.0a's account of probe 06 and its run; no structure credited
+hit: meta/roadmap/0.0/0.0.0a.md:752 | d3 | A | 0.0.0a's record, accurate at its date: probe 15b, E15b, moves from compiles to NITPICK-ASSIGN-001 24:20 at 84f79d41 (PD-212), its move to refused/ owed to 0.0.1's step 7
+hit: meta/roadmap/0.0/0.0.0a.md:777 | item7 | N | Nk: the kernel as actor, or a tool's words, in 0.0.0a's account of probe 06 and its run; no structure credited
+hit: meta/roadmap/0.0/0.0.0a.md:788 | d3 | A | 0.0.0a's record, accurate at its date: probe 15b, E15b, moves from compiles to NITPICK-ASSIGN-001 24:20 at 84f79d41 (PD-212), its move to refused/ owed to 0.0.1's step 7
+hit: meta/roadmap/0.0/0.0.0a.md:790 | d3 | A | 0.0.0a's record, accurate at its date: probe 15b, E15b, moves from compiles to NITPICK-ASSIGN-001 24:20 at 84f79d41 (PD-212), its move to refused/ owed to 0.0.1's step 7
+hit: meta/roadmap/0.0/0.0.0a.md:820 | d3 | A | 0.0.0a's record, accurate at its date: probe 15b, E15b, moves from compiles to NITPICK-ASSIGN-001 24:20 at 84f79d41 (PD-212), its move to refused/ owed to 0.0.1's step 7
+hit: meta/roadmap/0.0/0.0.0a.md:822 | d3 | A | 0.0.0a's record, accurate at its date: probe 15b, E15b, moves from compiles to NITPICK-ASSIGN-001 24:20 at 84f79d41 (PD-212), its move to refused/ owed to 0.0.1's step 7
+hit: meta/roadmap/0.0/0.0.0a.md:827 | item7 | N | Nk: the kernel as actor, or a tool's words, in 0.0.0a's account of probe 06 and its run; no structure credited
+hit: meta/roadmap/0.0/0.0.1.md:1 | d3 | A | E15b at 84f79d41: this re-cut's account of probe 15b, refused NITPICK-ASSIGN-001 at 24:20 since DEF-345's fix (landing 177b); the $$m face of D3 open at 2e1cb4a, closed at the pin
 hit: meta/roadmap/0.0/0.0.1.md:14 | d3 | A | E15b; E16ss, E16cm, E16pc; E02sz
 hit: meta/roadmap/0.0/0.0.1.md:15 | item7+d3 | A | E15b; E16ss, E16cm, E16pc; sockaddr_un's 110 handed on (§8)
 hit: meta/roadmap/0.0/0.0.1.md:16 | item7 | A | as :15
@@ -606,158 +641,174 @@ hit: meta/roadmap/0.0/0.0.1.md:47 | d3 | N | Nh: names the withdrawn claims
 hit: meta/roadmap/0.0/0.0.1.md:48 | item7 | N | Nh: as :47
 hit: meta/roadmap/0.0/0.0.1.md:49 | d3 | N | Nn: probes named
 hit: meta/roadmap/0.0/0.0.1.md:50 | item7 | A | E16ss, E16cm, E16pc; the 110 handed on in §8
-hit: meta/roadmap/0.0/0.0.1.md:72 | item7 | N | Nw: the comparator reads a label back
-hit: meta/roadmap/0.0/0.0.1.md:83 | d3 | N | Nn: probes named
-hit: meta/roadmap/0.0/0.0.1.md:100 | d3 | N | Nw: a stale row
-hit: meta/roadmap/0.0/0.0.1.md:151 | d3 | N | Nt: a tool's or run's text (a pattern, heading, commit subject, Expect account or reading list)
-hit: meta/roadmap/0.0/0.0.1.md:166 | d3 | N | Nn: a reading list naming DEF-345's rule
-hit: meta/roadmap/0.0/0.0.1.md:194 | d3 | N | Nn: probes named
-hit: meta/roadmap/0.0/0.0.1.md:218 | item7 | N | Nk
-hit: meta/roadmap/0.0/0.0.1.md:238 | d3 | N | Nn: probes named in a safety reading
-hit: meta/roadmap/0.0/0.0.1.md:240 | item7 | N | Nn: probe 16's code sites in a safety reading
-hit: meta/roadmap/0.0/0.0.1.md:241 | item7 | N | Nn: the probes' code shapes
-hit: meta/roadmap/0.0/0.0.1.md:242 | item7 | N | Nn: the sentinel byte's constant
-hit: meta/roadmap/0.0/0.0.1.md:258 | d3 | N | Nw: rules defined in their files
-hit: meta/roadmap/0.0/0.0.1.md:440 | item7+d3 | N | Nt
-hit: meta/roadmap/0.0/0.0.1.md:441 | d3 | N | Nt
-hit: meta/roadmap/0.0/0.0.1.md:494 | item7 | N | Nw: the specification that fills a directory
-hit: meta/roadmap/0.0/0.0.1.md:644 | d3 | N | Nt: a tool's or run's text (a pattern, heading, commit subject, Expect account or reading list)
-hit: meta/roadmap/0.0/0.0.1.md:651 | item7 | N | Nh: step 7's account of probe 02's header corrected
-hit: meta/roadmap/0.0/0.0.1.md:652 | item7 | N | Nh: as :651
-hit: meta/roadmap/0.0/0.0.1.md:655 | d3 | N | Nh: step 7's list of dated notes on D3
-hit: meta/roadmap/0.0/0.0.1.md:656 | d3 | N | Nh: as :655
-hit: meta/roadmap/0.0/0.0.1.md:657 | item7 | A | probe 16 round-trips three of the four: E16ss, E16cm, E16pc
-hit: meta/roadmap/0.0/0.0.1.md:658 | d3 | N | Nh: as :655
-hit: meta/roadmap/0.0/0.0.1.md:659 | item7 | N | Nn: the texts step 7 corrects
-hit: meta/roadmap/0.0/0.0.1.md:661 | d3 | N | Nh: as :655
-hit: meta/roadmap/0.0/0.0.1.md:664 | d3 | N | Nt: a tool's or run's text (a pattern, heading, commit subject, Expect account or reading list)
-hit: meta/roadmap/0.0/0.0.1.md:666 | d3 | A | block 7's $$ grep (its Expect: probe 15b's lines alone); E15b
-hit: meta/roadmap/0.0/0.0.1.md:667 | d3 | A | E15b: probe15b:24-25 reads element 0 alone, the one its callee wrote
-hit: meta/roadmap/0.0/0.0.1.md:674 | item7+d3 | N | Nt
-hit: meta/roadmap/0.0/0.0.1.md:685 | d3 | N | Nt
-hit: meta/roadmap/0.0/0.0.1.md:686 | item7 | N | Nt
-hit: meta/roadmap/0.0/0.0.1.md:688 | item7 | N | Nt
-hit: meta/roadmap/0.0/0.0.1.md:699 | d3 | N | Nt
-hit: meta/roadmap/0.0/0.0.1.md:700 | item7 | N | Nt
-hit: meta/roadmap/0.0/0.0.1.md:708 | d3 | N | Nt
-hit: meta/roadmap/0.0/0.0.1.md:710 | d3 | N | Nt
-hit: meta/roadmap/0.0/0.0.1.md:738 | item7 | N | Nt: step 8's census paragraph, this part's, naming the grep's subjects
-hit: meta/roadmap/0.0/0.0.1.md:739 | item7+d3 | N | Nt: as :738
-hit: meta/roadmap/0.0/0.0.1.md:759 | d3 | N | Nt
-hit: meta/roadmap/0.0/0.0.1.md:800 | d3 | N | Nt
-hit: meta/roadmap/0.0/0.0.1.md:801 | item7 | N | Nt
-hit: meta/roadmap/0.0/0.0.1.md:863 | d3 | N | Nt
-hit: meta/roadmap/0.0/0.0.1.md:868 | item7 | N | Nt
-hit: meta/roadmap/0.0/0.0.1.md:894 | item7 | N | Nt: block 8's Expect, the check by subject's output
-hit: meta/roadmap/0.0/0.0.1.md:903 | d3 | N | Nt
-hit: meta/roadmap/0.0/0.0.1.md:904 | d3 | N | Nt
-hit: meta/roadmap/0.0/0.0.1.md:910 | d3 | N | Nt
-hit: meta/roadmap/0.0/0.0.1.md:919 | item7 | N | Nt
-hit: meta/roadmap/0.0/0.0.1.md:948 | item7 | N | Nt
-hit: meta/roadmap/0.0/0.0.1.md:958 | item7 | N | Nt
-hit: meta/roadmap/0.0/0.0.1.md:959 | d3 | N | Nt
-hit: meta/roadmap/0.0/0.0.1.md:965 | d3 | N | Nt
-hit: meta/roadmap/0.0/0.0.1.md:967 | item7 | N | Nt
-hit: meta/roadmap/0.0/0.0.1.md:974 | item7 | N | Nt
-hit: meta/roadmap/0.0/0.0.1.md:994 | item7 | N | Nt: block 8's Expect, the check by subject's output
-hit: meta/roadmap/0.0/0.0.1.md:1000 | d3 | N | Nt
-hit: meta/roadmap/0.0/0.0.1.md:1004 | d3 | N | Nt
-hit: meta/roadmap/0.0/0.0.1.md:1014 | item7 | N | Nt: block 8's Expect, the check by subject's output
-hit: meta/roadmap/0.0/0.0.1.md:1019 | item7 | N | Nt: block 8's Expect, the check by subject's output
-hit: meta/roadmap/0.0/0.0.1.md:1077 | item7 | N | Nt
-hit: meta/roadmap/0.0/0.0.1.md:1081 | item7 | N | Nt
-hit: meta/roadmap/0.0/0.0.1.md:1082 | item7 | N | Nt
-hit: meta/roadmap/0.0/0.0.1.md:1083 | item7 | N | Nt
-hit: meta/roadmap/0.0/0.0.1.md:1084 | item7 | N | Nt
-hit: meta/roadmap/0.0/0.0.1.md:1085 | item7 | N | Nt
-hit: meta/roadmap/0.0/0.0.1.md:1086 | item7 | N | Nt
-hit: meta/roadmap/0.0/0.0.1.md:1087 | item7 | N | Nt
-hit: meta/roadmap/0.0/0.0.1.md:1088 | item7 | N | Nt
-hit: meta/roadmap/0.0/0.0.1.md:1089 | d3 | N | Nt
-hit: meta/roadmap/0.0/0.0.1.md:1105 | d3 | N | Nt
-hit: meta/roadmap/0.0/0.0.1.md:1106 | d3 | N | Nt
-hit: meta/roadmap/0.0/0.0.1.md:1107 | d3 | N | Nt
-hit: meta/roadmap/0.0/0.0.1.md:1108 | d3 | N | Nt
-hit: meta/roadmap/0.0/0.0.1.md:1172 | item7 | N | Nt: block 8's Expect, the check by subject's output
-hit: meta/roadmap/0.0/0.0.1.md:1201 | item7 | N | Nt
-hit: meta/roadmap/0.0/0.0.1.md:1202 | item7 | N | Nt
-hit: meta/roadmap/0.0/0.0.1.md:1395 | item7 | N | Nw: the specification that fills a directory
-hit: meta/roadmap/0.0/0.0.1.md:1408 | d3 | N | Nn: the gate's D1 ... D3, named
-hit: meta/roadmap/0.0/0.0.1.md:1414 | d3 | N | Nn: DEF-345's figure quoted
-hit: meta/roadmap/0.0/0.0.1.md:1415 | item7 | A | E15b; probe 16 hands the kernel wild blocks alone: probe16:82, :100, :142-145, :173-176, :206, :209
-hit: meta/roadmap/0.0/0.0.1.md:1441 | d3 | N | Nt: the sweep table's verdict row
-hit: meta/roadmap/0.0/0.0.1.md:1442 | item7 | N | Nt: the sweep table's verdict row
-hit: meta/roadmap/0.0/0.0.1.md:1446 | d3 | N | Nt: the sweep control's misses
-hit: meta/roadmap/0.0/0.0.1.md:1448 | d3 | N | Nh
-hit: meta/roadmap/0.0/0.0.1.md:1453 | d3 | N | Nt: subjects the sweep finds elsewhere
-hit: meta/roadmap/0.0/0.0.1.md:1454 | d3 | N | Nt: as :1453
-hit: meta/roadmap/0.0/0.0.1.md:1456 | item7 | N | Nw: a heading step 6 fills
-hit: meta/roadmap/0.0/0.0.1.md:1475 | item7 | N | Nt: the check by subject's table, a row's counts
-hit: meta/roadmap/0.0/0.0.1.md:1476 | d3 | N | Nt: the subjects table's row
-hit: meta/roadmap/0.0/0.0.1.md:1478 | item7 | N | Nt: the check by subject's table, a row's counts
-hit: meta/roadmap/0.0/0.0.1.md:1486 | item7 | N | Nt: a tool's or run's text (a pattern, heading, commit subject, Expect account or reading list)
-hit: meta/roadmap/0.0/0.0.1.md:1491 | item7 | N | Na: 0.1.2's checklist item, handed on
-hit: meta/roadmap/0.0/0.0.1.md:1496 | d3 | N | Nt: §5's census paragraph, this part's: the grep and its counts
-hit: meta/roadmap/0.0/0.0.1.md:1498 | d3 | N | Nt: §5's census paragraph, this part's: the grep and its counts
-hit: meta/roadmap/0.0/0.0.1.md:1499 | d3 | N | Nh: §5's census paragraph: the hits stale at 989cead and what corrected them
-hit: meta/roadmap/0.0/0.0.1.md:1501 | d3 | N | Nh: as :1499
-hit: meta/roadmap/0.0/0.0.1.md:1502 | item7 | N | Nh: as :1499
-hit: meta/roadmap/0.0/0.0.1.md:1503 | d3 | N | Nh: as :1499
-hit: meta/roadmap/0.0/0.0.1.md:1536 | item7 | N | Nw: a heading filled
-hit: meta/roadmap/0.0/0.0.1.md:1537 | d3 | N | Na: an acceptance box
-hit: meta/roadmap/0.0/0.0.1.md:1538 | d3 | N | Na: an acceptance box
-hit: meta/roadmap/0.0/0.0.1.md:1577 | item7 | N | Nk
-hit: meta/roadmap/0.0/0.0.1.md:1579 | item7 | A | no probe round-trips sockaddr_un's 110: probe02:119-123 (bind length 2, length 8)
-hit: meta/roadmap/0.0/0.0.1.md:1580 | item7 | A | as :1579; probe02:120 length 8, :123 sentinel from 8
-hit: meta/roadmap/0.0/0.0.1.md:1581 | item7 | A | E02un, E02sz; SK-016's second dated note
-hit: meta/roadmap/0.0/0.0.1.md:1582 | item7 | N | Na: 0.1.2's leg, specified
-hit: meta/roadmap/0.0/0.0.1.md:1583 | item7 | N | Na: as :1582
-hit: meta/roadmap/0.0/0.0.1.md:1584 | item7 | N | Na: as :1582
-hit: meta/roadmap/0.0/0.0.1.md:1585 | item7 | N | Na: the leg's terms for cycle 0.1.2
-hit: meta/roadmap/0.0/0.0.1.md:1586 | item7 | N | Na: as :1582
-hit: meta/roadmap/0.0/0.0.1.md:1587 | item7 | N | Na: as :1582
-hit: meta/roadmap/0.0/0.0.1.md:1588 | item7 | A | ADDRESS_MODEL.md :115-117 (A-4 unmet for sockaddr_un's 110); no src/ code yet
-hit: meta/roadmap/0.0/0.0.1.md:1599 | d3 | N | Na: 0.0.3's tree check
-hit: meta/roadmap/0.0/0.0.1.md:1600 | item7+d3 | N | Nn: a safety reading
-hit: meta/roadmap/0.0/0.0.1.md:1612 | item7 | N | Nh: a broken patch's context named
-hit: meta/roadmap/0.0/0.0.1.md:1614 | d3 | N | Nt: a tool's or run's text (a pattern, heading, commit subject, Expect account or reading list)
-hit: meta/roadmap/0.0/0.0.1.md:1623 | item7+d3 | N | Nh: names 0.0.5.md:650 for its re-cut
-hit: meta/roadmap/0.0/0.0.1.md:1624 | item7 | N | Nh: as :1623
-hit: meta/roadmap/0.0/0.0.1.md:1642 | d3 | N | Nw: rules defined in their files
-hit: meta/roadmap/0.0/0.0.1.md:1655 | item7 | N | Nk: CI's loopback
-hit: meta/roadmap/0.0/0.0.1.md:1674 | d3 | N | Nh
-hit: meta/roadmap/0.0/0.0.1.md:1675 | item7 | N | Nh
-hit: meta/roadmap/0.0/0.0.1.md:1676 | item7 | N | Nt: a tool's or run's text (a pattern, heading, commit subject, Expect account or reading list)
-hit: meta/roadmap/0.0/0.0.1.md:1696 | item7 | N | Nh
-hit: meta/roadmap/0.0/0.0.1.md:1697 | d3 | N | Nh
-hit: meta/roadmap/0.0/0.0.1.md:1698 | item7+d3 | N | Nh
-hit: meta/roadmap/0.0/0.0.1.md:1708 | d3 | N | Nh
-hit: meta/roadmap/0.0/0.0.1.md:1709 | item7 | N | Nh
-hit: meta/roadmap/0.0/0.0.1.md:1710 | item7 | N | Nh
-hit: meta/roadmap/0.0/0.0.1.md:1714 | d3 | N | Nh: §9's fix round 2 part 2 heading, the ruling and D3's class rule
-hit: meta/roadmap/0.0/0.0.1.md:1719 | d3 | N | Nt: §9's part 2 table, the census's row
-hit: meta/roadmap/0.0/0.0.1.md:1720 | d3 | N | Nh: §9's part 2 table, the D3 correction's row
-hit: meta/roadmap/0.0/0.0.1.md:1721 | item7 | N | Nh: §9's part 2 table, row 03's correction
-hit: meta/roadmap/0.0/0.0.1.md:1737 | d3 | N | Nn: a safety reading of pointers
-hit: meta/roadmap/0.0/0.0.1.md:1738 | item7+d3 | N | Nn: a safety reading of pointers
-hit: meta/roadmap/0.0/0.0.1.md:1780 | item7 | N | Nw: a number written back as its label
-hit: meta/roadmap/0.0/0.0.1.md:1826 | item7 | N | Nh
-hit: meta/roadmap/0.0/0.0.1.md:1832 | d3 | N | Nt: a tool's or run's text (a pattern, heading, commit subject, Expect account or reading list)
-hit: meta/roadmap/0.0/0.0.1.md:1844 | item7 | N | Nh
-hit: meta/roadmap/0.0/0.0.1.md:1847 | item7+d3 | N | Nh
-hit: meta/roadmap/0.0/0.0.1.md:1848 | item7 | N | Nt: a tool's or run's text (a pattern, heading, commit subject, Expect account or reading list)
-hit: meta/roadmap/0.0/0.0.1.md:1849 | item7 | N | Nh
-hit: meta/roadmap/0.0/0.0.1.md:1851 | item7 | N | Nh
-hit: meta/roadmap/0.0/0.0.1.md:1852 | item7 | N | Nh
-hit: meta/roadmap/0.0/0.0.1.md:1857 | d3 | N | Nh
-hit: meta/roadmap/0.0/0.0.1.md:1862 | item7 | N | Nt: a tool's or run's text (a pattern, heading, commit subject, Expect account or reading list)
-hit: meta/roadmap/0.0/0.0.1.md:1873 | d3 | N | Nh: §12's part 2 entry, an account of the correction
-hit: meta/roadmap/0.0/0.0.1.md:1874 | d3 | N | Nh: as :1873
-hit: meta/roadmap/0.0/0.0.1.md:1875 | item7 | N | Nh: as :1873
-hit: meta/roadmap/0.0/0.0.1.md:1894 | item7 | A | no probe round-trips sockaddr_un's 110: probe02:119-123
-hit: meta/roadmap/0.0/0.0.1.md:1896 | item7 | N | Nh: the seat's ruling, its account
-hit: meta/roadmap/0.0/0.0.1.md:1898 | item7 | N | Na: 0.1.2's leg, specified
-hit: meta/roadmap/0.0/0.0.1.md:1899 | item7 | N | Na: the ruling's terms for cycle 0.1.2
+hit: meta/roadmap/0.0/0.0.1.md:64 | d3 | A | E15b at 84f79d41: this re-cut's account of probe 15b, refused NITPICK-ASSIGN-001 at 24:20 since DEF-345's fix (landing 177b); the $$m face of D3 open at 2e1cb4a, closed at the pin
+hit: meta/roadmap/0.0/0.0.1.md:78 | item7 | N | Nw: the comparator reads a label back
+hit: meta/roadmap/0.0/0.0.1.md:89 | d3 | A | E15b at 84f79d41: this re-cut's account of probe 15b, refused NITPICK-ASSIGN-001 at 24:20 since DEF-345's fix (landing 177b); the $$m face of D3 open at 2e1cb4a, closed at the pin
+hit: meta/roadmap/0.0/0.0.1.md:91 | d3 | A | E15b at 84f79d41: this re-cut's account of probe 15b, refused NITPICK-ASSIGN-001 at 24:20 since DEF-345's fix (landing 177b); the $$m face of D3 open at 2e1cb4a, closed at the pin
+hit: meta/roadmap/0.0/0.0.1.md:109 | d3 | N | Nw: a stale row
+hit: meta/roadmap/0.0/0.0.1.md:165 | item7+d3 | A | E15b at 84f79d41: this re-cut's account of probe 15b, refused NITPICK-ASSIGN-001 at 24:20 since DEF-345's fix (landing 177b); the $$m face of D3 open at 2e1cb4a, closed at the pin
+hit: meta/roadmap/0.0/0.0.1.md:180 | d3 | N | Nn: a reading list naming DEF-345's rule
+hit: meta/roadmap/0.0/0.0.1.md:205 | d3 | A | E15b at 84f79d41: this re-cut's account of probe 15b, refused NITPICK-ASSIGN-001 at 24:20 since DEF-345's fix (landing 177b); the $$m face of D3 open at 2e1cb4a, closed at the pin
+hit: meta/roadmap/0.0/0.0.1.md:214 | d3 | N | Nn: probes named
+hit: meta/roadmap/0.0/0.0.1.md:239 | item7 | N | Nk
+hit: meta/roadmap/0.0/0.0.1.md:267 | d3 | N | Nn: probes named in a safety reading
+hit: meta/roadmap/0.0/0.0.1.md:269 | item7 | N | Nn: probe 16's code sites in a safety reading
+hit: meta/roadmap/0.0/0.0.1.md:270 | item7 | N | Nn: the probes' code shapes
+hit: meta/roadmap/0.0/0.0.1.md:271 | item7 | N | Nn: the sentinel byte's constant
+hit: meta/roadmap/0.0/0.0.1.md:287 | d3 | N | Nw: rules defined in their files
+hit: meta/roadmap/0.0/0.0.1.md:475 | item7+d3 | N | Nt
+hit: meta/roadmap/0.0/0.0.1.md:476 | d3 | N | Nt
+hit: meta/roadmap/0.0/0.0.1.md:529 | item7 | N | Nw: the specification that fills a directory
+hit: meta/roadmap/0.0/0.0.1.md:679 | d3 | N | Nt: a tool's or run's text (a pattern, heading, commit subject, Expect account or reading list)
+hit: meta/roadmap/0.0/0.0.1.md:686 | item7 | N | Nh: step 7's account of probe 02's header corrected
+hit: meta/roadmap/0.0/0.0.1.md:687 | item7 | N | Nh: as :651
+hit: meta/roadmap/0.0/0.0.1.md:690 | d3 | N | Nh: step 7's list of dated notes on D3
+hit: meta/roadmap/0.0/0.0.1.md:691 | d3 | N | Nh: as :655
+hit: meta/roadmap/0.0/0.0.1.md:692 | item7 | A | probe 16 round-trips three of the four: E16ss, E16cm, E16pc
+hit: meta/roadmap/0.0/0.0.1.md:693 | d3 | N | Nh: as :655
+hit: meta/roadmap/0.0/0.0.1.md:694 | item7 | N | Nn: the texts step 7 corrects
+hit: meta/roadmap/0.0/0.0.1.md:696 | d3 | N | Nh: as :655
+hit: meta/roadmap/0.0/0.0.1.md:699 | d3 | N | Nt: a tool's or run's text (a pattern, heading, commit subject, Expect account or reading list)
+hit: meta/roadmap/0.0/0.0.1.md:701 | d3 | A | E15b at 84f79d41: this re-cut's account of probe 15b, refused NITPICK-ASSIGN-001 at 24:20 since DEF-345's fix (landing 177b); the $$m face of D3 open at 2e1cb4a, closed at the pin
+hit: meta/roadmap/0.0/0.0.1.md:702 | d3 | A | E15b at 84f79d41: this re-cut's account of probe 15b, refused NITPICK-ASSIGN-001 at 24:20 since DEF-345's fix (landing 177b); the $$m face of D3 open at 2e1cb4a, closed at the pin
+hit: meta/roadmap/0.0/0.0.1.md:703 | d3 | A | E15b at 84f79d41: this re-cut's account of probe 15b, refused NITPICK-ASSIGN-001 at 24:20 since DEF-345's fix (landing 177b); the $$m face of D3 open at 2e1cb4a, closed at the pin
+hit: meta/roadmap/0.0/0.0.1.md:704 | item7 | N | Nt: this plan's text naming a probe or the kernel, crediting no structure with a size or a round trip
+hit: meta/roadmap/0.0/0.0.1.md:705 | d3 | A | E15b at 84f79d41: this re-cut's account of probe 15b, refused NITPICK-ASSIGN-001 at 24:20 since DEF-345's fix (landing 177b); the $$m face of D3 open at 2e1cb4a, closed at the pin
+hit: meta/roadmap/0.0/0.0.1.md:712 | item7 | N | Nt: a block's command or Expect line, a run's text
+hit: meta/roadmap/0.0/0.0.1.md:723 | item7 | N | Nt
+hit: meta/roadmap/0.0/0.0.1.md:725 | item7 | N | Nt
+hit: meta/roadmap/0.0/0.0.1.md:736 | item7 | N | Nt
+hit: meta/roadmap/0.0/0.0.1.md:744 | d3 | N | Nt: an Expect line or a block's command, a run's text (E15b at 84f79d41: probe15b refused, 24:20)
+hit: meta/roadmap/0.0/0.0.1.md:745 | d3 | N | Nt
+hit: meta/roadmap/0.0/0.0.1.md:747 | d3 | N | Nt: an Expect line or a block's command, a run's text (E15b at 84f79d41: probe15b refused, 24:20)
+hit: meta/roadmap/0.0/0.0.1.md:775 | item7 | N | Nt: step 8's census paragraph, this part's, naming the grep's subjects
+hit: meta/roadmap/0.0/0.0.1.md:776 | item7+d3 | N | Nt: as :738
+hit: meta/roadmap/0.0/0.0.1.md:797 | d3 | N | Nt
+hit: meta/roadmap/0.0/0.0.1.md:838 | d3 | N | Nt
+hit: meta/roadmap/0.0/0.0.1.md:839 | item7 | N | Nt
+hit: meta/roadmap/0.0/0.0.1.md:901 | d3 | N | Nt
+hit: meta/roadmap/0.0/0.0.1.md:906 | item7 | N | Nt
+hit: meta/roadmap/0.0/0.0.1.md:932 | item7 | N | Nt: block 8's Expect, the check by subject's output
+hit: meta/roadmap/0.0/0.0.1.md:941 | d3 | N | Nt
+hit: meta/roadmap/0.0/0.0.1.md:942 | d3 | N | Nt
+hit: meta/roadmap/0.0/0.0.1.md:948 | d3 | N | Nt
+hit: meta/roadmap/0.0/0.0.1.md:957 | item7 | N | Nt
+hit: meta/roadmap/0.0/0.0.1.md:986 | item7 | N | Nt
+hit: meta/roadmap/0.0/0.0.1.md:996 | item7 | N | Nt
+hit: meta/roadmap/0.0/0.0.1.md:997 | d3 | N | Nt
+hit: meta/roadmap/0.0/0.0.1.md:1003 | d3 | N | Nt
+hit: meta/roadmap/0.0/0.0.1.md:1005 | item7 | N | Nt
+hit: meta/roadmap/0.0/0.0.1.md:1012 | item7 | N | Nt
+hit: meta/roadmap/0.0/0.0.1.md:1032 | item7 | N | Nt: block 8's Expect, the check by subject's output
+hit: meta/roadmap/0.0/0.0.1.md:1038 | d3 | N | Nt
+hit: meta/roadmap/0.0/0.0.1.md:1042 | d3 | N | Nt
+hit: meta/roadmap/0.0/0.0.1.md:1052 | item7 | N | Nt: a block's command or Expect line, a run's text
+hit: meta/roadmap/0.0/0.0.1.md:1057 | item7 | N | Nt: block 8's Expect, the check by subject's output
+hit: meta/roadmap/0.0/0.0.1.md:1115 | item7 | N | Nt
+hit: meta/roadmap/0.0/0.0.1.md:1119 | item7 | N | Nt
+hit: meta/roadmap/0.0/0.0.1.md:1120 | item7 | N | Nt
+hit: meta/roadmap/0.0/0.0.1.md:1121 | item7 | N | Nt
+hit: meta/roadmap/0.0/0.0.1.md:1122 | item7 | N | Nt
+hit: meta/roadmap/0.0/0.0.1.md:1123 | item7 | N | Nt
+hit: meta/roadmap/0.0/0.0.1.md:1124 | item7 | N | Nt
+hit: meta/roadmap/0.0/0.0.1.md:1125 | item7 | N | Nt
+hit: meta/roadmap/0.0/0.0.1.md:1126 | item7 | N | Nt
+hit: meta/roadmap/0.0/0.0.1.md:1127 | d3 | N | Nt: a block's command or Expect line, a run's text
+hit: meta/roadmap/0.0/0.0.1.md:1144 | d3 | N | Nt
+hit: meta/roadmap/0.0/0.0.1.md:1145 | d3 | N | Nt
+hit: meta/roadmap/0.0/0.0.1.md:1146 | d3 | N | Nt
+hit: meta/roadmap/0.0/0.0.1.md:1147 | d3 | N | Nt: an Expect line or a block's command, a run's text (E15b at 84f79d41: probe15b refused, 24:20)
+hit: meta/roadmap/0.0/0.0.1.md:1211 | item7 | N | Nt: a block's command or Expect line, a run's text
+hit: meta/roadmap/0.0/0.0.1.md:1239 | item7 | N | Nt
+hit: meta/roadmap/0.0/0.0.1.md:1240 | item7 | N | Nt
+hit: meta/roadmap/0.0/0.0.1.md:1433 | item7 | N | Nw: the specification that fills a directory
+hit: meta/roadmap/0.0/0.0.1.md:1446 | d3 | N | Nn: the gate's D1 ... D3, named
+hit: meta/roadmap/0.0/0.0.1.md:1452 | d3 | N | Nn: DEF-345's figure quoted
+hit: meta/roadmap/0.0/0.0.1.md:1453 | item7 | A | E15b; probe 16 hands the kernel wild blocks alone: probe16:82, :100, :142-145, :173-176, :206, :209
+hit: meta/roadmap/0.0/0.0.1.md:1479 | d3 | N | Nt: the sweep table's verdict row
+hit: meta/roadmap/0.0/0.0.1.md:1480 | item7 | N | Nt: the sweep table's verdict row
+hit: meta/roadmap/0.0/0.0.1.md:1484 | d3 | N | Nt: the sweep control's misses
+hit: meta/roadmap/0.0/0.0.1.md:1486 | d3 | N | Nh
+hit: meta/roadmap/0.0/0.0.1.md:1491 | d3 | N | Nt: subjects the sweep finds elsewhere
+hit: meta/roadmap/0.0/0.0.1.md:1492 | d3 | N | Nt: as :1453
+hit: meta/roadmap/0.0/0.0.1.md:1494 | item7 | N | Nw: a heading step 6 fills
+hit: meta/roadmap/0.0/0.0.1.md:1513 | item7 | N | Nt: the check by subject's table, a row's counts
+hit: meta/roadmap/0.0/0.0.1.md:1514 | d3 | N | Nt: the subjects table's row
+hit: meta/roadmap/0.0/0.0.1.md:1516 | item7 | N | Nt: the check by subject's table, a row's counts
+hit: meta/roadmap/0.0/0.0.1.md:1524 | item7 | N | Nt: a tool's or run's text (a pattern, heading, commit subject, Expect account or reading list)
+hit: meta/roadmap/0.0/0.0.1.md:1529 | item7 | N | Na: 0.1.2's checklist item, handed on
+hit: meta/roadmap/0.0/0.0.1.md:1534 | d3 | N | Nt: §5's census paragraph, this part's: the grep and its counts
+hit: meta/roadmap/0.0/0.0.1.md:1536 | d3 | N | Nt: §5's census paragraph, this part's: the grep and its counts
+hit: meta/roadmap/0.0/0.0.1.md:1537 | d3 | N | Nh: §5's census paragraph: the hits stale at 989cead and what corrected them
+hit: meta/roadmap/0.0/0.0.1.md:1539 | d3 | N | Nh: as :1499
+hit: meta/roadmap/0.0/0.0.1.md:1540 | item7 | N | Nh: as :1499
+hit: meta/roadmap/0.0/0.0.1.md:1541 | d3 | N | Nh: as :1499
+hit: meta/roadmap/0.0/0.0.1.md:1574 | item7 | N | Nw: a heading filled
+hit: meta/roadmap/0.0/0.0.1.md:1575 | d3 | N | Na: an acceptance box
+hit: meta/roadmap/0.0/0.0.1.md:1576 | d3 | N | Na: an acceptance box
+hit: meta/roadmap/0.0/0.0.1.md:1597 | d3 | A | E15b at 84f79d41: this re-cut's account of probe 15b, refused NITPICK-ASSIGN-001 at 24:20 since DEF-345's fix (landing 177b); the $$m face of D3 open at 2e1cb4a, closed at the pin
+hit: meta/roadmap/0.0/0.0.1.md:1620 | item7 | N | Nk
+hit: meta/roadmap/0.0/0.0.1.md:1622 | item7 | A | no probe round-trips sockaddr_un's 110: probe02:119-123 (bind length 2, length 8)
+hit: meta/roadmap/0.0/0.0.1.md:1623 | item7 | A | as :1579; probe02:120 length 8, :123 sentinel from 8
+hit: meta/roadmap/0.0/0.0.1.md:1624 | item7 | A | E02un, E02sz; SK-016's second dated note
+hit: meta/roadmap/0.0/0.0.1.md:1625 | item7 | N | Na: 0.1.2's leg, specified
+hit: meta/roadmap/0.0/0.0.1.md:1626 | item7 | N | Na: as :1582
+hit: meta/roadmap/0.0/0.0.1.md:1627 | item7 | N | Na: as :1582
+hit: meta/roadmap/0.0/0.0.1.md:1628 | item7 | N | Na: the leg's terms for cycle 0.1.2
+hit: meta/roadmap/0.0/0.0.1.md:1629 | item7 | N | Na: as :1582
+hit: meta/roadmap/0.0/0.0.1.md:1630 | item7 | N | Na: as :1582
+hit: meta/roadmap/0.0/0.0.1.md:1631 | item7 | A | ADDRESS_MODEL.md :115-117 (A-4 unmet for sockaddr_un's 110); no src/ code yet
+hit: meta/roadmap/0.0/0.0.1.md:1642 | d3 | N | Na: 0.0.3's tree check
+hit: meta/roadmap/0.0/0.0.1.md:1643 | item7+d3 | N | Nn: a safety reading
+hit: meta/roadmap/0.0/0.0.1.md:1655 | item7 | N | Nh: a broken patch's context named
+hit: meta/roadmap/0.0/0.0.1.md:1657 | d3 | N | Nt: a tool's or run's text (a pattern, heading, commit subject, Expect account or reading list)
+hit: meta/roadmap/0.0/0.0.1.md:1666 | item7+d3 | N | Nh: names 0.0.5.md:650 for its re-cut
+hit: meta/roadmap/0.0/0.0.1.md:1667 | item7 | N | Nh: as :1623
+hit: meta/roadmap/0.0/0.0.1.md:1685 | d3 | N | Nw: rules defined in their files
+hit: meta/roadmap/0.0/0.0.1.md:1698 | item7 | N | Nk: CI's loopback
+hit: meta/roadmap/0.0/0.0.1.md:1717 | d3 | N | Nh
+hit: meta/roadmap/0.0/0.0.1.md:1718 | item7 | N | Nh
+hit: meta/roadmap/0.0/0.0.1.md:1719 | item7 | N | Nt: a tool's or run's text (a pattern, heading, commit subject, Expect account or reading list)
+hit: meta/roadmap/0.0/0.0.1.md:1739 | item7 | N | Nh
+hit: meta/roadmap/0.0/0.0.1.md:1740 | d3 | N | Nh
+hit: meta/roadmap/0.0/0.0.1.md:1741 | item7+d3 | N | Nh
+hit: meta/roadmap/0.0/0.0.1.md:1751 | d3 | N | Nh
+hit: meta/roadmap/0.0/0.0.1.md:1752 | item7 | N | Nh
+hit: meta/roadmap/0.0/0.0.1.md:1753 | item7 | N | Nh
+hit: meta/roadmap/0.0/0.0.1.md:1757 | d3 | N | Nh: §9's fix round 2 part 2 heading, the ruling and D3's class rule
+hit: meta/roadmap/0.0/0.0.1.md:1762 | d3 | N | Nt: §9's part 2 table, the census's row
+hit: meta/roadmap/0.0/0.0.1.md:1763 | d3 | N | Nh: §9's part 2 table, the D3 correction's row
+hit: meta/roadmap/0.0/0.0.1.md:1764 | item7 | N | Nh: §9's part 2 table, row 03's correction
+hit: meta/roadmap/0.0/0.0.1.md:1780 | d3 | N | Nn: a safety reading of pointers
+hit: meta/roadmap/0.0/0.0.1.md:1781 | item7+d3 | N | Nn: a safety reading of pointers
+hit: meta/roadmap/0.0/0.0.1.md:1794 | d3 | A | E15b at 84f79d41: this re-cut's account of probe 15b, refused NITPICK-ASSIGN-001 at 24:20 since DEF-345's fix (landing 177b); the $$m face of D3 open at 2e1cb4a, closed at the pin
+hit: meta/roadmap/0.0/0.0.1.md:1797 | d3 | A | E15b at 84f79d41: this re-cut's account of probe 15b, refused NITPICK-ASSIGN-001 at 24:20 since DEF-345's fix (landing 177b); the $$m face of D3 open at 2e1cb4a, closed at the pin
+hit: meta/roadmap/0.0/0.0.1.md:1798 | d3 | A | E15b at 84f79d41: this re-cut's account of probe 15b, refused NITPICK-ASSIGN-001 at 24:20 since DEF-345's fix (landing 177b); the $$m face of D3 open at 2e1cb4a, closed at the pin
+hit: meta/roadmap/0.0/0.0.1.md:1806 | item7 | N | Nt: this plan's text naming a probe or the kernel, crediting no structure with a size or a round trip
+hit: meta/roadmap/0.0/0.0.1.md:1826 | d3 | A | E15b at 84f79d41: this re-cut's account of probe 15b, refused NITPICK-ASSIGN-001 at 24:20 since DEF-345's fix (landing 177b); the $$m face of D3 open at 2e1cb4a, closed at the pin
+hit: meta/roadmap/0.0/0.0.1.md:1857 | item7 | N | Nw: a number written back as its label
+hit: meta/roadmap/0.0/0.0.1.md:1903 | item7 | N | Nh
+hit: meta/roadmap/0.0/0.0.1.md:1909 | d3 | N | Nt: a tool's or run's text (a pattern, heading, commit subject, Expect account or reading list)
+hit: meta/roadmap/0.0/0.0.1.md:1921 | item7 | N | Nh
+hit: meta/roadmap/0.0/0.0.1.md:1924 | item7+d3 | N | Nh
+hit: meta/roadmap/0.0/0.0.1.md:1925 | item7 | N | Nt: a tool's or run's text (a pattern, heading, commit subject, Expect account or reading list)
+hit: meta/roadmap/0.0/0.0.1.md:1926 | item7 | N | Nh
+hit: meta/roadmap/0.0/0.0.1.md:1928 | item7 | N | Nh
+hit: meta/roadmap/0.0/0.0.1.md:1929 | item7 | N | Nh
+hit: meta/roadmap/0.0/0.0.1.md:1934 | d3 | N | Nh
+hit: meta/roadmap/0.0/0.0.1.md:1939 | item7 | N | Nt: a tool's or run's text (a pattern, heading, commit subject, Expect account or reading list)
+hit: meta/roadmap/0.0/0.0.1.md:1950 | d3 | N | Nh: §12's part 2 entry, an account of the correction
+hit: meta/roadmap/0.0/0.0.1.md:1951 | d3 | N | Nh: as :1873
+hit: meta/roadmap/0.0/0.0.1.md:1952 | item7 | N | Nh: as :1873
+hit: meta/roadmap/0.0/0.0.1.md:1968 | d3 | A | E15b at 84f79d41: this re-cut's account of probe 15b, refused NITPICK-ASSIGN-001 at 24:20 since DEF-345's fix (landing 177b); the $$m face of D3 open at 2e1cb4a, closed at the pin
+hit: meta/roadmap/0.0/0.0.1.md:1969 | d3 | A | E15b at 84f79d41: this re-cut's account of probe 15b, refused NITPICK-ASSIGN-001 at 24:20 since DEF-345's fix (landing 177b); the $$m face of D3 open at 2e1cb4a, closed at the pin
+hit: meta/roadmap/0.0/0.0.1.md:1970 | d3 | A | E15b at 84f79d41: this re-cut's account of probe 15b, refused NITPICK-ASSIGN-001 at 24:20 since DEF-345's fix (landing 177b); the $$m face of D3 open at 2e1cb4a, closed at the pin
+hit: meta/roadmap/0.0/0.0.1.md:1971 | d3 | A | E15b at 84f79d41: this re-cut's account of probe 15b, refused NITPICK-ASSIGN-001 at 24:20 since DEF-345's fix (landing 177b); the $$m face of D3 open at 2e1cb4a, closed at the pin
+hit: meta/roadmap/0.0/0.0.1.md:1997 | d3 | A | E15b at 84f79d41: this re-cut's account of probe 15b, refused NITPICK-ASSIGN-001 at 24:20 since DEF-345's fix (landing 177b); the $$m face of D3 open at 2e1cb4a, closed at the pin
+hit: meta/roadmap/0.0/0.0.1.md:2003 | item7 | A | no probe round-trips sockaddr_un's 110: probe02:119-123
+hit: meta/roadmap/0.0/0.0.1.md:2005 | item7 | N | Nh: the seat's ruling, its account
+hit: meta/roadmap/0.0/0.0.1.md:2007 | item7 | N | Na: 0.1.2's leg, specified
+hit: meta/roadmap/0.0/0.0.1.md:2008 | item7 | N | Na: the ruling's terms for cycle 0.1.2
 hit: meta/roadmap/0.0/0.0.1_tools/facts.sh:40 | item7 | N | Nk
 hit: meta/roadmap/0.0/0.0.1_tools/step1.patch:226 | item7 | N | Nk: the patch's copy of meta/specs/OPTION_MODEL.md:19, classed there
 hit: meta/roadmap/0.0/0.0.1_tools/step1.patch:241 | item7 | N | Nk: the patch's copy of meta/specs/TESTING.md:146, classed there
@@ -769,11 +820,11 @@ hit: meta/roadmap/0.0/0.0.1_tools/step3.patch:94 | d3 | N | Nw: the patch's copy
 hit: meta/roadmap/0.0/0.0.1_tools/step3.patch:159 | item7 | N | Nk: the probes' folder row, removed
 hit: meta/roadmap/0.0/0.0.1_tools/step3.patch:161 | item7 | N | Nk: the patch's copy of tests/README.md:5, classed there
 hit: meta/roadmap/0.0/0.0.1_tools/step4.patch:17 | item7 | N | Nk: the patch's copy of .github/workflows/ci.yml:11, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step4.patch:61 | item7 | N | Nk: the patch's copy of .github/workflows/ci.yml:55, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step4.patch:68 | item7 | N | Nw: the patch's copy of .github/workflows/ci.yml:62, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step4.patch:73 | item7 | N | Nk: the patch's copy of .github/workflows/ci.yml:67, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step4.patch:80 | item7 | N | Nt: the patch's copy of .github/workflows/ci.yml:74, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step4.patch:267 | item7 | N | Nk: the patch's copy of meta/DECISIONS.md:807, classed there
+hit: meta/roadmap/0.0/0.0.1_tools/step4.patch:63 | item7 | N | Nk: the patch's copy of .github/workflows/ci.yml:55, classed there
+hit: meta/roadmap/0.0/0.0.1_tools/step4.patch:70 | item7 | N | Nw: the patch's copy of .github/workflows/ci.yml:62, classed there
+hit: meta/roadmap/0.0/0.0.1_tools/step4.patch:75 | item7 | N | Nk: the patch's copy of .github/workflows/ci.yml:67, classed there
+hit: meta/roadmap/0.0/0.0.1_tools/step4.patch:82 | item7 | N | Nt: the patch's copy of .github/workflows/ci.yml:74, classed there
+hit: meta/roadmap/0.0/0.0.1_tools/step4.patch:285 | item7 | N | Nk: the patch's copy of meta/DECISIONS.md:807, classed there
 hit: meta/roadmap/0.0/0.0.1_tools/step5.patch:28 | d3 | N | Nw: the patch's copy of meta/DECISIONS.md:840, classed there
 hit: meta/roadmap/0.0/0.0.1_tools/step5.patch:47 | item7 | N | Nk: the patch's copy of meta/research/CURRENCY.md:3, classed there
 hit: meta/roadmap/0.0/0.0.1_tools/step5.patch:49 | d3 | N | Nw: the patch's copy of meta/research/CURRENCY.md:5, classed there
@@ -832,12 +883,12 @@ hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:109 | d3 | N | Nn: the patch's cop
 hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:110 | item7+d3 | D | the patch's copy of meta/research/CURRENCY.md:64, classed there [989cead: S]
 hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:111 | item7+d3 | D | removed by this hunk; its added lines :112-114 (CURRENCY.md:65-67) carry the correction, this part's [989cead: S]
 hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:112 | d3 | D | the patch's copy of meta/research/CURRENCY.md:65, classed there [989cead: S]
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:113 | d3 | D | the patch's copy of meta/research/CURRENCY.md:66, classed there [989cead: S]
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:114 | item7+d3 | D | the patch's copy of meta/research/CURRENCY.md:67, classed there [989cead: S]
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:113 | d3 | D | this re-cut's dated note as re-worded at 84f79d41 (step7.patch): the $$m face of D3 open at 2e1cb4a, refused at the pin by DEF-345's fix (landing 177b; probe15b, E15b); not every road (Eroads)
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:114 | item7+d3 | D | this re-cut's dated note as re-worded at 84f79d41 (step7.patch): the $$m face of D3 open at 2e1cb4a, refused at the pin by DEF-345's fix (landing 177b; probe15b, E15b); not every road (Eroads)
 hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:126 | d3 | D | the patch's copy of 0.0.0.md:630, classed there [989cead: S]
 hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:127 | d3 | D | the patch's copy of 0.0.0.md:631, classed there [989cead: S]
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:128 | d3 | D | the patch's copy of 0.0.0.md:632, classed there [989cead: S]
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:129 | d3 | D | the patch's copy of 0.0.0.md:633, classed there [989cead: S]
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:128 | d3 | D | this re-cut's dated note as re-worded at 84f79d41 (step7.patch): the $$m face of D3 open at 2e1cb4a, refused at the pin by DEF-345's fix (landing 177b; probe15b, E15b); not every road (Eroads)
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:129 | d3 | D | this re-cut's dated note as re-worded at 84f79d41 (step7.patch): the $$m face of D3 open at 2e1cb4a, refused at the pin by DEF-345's fix (landing 177b; probe15b, E15b); not every road (Eroads)
 hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:135 | d3 | D | the patch's copy of 0.0.0.md:928, classed there [989cead: S]
 hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:138 | item7 | A | the patch's copy of 0.0.0.md:931, classed there
 hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:139 | item7 | A | the patch's copy of 0.0.0.md:932, classed there
@@ -846,7 +897,7 @@ hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:141 | item7 | A | the patch's copy
 hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:142 | item7 | A | the patch's copy of 0.0.0.md:935, classed there
 hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:143 | item7 | A | the patch's copy of 0.0.0.md:936, classed there
 hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:144 | d3 | D | the patch's copy of 0.0.0.md:937, classed there [989cead: S]
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:145 | d3 | D | the patch's copy of 0.0.0.md:938, classed there [989cead: S]
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:145 | d3 | D | this re-cut's dated note as re-worded at 84f79d41 (step7.patch): the $$m face of D3 open at 2e1cb4a, refused at the pin by DEF-345's fix (landing 177b; probe15b, E15b); not every road (Eroads)
 hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:151 | item7+d3 | A | the patch's copy of 0.0.0.md:1319, classed there
 hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:152 | d3 | A | the patch's copy of 0.0.0.md:1320, classed there
 hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:154 | item7 | A | the patch's copy of 0.0.0.md:1322, classed there
@@ -884,7 +935,7 @@ hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:252 | item7 | A | the patch's copy
 hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:253 | item7 | A | the patch's copy of meta/specs/ADDRESS_MODEL.md:114, classed there
 hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:254 | item7 | A | the patch's copy of meta/specs/ADDRESS_MODEL.md:115, classed there
 hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:255 | item7 | A | the patch's copy of meta/specs/ADDRESS_MODEL.md:116, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:261 | d3 | N | Nt: a patch's header: a file's name, or git's echo of a line before the hunk
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:261 | d3 | D | this re-cut's dated note as re-worded at 84f79d41 (step7.patch): the $$m face of D3 open at 2e1cb4a, refused at the pin by DEF-345's fix (landing 177b; probe15b, E15b); not every road (Eroads)
 hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:262 | d3 | D | the patch's copy of meta/specs/ADDRESS_MODEL.md:282, classed there [989cead: S]
 hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:263 | d3 | D | the patch's copy of meta/specs/ADDRESS_MODEL.md:283, classed there [989cead: S]
 hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:265 | d3 | D | the patch's copy of meta/specs/ADDRESS_MODEL.md:285, classed there [989cead: S]
@@ -892,90 +943,94 @@ hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:266 | d3 | A | the patch's copy of
 hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:267 | d3 | A | the patch's copy of meta/specs/ADDRESS_MODEL.md:287, classed there
 hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:268 | d3 | A | the patch's copy of meta/specs/ADDRESS_MODEL.md:288, classed there
 hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:269 | item7+d3 | A | the patch's copy of meta/specs/ADDRESS_MODEL.md:289, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:270 | d3 | D | the patch's copy of meta/specs/ADDRESS_MODEL.md:290, classed there [989cead: S]
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:271 | d3 | D | the patch's copy of meta/specs/ADDRESS_MODEL.md:291, classed there [989cead: S]
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:272 | d3 | D | the patch's copy of meta/specs/ADDRESS_MODEL.md:292, classed there [989cead: S]
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:275 | d3 | A | the patch's copy of meta/specs/ADDRESS_MODEL.md:295, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:277 | d3 | A | the patch's copy of meta/specs/ADDRESS_MODEL.md:297, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:288 | item7 | N | Nn: the patch's copy of meta/specs/ANCILLARY_MODEL.md:162, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:290 | item7 | A | the patch's copy of meta/specs/ANCILLARY_MODEL.md:164, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:291 | item7 | A | the patch's copy of meta/specs/ANCILLARY_MODEL.md:165, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:292 | item7 | A | the patch's copy of meta/specs/ANCILLARY_MODEL.md:166, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:293 | item7 | A | the patch's copy of meta/specs/ANCILLARY_MODEL.md:167, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:320 | item7 | N | Nk: a removed line
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:337 | item7 | N | Nk: the patch's copy of tests/probe/README.md:4, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:344 | d3 | D | the patch's copy of tests/probe/README.md:41, classed there [989cead: S]
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:345 | d3 | A | the patch's copy of tests/probe/README.md:42, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:346 | d3 | D | the patch's copy of tests/probe/README.md:43, classed there [989cead: S]
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:349 | d3 | A | the patch's copy of tests/probe/README.md:45, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:350 | d3 | A | the patch's copy of tests/probe/README.md:46, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:351 | d3 | D | the patch's copy of tests/probe/README.md:47, classed there [989cead: S]
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:352 | d3 | D | the patch's copy of tests/probe/README.md:48, classed there [989cead: S]
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:353 | item7 | A | the patch's copy of tests/probe/README.md:49, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:354 | item7 | A | the patch's copy of tests/probe/README.md:50, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:355 | item7 | A | the patch's copy of tests/probe/README.md:51, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:356 | item7 | A | the patch's copy of tests/probe/README.md:52, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:357 | item7 | N | Nt: a patch's header: a file's name, or git's echo of a line before the hunk
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:359 | item7 | N | Nt: a patch's header: a file's name, or git's echo of a line before the hunk
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:360 | item7 | N | Nt: a patch's header: a file's name, or git's echo of a line before the hunk
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:364 | item7 | D | removed by this hunk; its added lines :365, :373-378 (probe02:3, :5-10) carry the correction, part 1's [989cead: S]
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:365 | item7 | D | the patch's copy of tests/probe/probe02_sockaddr_layout.npk:3, classed there [989cead: S, "THROUGH THE KERNEL" over the header below]
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:367 | item7 | D | as :364 [989cead: S]
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:368 | item7 | D | as :364 [989cead: S]
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:369 | item7 | D | as :364 [989cead: S]
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:370 | item7 | D | as :364 [989cead: S]
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:270 | d3 | D | this re-cut's dated note as re-worded at 84f79d41 (step7.patch): the $$m face of D3 open at 2e1cb4a, refused at the pin by DEF-345's fix (landing 177b; probe15b, E15b); not every road (Eroads)
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:271 | d3 | D | this re-cut's dated note as re-worded at 84f79d41 (step7.patch): the $$m face of D3 open at 2e1cb4a, refused at the pin by DEF-345's fix (landing 177b; probe15b, E15b); not every road (Eroads)
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:272 | d3 | D | this re-cut's dated note as re-worded at 84f79d41 (step7.patch): the $$m face of D3 open at 2e1cb4a, refused at the pin by DEF-345's fix (landing 177b; probe15b, E15b); not every road (Eroads)
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:273 | d3 | D | this re-cut's dated note as re-worded at 84f79d41 (step7.patch): the $$m face of D3 open at 2e1cb4a, refused at the pin by DEF-345's fix (landing 177b; probe15b, E15b); not every road (Eroads)
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:274 | d3 | D | this re-cut's dated note as re-worded at 84f79d41 (step7.patch): the $$m face of D3 open at 2e1cb4a, refused at the pin by DEF-345's fix (landing 177b; probe15b, E15b); not every road (Eroads)
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:277 | d3 | A | the patch's copy of meta/specs/ADDRESS_MODEL.md:295, classed there
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:280 | d3 | A | the patch's copy of meta/specs/ADDRESS_MODEL.md:297, classed there
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:291 | item7 | N | Nn: the patch's copy of meta/specs/ANCILLARY_MODEL.md:162, classed there
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:293 | item7 | A | the patch's copy of meta/specs/ANCILLARY_MODEL.md:164, classed there
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:294 | item7 | A | the patch's copy of meta/specs/ANCILLARY_MODEL.md:165, classed there
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:295 | item7 | A | the patch's copy of meta/specs/ANCILLARY_MODEL.md:166, classed there
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:296 | item7 | A | the patch's copy of meta/specs/ANCILLARY_MODEL.md:167, classed there
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:323 | item7 | N | Nk: a removed line
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:340 | item7 | N | Nk: the patch's copy of tests/probe/README.md:4, classed there
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:347 | d3 | D | the patch's copy of tests/probe/README.md:41, classed there [989cead: S]
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:348 | d3 | A | the patch's copy of tests/probe/README.md:42, classed there
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:349 | d3 | D | the patch's copy of tests/probe/README.md:43, classed there [989cead: S]
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:352 | d3 | A | the patch's copy of tests/probe/README.md:45, classed there
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:353 | d3 | D | this re-cut's dated note as re-worded at 84f79d41 (step7.patch): the $$m face of D3 open at 2e1cb4a, refused at the pin by DEF-345's fix (landing 177b; probe15b, E15b); not every road (Eroads)
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:354 | d3 | D | this re-cut's dated note as re-worded at 84f79d41 (step7.patch): the $$m face of D3 open at 2e1cb4a, refused at the pin by DEF-345's fix (landing 177b; probe15b, E15b); not every road (Eroads)
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:355 | d3 | D | this re-cut's dated note as re-worded at 84f79d41 (step7.patch): the $$m face of D3 open at 2e1cb4a, refused at the pin by DEF-345's fix (landing 177b; probe15b, E15b); not every road (Eroads)
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:356 | d3 | D | this re-cut's dated note as re-worded at 84f79d41 (step7.patch): the $$m face of D3 open at 2e1cb4a, refused at the pin by DEF-345's fix (landing 177b; probe15b, E15b); not every road (Eroads)
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:357 | item7 | A | the patch's copy of tests/probe/README.md:49, classed there
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:358 | item7 | A | the patch's copy of tests/probe/README.md:50, classed there
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:359 | item7 | A | the patch's copy of tests/probe/README.md:51, classed there
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:360 | item7 | A | the patch's copy of tests/probe/README.md:52, classed there
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:361 | item7 | N | Nt: a patch's header: a file's name, or git's echo of a line before the hunk
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:363 | item7 | N | Nt: a patch's header: a file's name, or git's echo of a line before the hunk
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:364 | item7 | N | Nt: a patch's header: a file's name, or git's echo of a line before the hunk
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:368 | item7 | D | removed by this hunk; its added lines :365, :373-378 (probe02:3, :5-10) carry the correction, part 1's [989cead: S]
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:369 | item7 | D | the patch's copy of tests/probe/probe02_sockaddr_layout.npk:3, classed there [989cead: S, "THROUGH THE KERNEL" over the header below]
 hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:371 | item7 | D | as :364 [989cead: S]
 hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:372 | item7 | D | as :364 [989cead: S]
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:373 | item7 | D | the patch's copy of tests/probe/probe02_sockaddr_layout.npk:5, classed there [989cead: S, a 64- or 128-byte block with a sentinel past every structure]
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:374 | item7 | D | the patch's copy of tests/probe/probe02_sockaddr_layout.npk:6, classed there [989cead: S]
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:375 | item7 | D | the patch's copy of tests/probe/probe02_sockaddr_layout.npk:7, classed there [989cead: S]
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:377 | item7 | D | the patch's copy of tests/probe/probe02_sockaddr_layout.npk:9, classed there [989cead: S]
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:378 | item7 | D | the patch's copy of tests/probe/probe02_sockaddr_layout.npk:10, classed there [989cead: S]
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:379 | item7 | N | Nn: the patch's copy of tests/probe/probe02_sockaddr_layout.npk:11, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:380 | item7 | N | Nk: the patch's copy of tests/probe/probe02_sockaddr_layout.npk:12, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:447 | item7 | N | Nk: the patch's copy of tests/probe/probe08_connect_inprogress.npk:19, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:451 | item7 | N | Nk: the patch's copy of tests/probe/probe08_connect_inprogress.npk:22, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:472 | item7 | N | Nk: the patch's copy of tests/probe/probe11_scm_rights.npk:10, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:485 | item7 | N | Na: the patch's copy of tests/probe/probe12_pod_addr_array.npk:11, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:487 | item7 | N | Nt: the patch's copy of tests/probe/probe12_pod_addr_array.npk:13, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:499 | d3 | N | Nn: the patch's copy of tests/probe/probe14_view_codec.npk:13, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:505 | item7 | N | Nn: the patch's copy of tests/probe/probe14_view_codec.npk:18, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:506 | d3 | N | Nt: a patch's header: a file's name, or git's echo of a line before the hunk
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:510 | d3 | N | Nt: a patch's header: a file's name, or git's echo of a line before the hunk
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:514 | d3 | A | the patch's copy of tests/probe/probe15b_unassigned_handoff.npk:3, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:516 | d3 | N | Na: the patch's copy of tests/probe/probe15b_unassigned_handoff.npk:5, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:517 | d3 | N | Na: the patch's copy of tests/probe/probe15b_unassigned_handoff.npk:6, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:519 | d3 | A | the patch's copy of tests/probe/probe15b_unassigned_handoff.npk:8, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:521 | d3 | N | Nn: the patch's copy of tests/probe/probe15b_unassigned_handoff.npk:10, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:522 | d3 | N | Nn: the patch's copy of tests/probe/probe15b_unassigned_handoff.npk:11, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:524 | d3 | N | Na: the patch's copy of tests/probe/probe15b_unassigned_handoff.npk:13, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:554 | item7 | N | Nt: a patch's header: a file's name, or git's echo of a line before the hunk
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:373 | item7 | D | as :364 [989cead: S]
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:374 | item7 | D | as :364 [989cead: S]
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:375 | item7 | D | as :364 [989cead: S]
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:376 | item7 | D | as :364 [989cead: S]
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:377 | item7 | D | the patch's copy of tests/probe/probe02_sockaddr_layout.npk:5, classed there [989cead: S, a 64- or 128-byte block with a sentinel past every structure]
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:378 | item7 | D | the patch's copy of tests/probe/probe02_sockaddr_layout.npk:6, classed there [989cead: S]
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:379 | item7 | D | the patch's copy of tests/probe/probe02_sockaddr_layout.npk:7, classed there [989cead: S]
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:381 | item7 | D | the patch's copy of tests/probe/probe02_sockaddr_layout.npk:9, classed there [989cead: S]
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:382 | item7 | D | the patch's copy of tests/probe/probe02_sockaddr_layout.npk:10, classed there [989cead: S]
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:383 | item7 | N | Nn: the patch's copy of tests/probe/probe02_sockaddr_layout.npk:11, classed there
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:384 | item7 | N | Nk: the patch's copy of tests/probe/probe02_sockaddr_layout.npk:12, classed there
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:451 | item7 | N | Nk: the patch's copy of tests/probe/probe08_connect_inprogress.npk:19, classed there
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:455 | item7 | N | Nk: the patch's copy of tests/probe/probe08_connect_inprogress.npk:22, classed there
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:476 | item7 | N | Nk: the patch's copy of tests/probe/probe11_scm_rights.npk:10, classed there
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:489 | item7 | N | Na: the patch's copy of tests/probe/probe12_pod_addr_array.npk:11, classed there
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:491 | item7 | N | Nt: the patch's copy of tests/probe/probe12_pod_addr_array.npk:13, classed there
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:503 | d3 | N | Nn: the patch's copy of tests/probe/probe14_view_codec.npk:13, classed there
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:509 | item7 | N | Nn: the patch's copy of tests/probe/probe14_view_codec.npk:18, classed there
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:510 | d3 | N | Nn: the patch's header naming probe15b's file (E15b), no claim
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:514 | d3 | N | Nn: the patch's header naming probe15b's file (E15b), no claim
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:516 | d3 | A | the patch's copy of probe15b's header, E15b at 84f79d41: refused NITPICK-ASSIGN-001 24:20
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:518 | d3 | A | the patch's copy of tests/probe/probe15b_unassigned_handoff.npk:3, classed there
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:520 | d3 | N | Na: the patch's copy of tests/probe/probe15b_unassigned_handoff.npk:5, classed there
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:521 | d3 | N | Na: the patch's copy of tests/probe/probe15b_unassigned_handoff.npk:6, classed there
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:523 | d3 | A | the patch's copy of probe15b's header, E15b at 84f79d41: refused NITPICK-ASSIGN-001 24:20
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:525 | d3 | N | Nn: the patch's copy of tests/probe/probe15b_unassigned_handoff.npk:10, classed there
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:526 | d3 | A | the patch's copy of probe15b's header, E15b at 84f79d41: refused NITPICK-ASSIGN-001 24:20
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:527 | d3 | A | the patch's copy of probe15b's header, E15b at 84f79d41: refused NITPICK-ASSIGN-001 24:20
 hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:558 | item7 | N | Nt: a patch's header: a file's name, or git's echo of a line before the hunk
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:562 | item7 | A | the patch's copy of tests/probe/probe16_kernel_round_trips.npk:3, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:564 | item7 | A | the patch's copy of tests/probe/probe16_kernel_round_trips.npk:5, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:565 | item7 | A | the patch's copy of tests/probe/probe16_kernel_round_trips.npk:6, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:566 | item7 | A | the patch's copy of tests/probe/probe16_kernel_round_trips.npk:7, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:567 | item7 | A | the patch's copy of tests/probe/probe16_kernel_round_trips.npk:8, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:568 | item7 | A | the patch's copy of tests/probe/probe16_kernel_round_trips.npk:9, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:569 | item7 | A | the patch's copy of tests/probe/probe16_kernel_round_trips.npk:10, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:570 | item7 | A | the patch's copy of tests/probe/probe16_kernel_round_trips.npk:11, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:573 | item7 | A | the patch's copy of tests/probe/probe16_kernel_round_trips.npk:14, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:574 | item7 | A | the patch's copy of tests/probe/probe16_kernel_round_trips.npk:15, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:575 | item7 | N | Nn: the patch's copy of tests/probe/probe16_kernel_round_trips.npk:16, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:576 | item7 | N | Nk: the patch's copy of tests/probe/probe16_kernel_round_trips.npk:17, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:619 | item7 | A | the patch's copy of tests/probe/probe16_kernel_round_trips.npk:60, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:625 | item7 | A | the patch's copy of tests/probe/probe16_kernel_round_trips.npk:66, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:640 | item7 | A | the patch's copy of tests/probe/probe16_kernel_round_trips.npk:81, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:700 | item7 | A | the patch's copy of tests/probe/probe16_kernel_round_trips.npk:141, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:731 | item7 | A | the patch's copy of tests/probe/probe16_kernel_round_trips.npk:172, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:764 | item7 | A | the patch's copy of tests/probe/probe16_kernel_round_trips.npk:205, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:827 | d3 | N | Nt: a patch's header: a file's name, or git's echo of a line before the hunk
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:829 | d3 | N | Nt: a patch's header: a file's name, or git's echo of a line before the hunk
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:830 | d3 | N | Nt: a patch's header: a file's name, or git's echo of a line before the hunk
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:837 | d3 | A | the patch's copy of tests/probe/refused/probe15_unassigned_read.npk:42, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:838 | d3 | A | the patch's copy of tests/probe/refused/probe15_unassigned_read.npk:43, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:839 | d3 | D | the patch's copy of tests/probe/refused/probe15_unassigned_read.npk:44, classed there [989cead: S]
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:840 | d3 | D | the patch's copy of tests/probe/refused/probe15_unassigned_read.npk:45, classed there [989cead: S]
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:562 | item7 | N | Nt: a patch's header: a file's name, or git's echo of a line before the hunk
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:566 | item7 | A | the patch's copy of tests/probe/probe16_kernel_round_trips.npk:3, classed there
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:568 | item7 | A | the patch's copy of tests/probe/probe16_kernel_round_trips.npk:5, classed there
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:569 | item7 | A | the patch's copy of tests/probe/probe16_kernel_round_trips.npk:6, classed there
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:570 | item7 | A | the patch's copy of tests/probe/probe16_kernel_round_trips.npk:7, classed there
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:571 | item7 | A | the patch's copy of tests/probe/probe16_kernel_round_trips.npk:8, classed there
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:572 | item7 | A | the patch's copy of tests/probe/probe16_kernel_round_trips.npk:9, classed there
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:573 | item7 | A | the patch's copy of tests/probe/probe16_kernel_round_trips.npk:10, classed there
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:574 | item7 | A | the patch's copy of tests/probe/probe16_kernel_round_trips.npk:11, classed there
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:577 | item7 | A | the patch's copy of tests/probe/probe16_kernel_round_trips.npk:14, classed there
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:578 | item7 | A | the patch's copy of tests/probe/probe16_kernel_round_trips.npk:15, classed there
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:579 | item7 | N | Nn: the patch's copy of tests/probe/probe16_kernel_round_trips.npk:16, classed there
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:580 | item7 | N | Nk: the patch's copy of tests/probe/probe16_kernel_round_trips.npk:17, classed there
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:623 | item7 | A | the patch's copy of tests/probe/probe16_kernel_round_trips.npk:60, classed there
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:629 | item7 | A | the patch's copy of tests/probe/probe16_kernel_round_trips.npk:66, classed there
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:644 | item7 | A | the patch's copy of tests/probe/probe16_kernel_round_trips.npk:81, classed there
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:704 | item7 | A | the patch's copy of tests/probe/probe16_kernel_round_trips.npk:141, classed there
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:735 | item7 | A | the patch's copy of tests/probe/probe16_kernel_round_trips.npk:172, classed there
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:768 | item7 | A | the patch's copy of tests/probe/probe16_kernel_round_trips.npk:205, classed there
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:831 | d3 | N | Nt: a patch's header: a file's name, or git's echo of a line before the hunk
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:833 | d3 | N | Nt: a patch's header: a file's name, or git's echo of a line before the hunk
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:834 | d3 | N | Nt: a patch's header: a file's name, or git's echo of a line before the hunk
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:841 | d3 | A | the patch's copy of tests/probe/refused/probe15_unassigned_read.npk:42, classed there
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:842 | d3 | A | the patch's copy of tests/probe/refused/probe15_unassigned_read.npk:43, classed there
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:843 | d3 | D | this re-cut's dated note as re-worded at 84f79d41 (step7.patch): the $$m face of D3 open at 2e1cb4a, refused at the pin by DEF-345's fix (landing 177b; probe15b, E15b); not every road (Eroads)
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:844 | d3 | D | this re-cut's dated note as re-worded at 84f79d41 (step7.patch): the $$m face of D3 open at 2e1cb4a, refused at the pin by DEF-345's fix (landing 177b; probe15b, E15b); not every road (Eroads)
 hit: meta/roadmap/0.0/0.0.1_tools/subjects.txt:2 | item7+d3 | N | Nt
 hit: meta/roadmap/0.0/0.0.1_tools/subjects.txt:6 | item7 | N | Nt
 hit: meta/roadmap/0.0/0.0.1_tools/subjects.txt:7 | item7 | N | Nt
@@ -1016,7 +1071,7 @@ hit: meta/roadmap/0.0/0.0.1_tools/subjects.txt:160 | item7 | N | Nt: a classing 
 hit: meta/roadmap/0.0/0.0.1_tools/subjects.txt:188 | item7 | N | Nt: a tool's or run's text (a pattern, heading, commit subject, Expect account or reading list)
 hit: meta/roadmap/0.0/0.0.1_tools/subjects.txt:189 | item7 | A | the binds read back by getsockname: probe02:46-48
 hit: meta/roadmap/0.0/0.0.1_tools/subjects.txt:193 | d3 | N | Nt
-hit: meta/roadmap/0.0/0.0.1_tools/subjects.txt:332 | d3 | N | Nt
+hit: meta/roadmap/0.0/0.0.1_tools/subjects.txt:333 | d3 | N | Nt
 hit: meta/roadmap/0.0/0.0.1_tools/sweep_patterns.txt:1 | d3 | N | Nw: a stale-claim sweep
 hit: meta/roadmap/0.0/0.0.1_tools/sweep_patterns.txt:19 | item7 | N | Nt
 hit: meta/roadmap/0.0/0.0.1_tools/sweep_patterns.txt:20 | d3 | N | Nt
@@ -1324,71 +1379,72 @@ hit: meta/roadmap/0.0/0.0.5_tools/step2.patch:37 | item7 | N | Nn: the patch's c
 hit: meta/roadmap/0.0/0.0.5_tools/step2.patch:48 | item7 | N | Na: the patch's copy of meta/roadmap/ROADMAP.md:101, classed there
 hit: meta/roadmap/0.0/0.0.5_tools/sweep_patterns.txt:1 | d3 | N | Nw: "stale" or "defined" in another sense (a tool's class, a stale document or digest, defined or undefined symbols and rules)
 hit: meta/roadmap/0.0/README.md:18 | d3 | N | Nw: "stale" or "defined" in another sense (a tool's class, a stale document or digest, defined or undefined symbols and rules)
-hit: meta/roadmap/0.0/README.md:26 | item7 | N | Nw: filled Expects
-hit: meta/roadmap/0.0/README.md:27 | item7 | N | Nw: filled Expects
-hit: meta/roadmap/0.0/README.md:28 | item7 | N | Nw: filled Expects
-hit: meta/roadmap/0.0/README.md:29 | item7 | N | Nw: filled Expects
+hit: meta/roadmap/0.0/README.md:24 | d3 | A | the cycle README's note of 2026-12-17: 0.0.0a, the adoption of 84f79d41, DONE; probe 15b listed NEW there
 hit: meta/roadmap/0.0/README.md:30 | item7 | N | Nw: filled Expects
 hit: meta/roadmap/0.0/README.md:31 | item7 | N | Nw: filled Expects
-hit: meta/roadmap/0.0/README.md:61 | item7 | A | the decision's title, sizes as measured: E02sz, E03, E12
-hit: meta/roadmap/0.0/README.md:77 | item7 | N | Nk
-hit: meta/roadmap/0.0/README.md:103 | item7 | N | Nn: ucred's field names
-hit: meta/roadmap/0.0/README.md:123 | item7 | N | Nn: a kernel structure's pointer fields
-hit: meta/roadmap/0.0/README.md:125 | item7 | N | Nn
-hit: meta/roadmap/0.0/README.md:141 | item7 | N | Nn: a landings row naming probes
-hit: meta/roadmap/0.0/README.md:168 | item7 | N | Nn: a landings row naming probes
-hit: meta/roadmap/0.0/README.md:170 | item7 | N | Nk
-hit: meta/roadmap/0.0/README.md:172 | item7 | N | Nk
-hit: meta/roadmap/0.0/README.md:173 | item7 | N | Nn: a landings row naming probes
-hit: meta/roadmap/0.0/README.md:222 | item7 | N | Na: a rule, #size_of measured
-hit: meta/roadmap/0.0/README.md:229 | d3 | N | Nw: "stale" or "defined" in another sense (a tool's class, a stale document or digest, defined or undefined symbols and rules)
-hit: meta/roadmap/0.0/README.md:233 | d3 | N | Nn: A-22 named as a rule
-hit: meta/roadmap/0.0/README.md:248 | item7 | N | Nn: the address types, probe 12
-hit: meta/roadmap/0.0/README.md:287 | d3 | N | Nw: "stale" or "defined" in another sense (a tool's class, a stale document or digest, defined or undefined symbols and rules)
-hit: meta/roadmap/0.0/README.md:293 | item7 | N | Nh: an account of a correction
-hit: meta/roadmap/0.0/README.md:295 | item7 | N | Nh: an old checklist's error named
-hit: meta/roadmap/0.0/README.md:316 | item7 | N | Nk
-hit: meta/roadmap/0.0/README.md:327 | item7 | N | Nk
-hit: meta/roadmap/0.0/README.md:332 | d3 | N | Nw: the handoff to 0.1
-hit: meta/roadmap/0.0/README.md:343 | item7+d3 | A | 0.0.0's ticked box: the layouts by probes 01, 02, 03, 12 (E02sz, E03, E12); probe 15 ASSIGN-001 at both reads (E15); no closure claimed
-hit: meta/roadmap/0.0/README.md:357 | item7 | N | Nw: a heading filled
-hit: meta/roadmap/0.0/README.md:358 | item7+d3 | N | Na: 0.0.1's unticked box
-hit: meta/roadmap/0.0/README.md:363 | d3 | N | Nw: "stale" or "defined" in another sense (a tool's class, a stale document or digest, defined or undefined symbols and rules)
-hit: meta/roadmap/0.0/README.md:445 | d3 | N | Nw: "stale" or "defined" in another sense (a tool's class, a stale document or digest, defined or undefined symbols and rules)
-hit: meta/roadmap/0.0/README.md:446 | d3 | N | Nw: "stale" or "defined" in another sense (a tool's class, a stale document or digest, defined or undefined symbols and rules)
+hit: meta/roadmap/0.0/README.md:32 | item7 | N | Nw: filled Expects
+hit: meta/roadmap/0.0/README.md:33 | item7 | N | Nw: filled Expects
+hit: meta/roadmap/0.0/README.md:34 | item7 | N | Nw: filled Expects
+hit: meta/roadmap/0.0/README.md:35 | item7 | N | Nw: filled Expects
+hit: meta/roadmap/0.0/README.md:65 | item7 | A | the decision's title, sizes as measured: E02sz, E03, E12
+hit: meta/roadmap/0.0/README.md:81 | item7 | N | Nk
+hit: meta/roadmap/0.0/README.md:107 | item7 | N | Nn: ucred's field names
+hit: meta/roadmap/0.0/README.md:127 | item7 | N | Nn: a kernel structure's pointer fields
+hit: meta/roadmap/0.0/README.md:129 | item7 | N | Nn
+hit: meta/roadmap/0.0/README.md:145 | item7 | N | Nn: a landings row naming probes
+hit: meta/roadmap/0.0/README.md:172 | item7 | N | Nn: a landings row naming probes
+hit: meta/roadmap/0.0/README.md:174 | item7 | N | Nk
+hit: meta/roadmap/0.0/README.md:176 | item7 | N | Nk
+hit: meta/roadmap/0.0/README.md:177 | item7 | N | Nn: a landings row naming probes
+hit: meta/roadmap/0.0/README.md:226 | item7 | N | Na: a rule, #size_of measured
+hit: meta/roadmap/0.0/README.md:233 | d3 | N | Nw: "stale" or "defined" in another sense (a tool's class, a stale document or digest, defined or undefined symbols and rules)
+hit: meta/roadmap/0.0/README.md:237 | d3 | N | Nn: A-22 named as a rule
+hit: meta/roadmap/0.0/README.md:252 | item7 | N | Nn: the address types, probe 12
+hit: meta/roadmap/0.0/README.md:291 | d3 | N | Nw: "stale" or "defined" in another sense (a tool's class, a stale document or digest, defined or undefined symbols and rules)
+hit: meta/roadmap/0.0/README.md:297 | item7 | N | Nh: an account of a correction
+hit: meta/roadmap/0.0/README.md:299 | item7 | N | Nh: an old checklist's error named
+hit: meta/roadmap/0.0/README.md:320 | item7 | N | Nk
+hit: meta/roadmap/0.0/README.md:331 | item7 | N | Nk
+hit: meta/roadmap/0.0/README.md:337 | d3 | N | Nw: the handoff to 0.1
+hit: meta/roadmap/0.0/README.md:348 | item7+d3 | A | 0.0.0's ticked box: the layouts by probes 01, 02, 03, 12 (E02sz, E03, E12); probe 15 ASSIGN-001 at both reads (E15); no closure claimed
+hit: meta/roadmap/0.0/README.md:362 | item7 | N | Nw: a heading filled
+hit: meta/roadmap/0.0/README.md:363 | item7+d3 | N | Na: 0.0.1's unticked box
+hit: meta/roadmap/0.0/README.md:368 | d3 | N | Nw: "stale" or "defined" in another sense (a tool's class, a stale document or digest, defined or undefined symbols and rules)
 hit: meta/roadmap/0.0/README.md:450 | d3 | N | Nw: "stale" or "defined" in another sense (a tool's class, a stale document or digest, defined or undefined symbols and rules)
-hit: meta/roadmap/0.0/README.md:475 | d3 | N | Nw: "stale" or "defined" in another sense (a tool's class, a stale document or digest, defined or undefined symbols and rules)
-hit: meta/roadmap/0.0/README.md:488 | d3 | N | Nw: "stale" or "defined" in another sense (a tool's class, a stale document or digest, defined or undefined symbols and rules)
-hit: meta/roadmap/0.0/README.md:496 | d3 | N | Nw: "stale" or "defined" in another sense (a tool's class, a stale document or digest, defined or undefined symbols and rules)
-hit: meta/roadmap/0.0/README.md:520 | d3 | N | Nw: "stale" or "defined" in another sense (a tool's class, a stale document or digest, defined or undefined symbols and rules)
-hit: meta/roadmap/0.0/README.md:523 | d3 | N | Nw: "stale" or "defined" in another sense (a tool's class, a stale document or digest, defined or undefined symbols and rules)
-hit: meta/roadmap/0.0/README.md:526 | d3 | N | Nw: "stale" or "defined" in another sense (a tool's class, a stale document or digest, defined or undefined symbols and rules)
-hit: meta/roadmap/0.0/README.md:532 | d3 | N | Nw: "stale" or "defined" in another sense (a tool's class, a stale document or digest, defined or undefined symbols and rules)
-hit: meta/roadmap/0.0/README.md:535 | d3 | N | Nw: "stale" or "defined" in another sense (a tool's class, a stale document or digest, defined or undefined symbols and rules)
-hit: meta/roadmap/0.0/README.md:580 | d3 | N | Nw: "stale" or "defined" in another sense (a tool's class, a stale document or digest, defined or undefined symbols and rules)
-hit: meta/roadmap/0.0/README.md:581 | d3 | N | Nw: "stale" or "defined" in another sense (a tool's class, a stale document or digest, defined or undefined symbols and rules)
-hit: meta/roadmap/0.0/README.md:607 | d3 | N | Nw: "stale" or "defined" in another sense (a tool's class, a stale document or digest, defined or undefined symbols and rules)
-hit: meta/roadmap/0.0/README.md:608 | d3 | N | Nw: "stale" or "defined" in another sense (a tool's class, a stale document or digest, defined or undefined symbols and rules)
-hit: meta/roadmap/0.0/README.md:647 | d3 | N | Nn: the gate's D1 and D3 rulings named
-hit: meta/roadmap/0.0/README.md:655 | item7 | N | Na: N-19's rule, a header's lengths
-hit: meta/roadmap/0.0/README.md:656 | item7 | N | Na: as :655
-hit: meta/roadmap/0.0/README.md:659 | item7 | N | Na: as :655
-hit: meta/roadmap/0.0/README.md:662 | d3 | N | Nn: P3' named as probe 15
-hit: meta/roadmap/0.0/README.md:663 | d3 | D | the README's D3 sentence, "the language closes the gate's D3"; its dated note :667-671, added by part 1 (6257b3e) and corrected by this part to point to A-22's second dated note, which names the roads [989cead: S]
-hit: meta/roadmap/0.0/README.md:664 | d3 | D | as :663 [989cead: S]
-hit: meta/roadmap/0.0/README.md:665 | d3 | D | as :663 [989cead: S]
-hit: meta/roadmap/0.0/README.md:667 | d3 | D | part 1's note (6257b3e), its sentence corrected by this part at :668-669: closed for a direct read (E15), not for every road to it, A-22's second dated note naming the roads (Eroads) [989cead: no such line; S at 6257b3e]
-hit: meta/roadmap/0.0/README.md:668 | d3 | D | as :667 [989cead: no such line; S at 6257b3e]
-hit: meta/roadmap/0.0/README.md:669 | d3 | D | as :667; the $$m handoff open (E15b) [989cead: no such line; S at 6257b3e]
-hit: meta/roadmap/0.0/README.md:670 | d3 | D | as :669 [989cead: no such line; S at 6257b3e]
-hit: meta/roadmap/0.0/README.md:671 | d3 | D | as :669 [989cead: no such line; S at 6257b3e]
-hit: meta/roadmap/0.0/README.md:679 | d3 | N | Nh: an account of a box's change
+hit: meta/roadmap/0.0/README.md:451 | d3 | N | Nw: "stale" or "defined" in another sense (a tool's class, a stale document or digest, defined or undefined symbols and rules)
+hit: meta/roadmap/0.0/README.md:455 | d3 | N | Nw: "stale" or "defined" in another sense (a tool's class, a stale document or digest, defined or undefined symbols and rules)
+hit: meta/roadmap/0.0/README.md:480 | d3 | N | Nw: "stale" or "defined" in another sense (a tool's class, a stale document or digest, defined or undefined symbols and rules)
+hit: meta/roadmap/0.0/README.md:493 | d3 | N | Nw: "stale" or "defined" in another sense (a tool's class, a stale document or digest, defined or undefined symbols and rules)
+hit: meta/roadmap/0.0/README.md:501 | d3 | N | Nw: "stale" or "defined" in another sense (a tool's class, a stale document or digest, defined or undefined symbols and rules)
+hit: meta/roadmap/0.0/README.md:525 | d3 | N | Nw: "stale" or "defined" in another sense (a tool's class, a stale document or digest, defined or undefined symbols and rules)
+hit: meta/roadmap/0.0/README.md:528 | d3 | N | Nw: "stale" or "defined" in another sense (a tool's class, a stale document or digest, defined or undefined symbols and rules)
+hit: meta/roadmap/0.0/README.md:531 | d3 | N | Nw: "stale" or "defined" in another sense (a tool's class, a stale document or digest, defined or undefined symbols and rules)
+hit: meta/roadmap/0.0/README.md:537 | d3 | N | Nw: "stale" or "defined" in another sense (a tool's class, a stale document or digest, defined or undefined symbols and rules)
+hit: meta/roadmap/0.0/README.md:540 | d3 | N | Nw: "stale" or "defined" in another sense (a tool's class, a stale document or digest, defined or undefined symbols and rules)
+hit: meta/roadmap/0.0/README.md:585 | d3 | N | Nw: "stale" or "defined" in another sense (a tool's class, a stale document or digest, defined or undefined symbols and rules)
+hit: meta/roadmap/0.0/README.md:586 | d3 | N | Nw: "stale" or "defined" in another sense (a tool's class, a stale document or digest, defined or undefined symbols and rules)
+hit: meta/roadmap/0.0/README.md:612 | d3 | N | Nw: "stale" or "defined" in another sense (a tool's class, a stale document or digest, defined or undefined symbols and rules)
+hit: meta/roadmap/0.0/README.md:613 | d3 | N | Nw: "stale" or "defined" in another sense (a tool's class, a stale document or digest, defined or undefined symbols and rules)
+hit: meta/roadmap/0.0/README.md:652 | d3 | N | Nn: the gate's D1 and D3 rulings named
+hit: meta/roadmap/0.0/README.md:660 | item7 | N | Na: N-19's rule, a header's lengths
+hit: meta/roadmap/0.0/README.md:661 | item7 | N | Na: as :655
+hit: meta/roadmap/0.0/README.md:664 | item7 | N | Na: as :655
+hit: meta/roadmap/0.0/README.md:667 | d3 | N | Nn: P3' named as probe 15
+hit: meta/roadmap/0.0/README.md:668 | d3 | D | the README's D3 sentence, "the language closes the gate's D3"; its dated note :667-671, added by part 1 (6257b3e) and corrected by this part to point to A-22's second dated note, which names the roads [989cead: S]
+hit: meta/roadmap/0.0/README.md:669 | d3 | D | as :663 [989cead: S]
+hit: meta/roadmap/0.0/README.md:670 | d3 | D | as :663 [989cead: S]
+hit: meta/roadmap/0.0/README.md:672 | d3 | D | part 1's note (6257b3e), its sentence corrected by this part at :668-669: closed for a direct read (E15), not for every road to it, A-22's second dated note naming the roads (Eroads) [989cead: no such line; S at 6257b3e]
+hit: meta/roadmap/0.0/README.md:673 | d3 | D | as :667 [989cead: no such line; S at 6257b3e]
+hit: meta/roadmap/0.0/README.md:674 | d3 | D | as :667; the $$m handoff open (E15b) [989cead: no such line; S at 6257b3e]
+hit: meta/roadmap/0.0/README.md:675 | d3 | D | as :669 [989cead: no such line; S at 6257b3e]
+hit: meta/roadmap/0.0/README.md:676 | d3 | D | as :669 [989cead: no such line; S at 6257b3e]
+hit: meta/roadmap/0.0/README.md:684 | d3 | N | Nh: an account of a box's change
 hit: meta/roadmap/0.0/tools/blocks.py:21 | d3 | N | Nw: "stale" or "defined" in another sense (a tool's class, a stale document or digest, defined or undefined symbols and rules)
 hit: meta/roadmap/0.0/tools/decisions.txt:14 | item7 | N | Nw: "stale" or "defined" in another sense (a tool's class, a stale document or digest, defined or undefined symbols and rules)
-hit: meta/roadmap/0.0/tools/env.sh:62 | d3 | N | Nt
-hit: meta/roadmap/0.0/tools/env.sh:191 | d3 | N | Nw: "stale" or "defined" in another sense (a tool's class, a stale document or digest, defined or undefined symbols and rules)
-hit: meta/roadmap/0.0/tools/env.sh:192 | d3 | N | Nw: "stale" or "defined" in another sense (a tool's class, a stale document or digest, defined or undefined symbols and rules)
-hit: meta/roadmap/0.0/tools/env.sh:193 | d3 | N | Nw: "stale" or "defined" in another sense (a tool's class, a stale document or digest, defined or undefined symbols and rules)
+hit: meta/roadmap/0.0/tools/env.sh:77 | d3 | N | Nt
+hit: meta/roadmap/0.0/tools/env.sh:206 | d3 | N | Nw: "stale" or "defined" in another sense (a tool's class, a stale document or digest, defined or undefined symbols and rules)
+hit: meta/roadmap/0.0/tools/env.sh:207 | d3 | N | Nw: "stale" or "defined" in another sense (a tool's class, a stale document or digest, defined or undefined symbols and rules)
+hit: meta/roadmap/0.0/tools/env.sh:208 | d3 | N | Nw: "stale" or "defined" in another sense (a tool's class, a stale document or digest, defined or undefined symbols and rules)
 hit: meta/roadmap/0.0/tools/lines.py:8 | d3 | N | Nw: "stale" or "defined" in another sense (a tool's class, a stale document or digest, defined or undefined symbols and rules)
 hit: meta/roadmap/0.0/tools/lines.py:50 | item7 | N | Nw: running a sweep
 hit: meta/roadmap/0.0/tools/lines.py:834 | d3 | N | Nw: "stale" or "defined" in another sense (a tool's class, a stale document or digest, defined or undefined symbols and rules)
@@ -1567,15 +1623,17 @@ hit: meta/specs/ADDRESS_MODEL.md:286 | d3 | A | the compiler's bindings.npk:1324
 hit: meta/specs/ADDRESS_MODEL.md:287 | d3 | A | the compiler's ir_stmt.npk:813-833 at 2e1cb4a; DEF-345
 hit: meta/specs/ADDRESS_MODEL.md:288 | d3 | A | DEF-345, the workbench PLAYBOOK.md §2 :227 (registered OPEN HIGH, measured) and :232 (ruling (b)) at workbench 89373ee; E15b
 hit: meta/specs/ADDRESS_MODEL.md:289 | item7+d3 | A | E15b: probe15b compiles, element 0 read back
-hit: meta/specs/ADDRESS_MODEL.md:290 | d3 | D | as :285: "D3 is closed for a direct read" (E15) [989cead: S]
-hit: meta/specs/ADDRESS_MODEL.md:291 | d3 | D | as :285: the $$m face open (E15b) [989cead: S]
-hit: meta/specs/ADDRESS_MODEL.md:292 | d3 | D | the note's last sentence at 989cead, now followed by this part's clause (step7.patch:272-276): the direct read probe 15 measures closed (E15), not every road to it (Eroads) [989cead: S]
-hit: meta/specs/ADDRESS_MODEL.md:295 | d3 | A | the clause (step7.patch:275): int64:x; pass x; is NITPICK-ASSIGN-001 and a read after such a give compiles, the workbench PLAYBOOK.md §2 :351's rules 81 (DEF-526) and 82 (DEF-527) (Eroads)
-hit: meta/specs/ADDRESS_MODEL.md:297 | d3 | A | the house rule against an unassigned $$m handoff, a belt (Eroads, E15b)
-hit: meta/specs/ADDRESS_MODEL.md:317 | item7 | N | Na: a later cycle's checklist item, gate or risk, which asks and credits no measurement
-hit: meta/specs/ADDRESS_MODEL.md:341 | item7 | N | Na: a later cycle's checklist item, gate or risk, which asks and credits no measurement
-hit: meta/specs/ADDRESS_MODEL.md:343 | item7 | N | Na: a later cycle's checklist item, gate or risk, which asks and credits no measurement
-hit: meta/specs/ADDRESS_MODEL.md:345 | item7 | N | Na: a later cycle's checklist item, gate or risk, which asks and credits no measurement
+hit: meta/specs/ADDRESS_MODEL.md:290 | d3 | D | this re-cut's dated note as re-worded at 84f79d41 (step7.patch): the $$m face of D3 open at 2e1cb4a, refused at the pin by DEF-345's fix (landing 177b; probe15b, E15b); not every road (Eroads)
+hit: meta/specs/ADDRESS_MODEL.md:291 | d3 | D | this re-cut's dated note as re-worded at 84f79d41 (step7.patch): the $$m face of D3 open at 2e1cb4a, refused at the pin by DEF-345's fix (landing 177b; probe15b, E15b); not every road (Eroads)
+hit: meta/specs/ADDRESS_MODEL.md:292 | d3 | D | this re-cut's dated note as re-worded at 84f79d41 (step7.patch): the $$m face of D3 open at 2e1cb4a, refused at the pin by DEF-345's fix (landing 177b; probe15b, E15b); not every road (Eroads)
+hit: meta/specs/ADDRESS_MODEL.md:293 | d3 | D | this re-cut's dated note as re-worded at 84f79d41 (step7.patch): the $$m face of D3 open at 2e1cb4a, refused at the pin by DEF-345's fix (landing 177b; probe15b, E15b); not every road (Eroads)
+hit: meta/specs/ADDRESS_MODEL.md:294 | d3 | D | this re-cut's dated note as re-worded at 84f79d41 (step7.patch): the $$m face of D3 open at 2e1cb4a, refused at the pin by DEF-345's fix (landing 177b; probe15b, E15b); not every road (Eroads)
+hit: meta/specs/ADDRESS_MODEL.md:297 | d3 | A | the clause (step7.patch:275): int64:x; pass x; is NITPICK-ASSIGN-001 and a read after such a give compiles, the workbench PLAYBOOK.md §2 :351's rules 81 (DEF-526) and 82 (DEF-527) (Eroads)
+hit: meta/specs/ADDRESS_MODEL.md:300 | d3 | A | the house rule against an unassigned $$m handoff, a belt (Eroads, E15b)
+hit: meta/specs/ADDRESS_MODEL.md:320 | item7 | N | Na: a later cycle's checklist item, gate or risk, which asks and credits no measurement
+hit: meta/specs/ADDRESS_MODEL.md:344 | item7 | N | Na: a later cycle's checklist item, gate or risk, which asks and credits no measurement
+hit: meta/specs/ADDRESS_MODEL.md:346 | item7 | N | Na: a later cycle's checklist item, gate or risk, which asks and credits no measurement
+hit: meta/specs/ADDRESS_MODEL.md:348 | item7 | N | Na: a later cycle's checklist item, gate or risk, which asks and credits no measurement
 hit: meta/specs/ANCILLARY_MODEL.md:4 | item7 | N | Nn: the compiler's Bridge named
 hit: meta/specs/ANCILLARY_MODEL.md:5 | item7 | N | Nn: as :4
 hit: meta/specs/ANCILLARY_MODEL.md:7 | item7 | N | Nk
@@ -1751,13 +1809,14 @@ hit: tests/probe/README.md:41 | d3 | D | "No byte is read before it is written",
 hit: tests/probe/README.md:42 | d3 | A | E15: two reads, two expect-error lines (probe15:1-2)
 hit: tests/probe/README.md:43 | d3 | D | "a parser's result carries no byte its path never wrote", as :41 [989cead: S]
 hit: tests/probe/README.md:45 | d3 | A | E15b: probe15b compiles the handoff; DEF-345 (PLAYBOOK §2)
-hit: tests/probe/README.md:46 | d3 | A | E15b
-hit: tests/probe/README.md:47 | d3 | D | the note's end, corrected by this part (step7.patch:351-352): closed for a direct read (E15), not for every road to it, A-22's second dated note naming the roads (Eroads); the $$m face open (E15b) [989cead: S]
-hit: tests/probe/README.md:48 | d3 | D | as :47 [989cead: S]
-hit: tests/probe/README.md:49 | item7 | A | E16ss, E16cm, E16pc
-hit: tests/probe/README.md:50 | item7 | A | E16ss (probe16:97-111), E16cm (probe16:191-198), E16pc (probe16:211-219)
-hit: tests/probe/README.md:51 | item7 | A | as :50
-hit: tests/probe/README.md:52 | item7 | A | E02sz (probe02:72), E02un (probe02:115-123)
+hit: tests/probe/README.md:46 | d3 | D | this re-cut's dated note as re-worded at 84f79d41 (step7.patch): the $$m face of D3 open at 2e1cb4a, refused at the pin by DEF-345's fix (landing 177b; probe15b, E15b); not every road (Eroads)
+hit: tests/probe/README.md:47 | d3 | D | this re-cut's dated note as re-worded at 84f79d41 (step7.patch): the $$m face of D3 open at 2e1cb4a, refused at the pin by DEF-345's fix (landing 177b; probe15b, E15b); not every road (Eroads)
+hit: tests/probe/README.md:48 | d3 | D | this re-cut's dated note as re-worded at 84f79d41 (step7.patch): the $$m face of D3 open at 2e1cb4a, refused at the pin by DEF-345's fix (landing 177b; probe15b, E15b); not every road (Eroads)
+hit: tests/probe/README.md:49 | d3 | D | this re-cut's dated note as re-worded at 84f79d41 (step7.patch): the $$m face of D3 open at 2e1cb4a, refused at the pin by DEF-345's fix (landing 177b; probe15b, E15b); not every road (Eroads)
+hit: tests/probe/README.md:50 | item7 | A | E16ss, E16cm, E16pc
+hit: tests/probe/README.md:51 | item7 | A | E16ss (probe16:97-111), E16cm (probe16:191-198), E16pc (probe16:211-219)
+hit: tests/probe/README.md:52 | item7 | A | as :50
+hit: tests/probe/README.md:53 | item7 | A | E02sz (probe02:72), E02un (probe02:115-123)
 hit: tests/probe/probe02_sockaddr_layout.npk:3 | item7 | D | corrected in place by part 1 (6257b3e, step7.patch:365): four sizes by #size_of (probe02:70-73) and three binds read back (:86, :105, :119), each now so [989cead: S, "THROUGH THE KERNEL" over the header below]
 hit: tests/probe/probe02_sockaddr_layout.npk:5 | item7 | D | corrected in place by part 1 (6257b3e, step7.patch:373-378): E02io, probe02:75-92 (in), :95-111 (in6), blocks of 64 [989cead: S, a 64- or 128-byte block with a sentinel past every structure]
 hit: tests/probe/probe02_sockaddr_layout.npk:6 | item7 | D | as :5: bind_back :35-55; :87-91, :106-110 [989cead: S]
@@ -1777,6 +1836,7 @@ hit: tests/probe/probe03_cmsg_layout.npk:5 | item7 | A | probe03:37-40
 hit: tests/probe/probe03_cmsg_layout.npk:6 | item7 | A | probe03:64-68 sendmsg, :80-85 recvmsg, one iovec
 hit: tests/probe/probe03_cmsg_layout.npk:7 | item7 | A | probe03:86 control length 0 (no room for control), :84 msg_flags zero
 hit: tests/probe/probe04_sigpipe.npk:17 | item7 | N | Nk
+hit: tests/probe/probe06_reader_writer.npk:140 | item7 | N | Nk: 0.0.0a's note on probe 06's line 34: the kernel only reads the bytes; no structure credited
 hit: tests/probe/probe08_connect_inprogress.npk:6 | item7 | N | Nw: a port read back
 hit: tests/probe/probe08_connect_inprogress.npk:19 | item7 | N | Nk
 hit: tests/probe/probe08_connect_inprogress.npk:22 | item7 | N | Nk
@@ -1793,13 +1853,6 @@ hit: tests/probe/probe14_view_codec.npk:5 | d3 | N | Nn: A-22 named as a rule
 hit: tests/probe/probe14_view_codec.npk:6 | item7 | N | Nn: the family a sockaddr begins with
 hit: tests/probe/probe14_view_codec.npk:13 | d3 | N | Nn: A-22 named as a rule
 hit: tests/probe/probe14_view_codec.npk:18 | item7 | N | Nn: a function's comment, the family a sockaddr begins with
-hit: tests/probe/probe15b_unassigned_handoff.npk:3 | d3 | A | E15b
-hit: tests/probe/probe15b_unassigned_handoff.npk:5 | d3 | N | Na: the probe's question
-hit: tests/probe/probe15b_unassigned_handoff.npk:6 | d3 | N | Na: the probe's question
-hit: tests/probe/probe15b_unassigned_handoff.npk:8 | d3 | A | E15b; DEF-345 (PLAYBOOK §2)
-hit: tests/probe/probe15b_unassigned_handoff.npk:10 | d3 | N | Nn: the notes and gate it depends on
-hit: tests/probe/probe15b_unassigned_handoff.npk:11 | d3 | N | Nn: the gate it depends on
-hit: tests/probe/probe15b_unassigned_handoff.npk:13 | d3 | N | Na: the probe's future at a re-pin
 hit: tests/probe/probe16_kernel_round_trips.npk:3 | item7 | A | E16ss, E16cm, E16pc
 hit: tests/probe/probe16_kernel_round_trips.npk:5 | item7 | A | E16ss, E16cm, E16pc; probe02:70-73, probe03:39-40
 hit: tests/probe/probe16_kernel_round_trips.npk:6 | item7 | A | probe16:58-63 fill (0x5A), :81-83
@@ -1829,6 +1882,14 @@ hit: tests/probe/refused/probe15_unassigned_read.npk:9 | d3 | N | Nn: the rule a
 hit: tests/probe/refused/probe15_unassigned_read.npk:11 | d3 | D | EXPECTED's last clause, "a byte no path wrote cannot be read", its dated note :41-45, corrected by this part at :44-45 (step7.patch:839-840) to point to A-22's second dated note, which names the roads [989cead: S]
 hit: tests/probe/refused/probe15_unassigned_read.npk:42 | d3 | A | E15b: probe15b compiles the handoff
 hit: tests/probe/refused/probe15_unassigned_read.npk:43 | d3 | A | DEF-345 (PLAYBOOK §2); E15b
-hit: tests/probe/refused/probe15_unassigned_read.npk:44 | d3 | D | the note's end, corrected by this part (step7.patch:839-840): closed for a direct read (E15), not for every road to it, A-22's second dated note naming the roads (Eroads) [989cead: S]
-hit: tests/probe/refused/probe15_unassigned_read.npk:45 | d3 | D | as :44; the $$m handoff open (E15b) [989cead: S]
+hit: tests/probe/refused/probe15_unassigned_read.npk:44 | d3 | D | this re-cut's dated note as re-worded at 84f79d41 (step7.patch): the $$m face of D3 open at 2e1cb4a, refused at the pin by DEF-345's fix (landing 177b; probe15b, E15b); not every road (Eroads)
+hit: tests/probe/refused/probe15_unassigned_read.npk:45 | d3 | D | this re-cut's dated note as re-worded at 84f79d41 (step7.patch): the $$m face of D3 open at 2e1cb4a, refused at the pin by DEF-345's fix (landing 177b; probe15b, E15b); not every road (Eroads)
+hit: tests/probe/refused/probe15b_unassigned_handoff.npk:1 | d3 | A | E15b at 84f79d41: probe 15b's own header, refused NITPICK-ASSIGN-001 24:20 (the DEF-345 fix, landing 177b)
+hit: tests/probe/refused/probe15b_unassigned_handoff.npk:3 | d3 | A | E15b
+hit: tests/probe/refused/probe15b_unassigned_handoff.npk:5 | d3 | N | Na: the probe's question
+hit: tests/probe/refused/probe15b_unassigned_handoff.npk:6 | d3 | N | Na: the probe's question
+hit: tests/probe/refused/probe15b_unassigned_handoff.npk:8 | d3 | A | E15b at 84f79d41: probe 15b's own header, refused NITPICK-ASSIGN-001 24:20 (the DEF-345 fix, landing 177b)
+hit: tests/probe/refused/probe15b_unassigned_handoff.npk:10 | d3 | N | Nn: the notes and gate it depends on
+hit: tests/probe/refused/probe15b_unassigned_handoff.npk:11 | d3 | A | E15b at 84f79d41: probe 15b's own header, refused NITPICK-ASSIGN-001 24:20 (the DEF-345 fix, landing 177b)
+hit: tests/probe/refused/probe15b_unassigned_handoff.npk:12 | d3 | A | E15b at 84f79d41: probe 15b's own header, refused NITPICK-ASSIGN-001 24:20 (the DEF-345 fix, landing 177b)
 hit: tools/README.md:3 | item7 | N | Nn: a tool's subject

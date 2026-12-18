@@ -3,7 +3,7 @@ new file mode 100644
 index 0000000..8859f79
 --- /dev/null
 +++ b/.github/workflows/ci.yml
-@@ -0,0 +1,205 @@
+@@ -0,0 +1,221 @@
 +# nsockets CI.
 +#
 +# WHAT IS PINNED, AND HOW (@@PD-167@@; the compiler's D-204: the toolchain is a build
@@ -44,14 +44,16 @@ index 0000000..8859f79
 +  contents: read
 +
 +env:
-+  # The workbench's pinned compiler, by FULL sha (`2e1cb4a` in the roadmap).
-+  NITPICK_COMMIT: "2e1cb4adef795488c0530be297e441f923bbe090"
++  # The workbench's pinned compiler, by FULL sha (`84f79d41` in the roadmap).
++  NITPICK_COMMIT: "84f79d41956c7264b1c4d2f0c6a1a1941cf67d35"
 +  NITPICK_REPO: "https://github.com/alternative-intelligence-cp/nitpick"
-+  # THE EMISSION AT THAT COMMIT, as the compiler's own build recorded it -- notice 140's
-+  # `npkc.ll` row. The emission step below ASSERTS it: the compiler's D-265 says the
-+  # emission, not the binary, is the cross-machine claim. Moved with every pin.
-+  NPKC_LL_SHA256: "0073060250f0e56329ab77a01de45b0f499c0441db66215b7b762c9fe911b27c"
-+  NPKC_LL_BYTES: "32569732"
++  # THE EMISSION AT THAT COMMIT, as the compiler's own BUILD ROAD recorded it -- the
++  # workbench's PIN.md `npkc.ll` row for `84f79d41`, which is `npkg build`'s `build/npkc.ll`
++  # (snapshot -> builder -> build/npkc.ll). A bare `npkc src/npkc.npk -o` emits another
++  # file, by design, and is NOT this row. The emission step below ASSERTS it: the compiler's
++  # D-265 says the emission, not the binary, is the cross-machine claim. Moved with every pin.
++  NPKC_LL_SHA256: "82d359d5d3592c217a4db4b7e131922c518140c18fd781462f205c735205d2ef"
++  NPKC_LL_BYTES: "40513377"
 +  # nitpick.toml's [toolchain] llvm: an exact patch release. Upstream publishes
 +  # `LLVM-20.1.8-Linux-X64.tar.xz` at its `llvmorg-20.1.8` release.
 +  LLVM_VERSION: "20.1.8"
@@ -147,27 +149,41 @@ index 0000000..8859f79
 +            echo "$t --version == $have"
 +          done
 +
-+      # The compiler's bootstrap harness, `quickemit.py`, leaves the two artefacts this
-+      # library needs -- `npkc` and `npkrt.o` -- in `.internal/quickemit/`.
-+      - name: Build the compiler from the pinned commit
++      # The compiler's BUILD ROAD, the one the pin's `npkc.ll` row comes from (the compiler's
++      # `INSTALL.md` sections 3 and 6): the runtime floor, the builder assembled from the committed
++      # snapshot, the compiler it compiles, `npkg` built by that compiler, and then `npkg build`,
++      # which rebuilds `build/` through snapshot -> builder -> `build/npkc.ll` and leaves
++      # `npkc` and `npkrt.o` beside it. Nothing here is `quickemit.py`'s road, whose emission is
++      # not this row's.
++      - name: Build the compiler from the pinned commit, by the build road
 +        working-directory: .nitpick
 +        run: |
 +          set -euo pipefail
-+          python3 bootstrap/harness/quickemit.py --keep npkg/main.npk
++          mkdir -p build
++          llc -O0 -filetype=obj -relocation-model=static runtime/npkrt.ll -o build/npkrt.o
++          llc -O0 -filetype=obj -relocation-model=static bootstrap/seed/stage1.ll -o build/builder.o
++          ld.lld -static -o build/builder build/builder.o build/npkrt.o
++          ./build/builder src/npkc.npk -o build/npkc.ll
++          llc -O0 -filetype=obj -relocation-model=static build/npkc.ll -o build/npkc.o
++          ld.lld -static -o build/npkc build/npkc.o build/npkrt.o
++          ./build/npkc npkg/main.npk -o build/npkg.ll
++          llc -O0 -filetype=obj -relocation-model=static build/npkg.ll -o build/npkg.o
++          ld.lld -static -o build/npkg build/npkg.o build/npkrt.o
++          ./build/npkg build
 +
 +      - name: Check the toolchain artefacts exist
 +        run: |
 +          set -euo pipefail
-+          test -f .nitpick/.internal/quickemit/npkc
-+          test -f .nitpick/.internal/quickemit/npkrt.o
-+          echo "NPKC=$GITHUB_WORKSPACE/.nitpick/.internal/quickemit/npkc"   >> "$GITHUB_ENV"
-+          echo "NPKRT=$GITHUB_WORKSPACE/.nitpick/.internal/quickemit/npkrt.o" >> "$GITHUB_ENV"
++          test -f .nitpick/build/npkc
++          test -f .nitpick/build/npkrt.o
++          echo "NPKC=$GITHUB_WORKSPACE/.nitpick/build/npkc"   >> "$GITHUB_ENV"
++          echo "NPKRT=$GITHUB_WORKSPACE/.nitpick/build/npkrt.o" >> "$GITHUB_ENV"
 +
 +      # THE EMISSION, PRINTED AND ASSERTED. Every artefact the ladder leaves is printed with
 +      # its size and digest, so the first that differs names the stage; the emission alone is
 +      # asserted, because a binary's bytes may differ by machine and the emission may not.
-+      - name: The compiler's emission, asserted against the pin's row
-+        working-directory: .nitpick/.internal/quickemit
++      - name: The compiler's emission (`npkg build`'s `build/npkc.ll`), asserted against the pin's row
++        working-directory: .nitpick/build
 +        run: |
 +          set -euo pipefail
 +          echo "compiler pin: $NITPICK_COMMIT"
@@ -242,7 +258,7 @@ diff --git a/meta/DECISIONS.md b/meta/DECISIONS.md
 index e618144..4da12d4 100644
 --- a/meta/DECISIONS.md
 +++ b/meta/DECISIONS.md
-@@ -760,3 +760,35 @@ links nor runs a program; **one probe entry** — one entry judges every file it
+@@ -760,3 +760,37 @@ links nor runs a program; **one probe entry** — one entry judges every file it
  0.0.0's twenty probes are refusals.
  
  *Reversal:* none for the rows; a re-pin moves the LLVM row only if a landing moves the compiler's D-349.
@@ -260,7 +276,9 @@ index e618144..4da12d4 100644
 +
 +*So:* `.github/workflows/ci.yml` runs no action at all. Its two checkouts are `git` — this repository at the commit
 +the run is for, and the compiler at `NITPICK_COMMIT` by full sha, each asserted; the compiler is built from its
-+commit and its `npkc.ll` asserted, digest and size, against the pin's row. LLVM is pinned by its version: the
++commit by the compiler's build road, `npkg build` (its `INSTALL.md` sections 3 and 6), and its `npkc.ll` asserted, digest
++and size, against the pin's row, which is that road's emission: a bare `npkc src/npkc.npk -o` emits another file, by
++design, and is not the row. LLVM is pinned by its version: the
 +`llvmorg-20.1.8` release tarball, fetched by name, with `llc`, `opt` and `ld.lld` each asserted at 20.1.8 by
 +`--version`; the tarball's own digest and size are not pinned at this step: cycle 0.0.2 pins them by content, and
 +`CURRENCY.md` holds them as a row until then.

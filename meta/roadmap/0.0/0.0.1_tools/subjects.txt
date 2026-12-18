@@ -204,9 +204,10 @@ class: d3 | N | meta/roadmap/0.0/0.0.0.md | a-22: its dated note in address_mode
 class: d3 | A | meta/roadmap/0.0/0.0.0.md | at 2e1cb4a that holds for a direct read
 class: d3 | D | meta/specs/ADDRESS_MODEL.md | measured at compiler 2e1cb4a — an element of a uint8 array | corrected
 class: d3 | D | meta/specs/ADDRESS_MODEL.md | so no parser's result can carry a byte its path never wrote | corrected
-class: d3 | T | meta/specs/ADDRESS_MODEL.md | so d3 is closed for a direct read
+class: d3 | T | meta/specs/ADDRESS_MODEL.md | so d3 was closed for a direct read
+class: d3 | T | meta/specs/ADDRESS_MODEL.md | at 84f79d41, which carries it
 class: d3 | D | tests/probe/README.md | a parser's result carries no byte its path never wrote | corrected
-class: d3 | A | tests/probe/probe15b_unassigned_handoff.npk | may a program hand a local uint8[16]
+class: d3 | A | tests/probe/refused/probe15b_unassigned_handoff.npk | may a program hand a local uint8[16]
 class: d3 | A | tests/probe/refused/probe15_unassigned_read.npk | may a program read an element of a uint8 array
 class: d3 | D | tests/probe/refused/probe15_unassigned_read.npk | a byte no path wrote cannot be read | corrected
 class: d3 | T | tests/probe/refused/probe15_unassigned_read.npk | a direct read is refused, as expected says
