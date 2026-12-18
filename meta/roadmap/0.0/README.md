@@ -21,6 +21,8 @@ brought the landing table below to every file, and retook the earlier files' `ch
 order (`0.0.5.md` §13); **fix round 2, 2026-10-25**, answered the final plan verification's findings at their
 sources and added the two checks its last section records. No subcycle has started.
 
+*(2026-12-17: 0.0.0 is DONE at `049afd0`, so "No subcycle has started" is stale; subcycle 0.0.0a, the adoption of compiler `84f79d41` (the workbench's rule W-31), is planned in [`0.0.0a.md`](0.0.0a.md) and runs before 0.0.1.)*
+
 | File | At `2e1cb4a` |
 |---|---|
 | [0.0.0](0.0.0.md) | **yes**, adopted — probes measured, five patches, blocks with filled Expects |
@@ -325,6 +327,7 @@ each defined in `ecosystem-early-2026-10-09.md`; re-derived by searching it for 
 | # | Topic | Ends with |
 |---|---|---|
 | [0.0.0](0.0.0.md) | **The language probes** — twenty programs asking the compiler and the kernel whether the design is spellable, five of them `SK-013`'s and `SK-035`'s | a verdict per probe, the specifications amended by them |
+| [0.0.0a](0.0.0a.md) | **The adoption of compiler `84f79d41`** (W-31) — the tools' compiler tree taken from the caller and a stop on a tree without the pin, probe 06's `sendto` pointer crossed as the live rules spell it, the other files and 0.0.0's probes measured at both pins, 0.0.1's pinned texts sized and handed on | the twenty files and 0.0.0's probes at both pins, the old-pin leg, 0.0.1's moved Expects listed |
 | [0.0.1](0.0.1.md) | **The skeleton** — the module layout, `src/lib.npk`, the manifest's toolchain rows and test table, CI, `CURRENCY.md` | `npkc` compiles an empty library and a program that imports it |
 | [0.0.2](0.0.2.md) | **The harness, part 1** — build and its two scans, the `program` stage and both `compile` kinds, the toolchain pin, `repro`, CI's summary and LLVM by content | every probe builds, links, runs or is refused, and is judged; every scan seen red by its mutant |
 | [0.0.3](0.0.3.md) | **The harness, part 2** — the `parse` sweep and the `check` stage, `loopback`, `network`, the self-check, the tree checks | the self-check proves the harness can fail in every live way it names |
