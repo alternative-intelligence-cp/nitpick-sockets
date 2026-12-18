@@ -8,7 +8,7 @@
 # workbench, `../BOARD.md` and `../WORKSTREAMS.md` -- so a block run in a relocated copy finds another workbench or
 # none (and, without those two files, two `broken-link` findings in every `refs`), and the blocks are run in the
 # checkout the dispatch names. `$NPK_TREE` is read with `git show` and `git rev-parse`
-# alone. The toolchain is the pin `2e1cb4a`'s, whose LLVM, 20.1.8, is the machine's own: `llc`, `opt` and `ld.lld` are
+# alone. The toolchain is the pin's (`84f79d41`; `2e1cb4a` for the old-pin leg), LLVM 20.1.8, the machine's own: `llc`, `opt`, `ld.lld` are
 # found on PATH, and every step 0 block prints what each reports -- anything but 20.1.8 is a stop. `$NPKC` and
 # `$NPKRT` come from the dispatch's TOOLCHAIN line when it sets them, and from the workbench's copy of the pin when it
 # does not. TMPDIR is this cycle's scratch, `$A/tmp`; every `rm` names its target through `${VAR:?}`; nothing printed
@@ -16,17 +16,32 @@
 : "${REPO:?set REPO to the REPO line of the dispatch, first}"
 REPO=$(realpath "$REPO")
 WB=$(realpath "$REPO/..")
-NPK_TREE=$(realpath "$WB/../nitpick")
-PIN=2e1cb4a
-PIN_FULL=2e1cb4adef795488c0530be297e441f923bbe090
+NPK_TREE="${NPK_TREE:-$(realpath "$WB/../nitpick")}"
+# 2026-12-17 (0.0.0a): the compiler tree is the caller's when it sets NPK_TREE, and the clone beside the
+# workbench when it does not; the pin is 84f79d41 (landing 177d2v), the old-pin leg 2e1cb4a, chosen by
+# NPK_PIN_LEG=old (anything else, or unset, is the new pin); and a tree that lacks the pin read STOPS the call
+# with a message, because `git show` of a missing object prints nothing and exits 0 inside a command
+# substitution, which makes every fact of a block empty and every block "pass" (measured 2026-12-17).
+OLD_PIN=2e1cb4a
+OLD_PIN_FULL=2e1cb4adef795488c0530be297e441f923bbe090
+PIN=84f79d41
+PIN_FULL=84f79d41956c7264b1c4d2f0c6a1a1941cf67d35
+if [ "${NPK_PIN_LEG:-}" = old ]; then PIN=$OLD_PIN; PIN_FULL=$OLD_PIN_FULL; fi
+if ! git --no-optional-locks -C "$NPK_TREE" cat-file -e "$PIN_FULL^{commit}" 2>/dev/null; then
+  echo "STOP: the compiler tree has no commit $PIN ($PIN_FULL): NPK_TREE names a tree that lacks the pin this block reads" >&2
+  exit 1
+fi
 NPKC=${NPKC:-$WB/.internal/toolchain/$PIN/npkc}
 NPKRT=${NPKRT:-$WB/.internal/toolchain/$PIN/npkrt.o}
+NPKC_OLD=${NPKC_OLD:-$WB/.internal/toolchain/$OLD_PIN/npkc}
+NPKRT_OLD=${NPKRT_OLD:-$WB/.internal/toolchain/$OLD_PIN/npkrt.o}
+if [ "${NPK_PIN_LEG:-}" = old ]; then NPKC=$NPKC_OLD; NPKRT=$NPKRT_OLD; fi   # the dispatch's NPKC/NPKRT are the new pin's
 TOOLS=$REPO/meta/roadmap/0.0/tools
 A=$REPO/.internal/w00
 CHECK=$WB/skills/check/scripts
 mkdir -p "$A/tmp"
 TMPDIR=$A/tmp
-export NPKC NPKRT TMPDIR A TOOLS
+export NPKC NPKRT NPKC_OLD NPKRT_OLD TMPDIR A TOOLS
 
 # Compile each file as a root from its own directory: `<file>: compiles`, or each diagnostic's code and its site in
 # the file, `CODE L:C`, in the order the compiler reports them, and `npkc` exit status beside them.
