@@ -1,0 +1,8 @@
+mod:server;
+
+// `src/server/` — the accept loop: accept-then-spawn, the live-connection ceiling, the `EMFILE` back-off and
+// `poll_set`. Specified by `meta/specs/CONCURRENCY_MODEL.md`; built from cycle 0.8. A placeholder until then, by
+// cycle 0.0.1's plan: it compiles, so the parse sweep has this directory to sweep, and it is replaced, not deleted.
+//
+// MAY IMPORT: `stream`, `socket`, `option`, `addr`, `sys` and `core` (`meta/specs/BUILD.md` B-18's table). Every
+// import is a relative path (B-17) until the compiler resolves `[dependencies]` (`meta/OPEN_QUESTIONS.md` O-N2).

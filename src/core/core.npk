@@ -1,0 +1,8 @@
+mod:core;
+
+// `src/core/` — storage primitives: `Vec<T>`, `Bytes`, and `limits.npk`, every named bound in the library.
+// Specified by `meta/specs/BUILD.md` §5; built from cycle 0.0.4. A placeholder until then, by cycle 0.0.1's plan:
+// it compiles, so the parse sweep has this directory to sweep, and it is replaced, not deleted.
+//
+// MAY IMPORT: nothing (`meta/specs/BUILD.md` B-18's table). Every import is a relative path (B-17) until the
+// compiler resolves `[dependencies]` (`meta/OPEN_QUESTIONS.md` O-N2).

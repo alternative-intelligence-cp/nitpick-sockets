@@ -1,0 +1,9 @@
+mod:sys;
+
+// `src/sys/` — the syscall vocabulary: the x86-64 socket syscall numbers and the kernel constants, each carrying
+// the header it came from. Specified by `meta/specs/SOCKET_MODEL.md` §1; built from cycle 0.2.0. A placeholder
+// until then, by cycle 0.0.1's plan: it compiles, so the parse sweep has this directory to sweep, and it is
+// replaced, not deleted.
+//
+// MAY IMPORT: `core` (`meta/specs/BUILD.md` B-18's table). Every import is a relative path (B-17) until the
+// compiler resolves `[dependencies]` (`meta/OPEN_QUESTIONS.md` O-N2).
