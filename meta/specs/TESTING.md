@@ -139,10 +139,10 @@ run on every full invocation.
 |---|---|
 | `check_error_budget` | the count and names of public `error:` declarations against `SAFETY.md` §3's table — four, and the names |
 | `check_failsafe_arms` | the generated per-module arm list against a program that imports each module and compiles its `failsafe` |
-| `check_layering` | every `use` edge against `BUILD.md` §6's diagram |
+| `check_layering` | every `use` edge against its module's row of `BUILD.md` B-18's table (SK-106) |
 | `check_msg_nosignal` | **every `sendto`/`sendmsg` call site in `src/` passes `MSG_NOSIGNAL`** — the mechanical enforcement of S-1, and the most valuable check in this list |
 | `check_no_floor_write` | no call to the floor's `write` on a socket descriptor anywhere in `src/` (S-2) |
-| `check_no_raw_setsockopt` | `setsockopt` appears only in `src/option/raw.npk` (P-1) |
+| `check_no_raw_setsockopt` | `setsockopt` appears only in `src/option/sockopt.npk` (P-1, SK-107) |
 | `check_constants_named` | no bare syscall number or kernel constant outside `src/sys/`; no bound outside `src/core/limits.npk` |
 | `check_struct_sizes` | every structure size a spec table states is asserted by a probe |
 | `check_no_hardcoded_port` | no port literal in the suite except 0 (V-3) |

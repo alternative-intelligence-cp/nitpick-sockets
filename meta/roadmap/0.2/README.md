@@ -10,7 +10,10 @@ opens a descriptor — and the cycle where `SK-013`'s send path lands.
 `SK-032`, `SK-033`. All settled.
 
 **Open questions to settle:** `O-K3` (should `sock_adopt` exist at 1.0?
-recommendation: yes, with K-9's verification).
+recommendation: yes, with K-9's verification), and `O-K4` (where the builder's
+`listen` and `connect` live, since they return `src/stream/`'s types and B-18's
+table, SK-106, keeps `socket` from importing `stream`; recommendation:
+consuming calls in `src/stream/` that take the builder).
 
 ## Subcycles
 

@@ -127,6 +127,15 @@ workbench registry id for it is the orchestrator's to assign — ED2.)*
   **Recommendation:** yes, with `SOCKET_MODEL.md` K-9's verification, because
   the alternative is that a consumer writes it without the check. Settled at
   cycle 0.2.
+- **O-K4 — where the builder's `listen` and `connect` live.** `SOCKET_MODEL.md`
+  K-12 has `SockBuilder`, which is `src/socket/`'s, return a `TcpListener` from
+  `listen` and a `TcpStream` from `connect`, and those are `src/stream/`'s; B-18's
+  table (SK-106) does not let `socket` import `stream`, and cycle 0.2.3 writes
+  `listen` before cycle 0.3 declares the listener. **Recommendation:** each is a
+  consuming call in `src/stream/` that takes the builder, so `socket` imports
+  nothing of `stream`'s and K-12's rule — the builder is the only place an
+  unbound socket exists — stands. Settled at cycle 0.2, before 0.2.3 is planned,
+  by a decision restating K-12.
 
 ### Addresses
 

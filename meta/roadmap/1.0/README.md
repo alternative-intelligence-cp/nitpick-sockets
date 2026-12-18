@@ -28,7 +28,7 @@ is settled here if the author has not settled it earlier.
       a major version
 - [ ] a conformance test that imports the umbrella and touches every name, so a
       removal breaks a test rather than a user
-- [ ] `raw.npk` confirmed **not** re-exported (`SK-026`)
+- [ ] `sockopt.npk` confirmed **not** re-exported (`SK-026`, SK-107)
 
 ### 1.0.1 — the `failsafe` contract
 - [ ] the per-import arm list generated (`SAFETY.md` S-9) and published in

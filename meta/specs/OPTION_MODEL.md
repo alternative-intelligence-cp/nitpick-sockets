@@ -9,8 +9,11 @@ option, each taking and returning the type that option actually is.
 
 **Rule P-1 (SK-026).** Socket options are **typed, one function per option**.
 The generic form — `setsockopt(level, name, ptr, len)` — is confined to
-`src/option/raw.npk`, is not exported by `src/lib.npk`, and is called by the
-typed wrappers and by nothing else.
+`src/option/sockopt.npk` (SK-107), is not exported by `src/lib.npk`, and is called
+by the typed wrappers and by nothing else.
+
+*(2026-12-18, cycle 0.0.1, SK-107: this named `src/option/raw.npk`, and a module
+named `raw` is `NITPICK-PARSE-001` — `raw` is a keyword.)*
 
 The generic form is a `void*` and a length. Every mistake it permits is one
 this library exists to prevent: passing a `bool` where the kernel wants a

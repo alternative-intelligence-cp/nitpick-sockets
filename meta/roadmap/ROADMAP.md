@@ -155,7 +155,7 @@ connected sockets, `SO_BROADCAST`, multicast joins, and `O-G1`'s `IP_PKTINFO`.
 a datagram rather than as end of stream.
 
 ### 0.7 — Options
-`src/option/`: the typed surface completed, `raw.npk` confined and
+`src/option/`: the typed surface completed, `sockopt.npk` confined and
 `check_no_raw_setsockopt` live, `O-T1` settled against a measurement, `O-P2`'s
 builder-error shape decided.
 

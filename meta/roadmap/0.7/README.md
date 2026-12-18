@@ -1,6 +1,6 @@
 # Cycle 0.7 — Options
 
-**`src/option/`: the typed surface completed, and `raw.npk` confined.**
+**`src/option/`: the typed surface completed, and `sockopt.npk` confined.**
 
 ## Decisions in
 
@@ -13,7 +13,7 @@
 
 | # | Topic | Ends with |
 |---|---|---|
-| 0.7.0 | **`raw.npk` and the confinement** | `check_no_raw_setsockopt` live and seen to fail |
+| 0.7.0 | **`sockopt.npk` and the confinement** | `check_no_raw_setsockopt` live and seen to fail |
 | 0.7.1 | **The stream options** — `TCP_NODELAY`, keepalive and its three parameters | a keepalive that actually detects a dead peer |
 | 0.7.2 | **The buffer and error options** — `SO_RCVBUF`/`SO_SNDBUF`, `SO_ERROR` | the doubling documented and asserted |
 | 0.7.3 | **The builder's error shape** — `O-P2` | an option failure reported with the option's name |
@@ -22,7 +22,7 @@
 ## Checklist
 
 ### 0.7.0 — confinement
-- [ ] `src/option/raw.npk` holding the only `setsockopt`/`getsockopt` calls
+- [ ] `src/option/sockopt.npk` holding the only `setsockopt`/`getsockopt` calls (SK-107)
 - [ ] **not re-exported by `src/lib.npk`** — a consumer cannot reach it
 - [ ] `check_no_raw_setsockopt` live, with the 0.0.3 self-check case un-pended
 - [ ] every typed wrapper's level is a constant **inside** the wrapper and never

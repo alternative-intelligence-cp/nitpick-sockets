@@ -181,21 +181,37 @@ the public surface deliberately, one line per name, because `use` is not
 transitive (`MODULE_REFERENCE.md` §2.3) — which makes the public surface a list
 in one file that a reviewer can read.
 
-**Rule B-18 — the layering, and the direction of every arrow.**
+**Rule B-18 (SK-106) — the layering, as a table.** A module imports only the modules its row
+names:
 
-```
-     server ──► stream ──┐
-                         ├──► socket ──► sys ──┐
-   datagram ─────────────┤        │            │
-                         │        ▼            ▼
-  ancillary ─────────────┘     option        core
-                         │                     ▲
-                         └──► addr ────────────┘
-```
+| Module | May import |
+|---|---|
+| `core` | nothing |
+| `sys` | `core` |
+| `addr` | `core` |
+| `option` | `sys`, `core` |
+| `socket` | `option`, `addr`, `sys`, `core` |
+| `stream` | `socket`, `option`, `addr`, `sys`, `core` |
+| `datagram` | `socket`, `option`, `addr`, `sys`, `core` |
+| `ancillary` | `socket`, `option`, `addr`, `sys`, `core` |
+| `server` | `stream`, `socket`, `option`, `addr`, `sys`, `core` |
 
 `core` depends on nothing. `sys` depends on `core`. `addr` depends on `core`
 and on nothing else — which is what makes it importable by a program that never
-opens a socket (`SAFETY.md` S-8). A module may not import a module to its left.
+opens a socket (`SAFETY.md` S-8). A row names every module the module may
+import directly, because `use` is not transitive (B-17): a module that names a
+`core` type imports `core` itself.
+
+*(2026-12-18, cycle 0.0.1, SK-106: until this subcycle the rule was a drawing and
+the sentence "a module may not import a module to its left". The drawing gave
+`option` no arrow, though P-1's generic form is the `setsockopt` call whose
+number `src/sys/` holds, and gave `socket` no arrow to `addr`, though
+`SOCKET_MODEL.md` K-13's `bind` takes the address encoder's bytes and K-14
+records the bound address; and the sentence read the drawing's columns, where
+`addr` stands under `socket`, and `datagram` and `ancillary` stand left of
+`server`. Each row is what the drawing's arrows reach from its module, with
+those two arrows added. `meta/OPEN_QUESTIONS.md` O-K4 holds the one place a
+specification disagrees with it.)*
 
 **Rule B-19 — a `use` cycle is legal** (D-086) and is still a decomposition
 mistake. The harness has a check.
