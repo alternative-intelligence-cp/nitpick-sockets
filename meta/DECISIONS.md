@@ -376,6 +376,8 @@ prelude's `Reader` and `Writer` with their exact signatures, `fixed uint8[]:wsrc
 through `dyn Writer` (`tests/probe/probe06_reader_writer.npk`); an implementation that drops the `fixed` is
 `NITPICK-TYPE-014` (`refused/probe06b_impl_drops_fixed.npk`). This decision holds as written.)*
 
+*(2026-12-17, cycle 0.0.0a, SK-027: at compiler `84f79d41` the `Writer` impl's `write` hands the view to `sendto` as `(wsrc.ptr =>! uint8->)`, `wsrc.len` beside it: a `fixed` header's bare `.ptr` is no `sys` register (`NITPICK-TYPE-106`), and the crossing states that the kernel only reads the bytes. Probe 06 spells it so and compiles, exit 0, at `2e1cb4a` and at `84f79d41`. This decision holds as written.)*
+
 ### SK-028 — `IPV6_V6ONLY` is set explicitly, never left to the sysctl
 **2026-09-03.** Every IPv6 socket sets it to whatever the caller asked for.
 The builder's default is **v6only on**.
@@ -628,6 +630,8 @@ edge** — a copy per call to undo a type the compiler hands out.
 *Reversal:* if a later compiler lets `string_bytes` fill a plain slot, nothing need move: a `fixed` parameter takes a
 plain view too (probe 14). If it removes the read-only view, the parameters return to `uint8[]` by a later decision,
 probe 14 reddening first.
+
+*(2026-12-17, cycle 0.0.0a: the same, at `84f79d41` — "the view's own `.ptr` and `.len`" reads as `(wsrc.ptr =>! uint8->)` and `wsrc.len`, and nothing else in this decision moves.)*
 
 ### SK-104 — an errno is compared only with the prelude's identities or another error; what needs more waits on O-N5
 **2026-10-29, cycle 0.0.0 step 4, probes 08, 13 and 13b. Supersedes `SK-014` in part: its mechanism.**

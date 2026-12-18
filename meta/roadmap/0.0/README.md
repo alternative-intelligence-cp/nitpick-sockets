@@ -23,6 +23,8 @@ sources and added the two checks its last section records. No subcycle has start
 
 *(2026-12-17: 0.0.0 is DONE at `049afd0`, so "No subcycle has started" is stale; subcycle 0.0.0a, the adoption of compiler `84f79d41` (the workbench's rule W-31), is planned in [`0.0.0a.md`](0.0.0a.md) and runs before 0.0.1.)*
 
+*(2026-12-17: 0.0.0a is DONE — the tools, probe 06 and the census (its work is the commits up to `cbd63ca`); read its record.)*
+
 | File | At `2e1cb4a` |
 |---|---|
 | [0.0.0](0.0.0.md) | **yes**, adopted — probes measured, five patches, blocks with filled Expects |
