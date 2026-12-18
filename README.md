@@ -110,8 +110,9 @@ is a folder, a subcycle is a file inside it, and a finished cycle moves to
 
 ## Requirements
 
-Linux on x86-64, the Nitpick compiler, and LLVM 20.1.2 — the same toolchain the
-compiler pins. Nothing else, at build time or at run time.
+Linux on x86-64, the Nitpick compiler, and LLVM 20.1.8 — the same toolchain the
+compiler pins (SK-108), whose triple and data layout `nitpick.toml` carries.
+Nothing else, at build time or at run time.
 
 ## Licence
 

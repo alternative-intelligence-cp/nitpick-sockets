@@ -738,3 +738,30 @@ names the call it bans. `OPTION_MODEL.md` P-1, `TESTING.md`'s check row, `ROADMA
 what the form lacks, not what it holds.
 
 *Reversal:* a rename, by a later decision; no rule moves.
+
+### SK-108 — the manifest at the pin: LLVM 20.1.8 with the compiler's target rows, and its first three test entries
+**2026-12-18, cycle 0.0.1 step 3.**
+
+*What was read* — at compiler `c9baa9e` its own manifest pins `llvm = "20.1.8"`, which its D-349 moved from 20.1.2 at
+its landing 99, and carries `triple` and `datalayout`; its `BUILD_REFERENCE.md` §1 says a library's manifest carries
+the same two rows, that both of its runners refuse a manifest without them by name, and that the schema has six
+tables, where this manifest said four. The pin audit's SL-3, the planning guide's NH-5 and G1, and the early ecosystem
+audit's E2-4.
+
+*(Re-measured at `2e1cb4a`, 2026-10-23, in the adoption: the same.)*
+
+*So:* `nitpick.toml`'s `[toolchain]` pins `llvm = "20.1.8"` and carries `triple` and `datalayout` exactly as the
+compiler's manifest gives them at the pin, its comments worded as `nitpick-regex`'s manifest words them, and its
+schema sentence names the six tables and the two it does not carry; `CLAUDE.md` and `README.md` name 20.1.8, and the
+tools that are asked it. And the first three `[[test]]` entries, in the compiler's stage vocabulary (its
+`BUILD_REFERENCE.md` §7.1): the consumer under `compile`/`positive`, which links and runs it, and cycle 0.0.0's probes
+split by kind — `probe`, a `program` suite, and `probe-refused`, `compile`/`negative`, judged by exact codes (the
+planning guide's G9).
+
+*Alternatives declined:* **the version and no target rows** — the compiler's runners refuse that manifest by name;
+**"the compiler's pin" and no number** — a manifest row is a number the harness asserts the tools against; **the
+consumer under `accept`** — the compiler's `tools/check` judges it, built from the compiler's source, and it neither
+links nor runs a program; **one probe entry** — one entry judges every file it reads one way, and eight of cycle
+0.0.0's twenty probes are refusals.
+
+*Reversal:* none for the rows; a re-pin moves the LLVM row only if a landing moves the compiler's D-349.
