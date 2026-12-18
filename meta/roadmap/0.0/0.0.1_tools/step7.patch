@@ -275,7 +275,7 @@ index d400b46..2707c6e 100644
 +compiler `2e1cb4a` the analysis doesn't follow a `give` from an inner `if` or loop, or a write in an operand that may
 +not run (the compiler's DEF-526 and DEF-527, pre-existing: `int64:x;` read after such a `give` compiles, where
 +`int64:x; pass x;` is `NITPICK-ASSIGN-001`). The workbench `PLAYBOOK.md` §2 :351's rules 81, 82, 94 and 96 keep
-+library code off these roads and the others they name: the pin carries DEF-526 and DEF-527 (landing 177d2b), and the
++library code off these roads and the others they name: the pin carries DEF-526/527 (177d2b); rules 81 and 82 still apply until DEF-581's read (rulings l.58311), and the
 +libraries' live rules at `84f79d41` keep rules 81, 82, 94 and 96 live. The house rule, never to hand
 +an unassigned binding on as `$$m`, and its grep stay a belt after any fix, never the guarantee.)*
 +

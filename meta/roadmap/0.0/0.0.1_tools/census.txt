@@ -615,8 +615,8 @@ hit: meta/roadmap/0.0/0.0.0a.md:148 | d3 | A | 0.0.0a's record, accurate at its 
 hit: meta/roadmap/0.0/0.0.0a.md:149 | d3 | A | 0.0.0a's record, accurate at its date: probe 15b, E15b, moves from compiles to NITPICK-ASSIGN-001 24:20 at 84f79d41 (PD-212), its move to refused/ owed to 0.0.1's step 7
 hit: meta/roadmap/0.0/0.0.0a.md:166 | d3 | A | 0.0.0a's record, accurate at its date: probe 15b, E15b, moves from compiles to NITPICK-ASSIGN-001 24:20 at 84f79d41 (PD-212), its move to refused/ owed to 0.0.1's step 7
 hit: meta/roadmap/0.0/0.0.0a.md:167 | item7 | N | Nk: the kernel as actor, or a tool's words, in 0.0.0a's account of probe 06 and its run; no structure credited
-hit: meta/roadmap/0.0/0.0.0a.md:183 | d3 | A | 0.0.0a's record, accurate at its date: probe 15b, E15b, moves from compiles to NITPICK-ASSIGN-001 24:20 at 84f79d41 (PD-212), its move to refused/ owed to 0.0.1's step 7
-hit: meta/roadmap/0.0/0.0.0a.md:194 | d3 | A | 0.0.0a's record, accurate at its date: probe 15b, E15b, moves from compiles to NITPICK-ASSIGN-001 24:20 at 84f79d41 (PD-212), its move to refused/ owed to 0.0.1's step 7
+hit: meta/roadmap/0.0/0.0.0a.md:183 | d3 | N | 0.0.0a's record, accurate at its date: probe 15b, E15b, moves from compiles to NITPICK-ASSIGN-001 24:20 at 84f79d41 (PD-212), its move to refused/ owed to 0.0.1's step 7
+hit: meta/roadmap/0.0/0.0.0a.md:194 | d3 | N | 0.0.0a's record, accurate at its date: probe 15b, E15b, moves from compiles to NITPICK-ASSIGN-001 24:20 at 84f79d41 (PD-212), its move to refused/ owed to 0.0.1's step 7
 hit: meta/roadmap/0.0/0.0.0a.md:196 | item7 | N | Nk: the kernel as actor, or a tool's words, in 0.0.0a's account of probe 06 and its run; no structure credited
 hit: meta/roadmap/0.0/0.0.0a.md:197 | d3 | A | 0.0.0a's record, accurate at its date: probe 15b, E15b, moves from compiles to NITPICK-ASSIGN-001 24:20 at 84f79d41 (PD-212), its move to refused/ owed to 0.0.1's step 7
 hit: meta/roadmap/0.0/0.0.0a.md:369 | d3 | A | 0.0.0a's record, accurate at its date: probe 15b, E15b, moves from compiles to NITPICK-ASSIGN-001 24:20 at 84f79d41 (PD-212), its move to refused/ owed to 0.0.1's step 7
@@ -624,16 +624,16 @@ hit: meta/roadmap/0.0/0.0.0a.md:379 | item7 | N | Nk: the kernel as actor, or a 
 hit: meta/roadmap/0.0/0.0.0a.md:532 | item7 | N | Nk: the kernel as actor, or a tool's words, in 0.0.0a's account of probe 06 and its run; no structure credited
 hit: meta/roadmap/0.0/0.0.0a.md:630 | d3 | A | 0.0.0a's record, accurate at its date: probe 15b, E15b, moves from compiles to NITPICK-ASSIGN-001 24:20 at 84f79d41 (PD-212), its move to refused/ owed to 0.0.1's step 7
 hit: meta/roadmap/0.0/0.0.0a.md:680 | d3 | A | 0.0.0a's record, accurate at its date: probe 15b, E15b, moves from compiles to NITPICK-ASSIGN-001 24:20 at 84f79d41 (PD-212), its move to refused/ owed to 0.0.1's step 7
-hit: meta/roadmap/0.0/0.0.0a.md:691 | d3 | A | 0.0.0a's record, accurate at its date: probe 15b, E15b, moves from compiles to NITPICK-ASSIGN-001 24:20 at 84f79d41 (PD-212), its move to refused/ owed to 0.0.1's step 7
+hit: meta/roadmap/0.0/0.0.0a.md:691 | d3 | N | 0.0.0a's record, accurate at its date: probe 15b, E15b, moves from compiles to NITPICK-ASSIGN-001 24:20 at 84f79d41 (PD-212), its move to refused/ owed to 0.0.1's step 7
 hit: meta/roadmap/0.0/0.0.0a.md:707 | item7 | N | Nk: the kernel as actor, or a tool's words, in 0.0.0a's account of probe 06 and its run; no structure credited
-hit: meta/roadmap/0.0/0.0.0a.md:752 | d3 | A | 0.0.0a's record, accurate at its date: probe 15b, E15b, moves from compiles to NITPICK-ASSIGN-001 24:20 at 84f79d41 (PD-212), its move to refused/ owed to 0.0.1's step 7
+hit: meta/roadmap/0.0/0.0.0a.md:752 | d3 | N | 0.0.0a's record, accurate at its date: probe 15b, E15b, moves from compiles to NITPICK-ASSIGN-001 24:20 at 84f79d41 (PD-212), its move to refused/ owed to 0.0.1's step 7
 hit: meta/roadmap/0.0/0.0.0a.md:777 | item7 | N | Nk: the kernel as actor, or a tool's words, in 0.0.0a's account of probe 06 and its run; no structure credited
 hit: meta/roadmap/0.0/0.0.0a.md:788 | d3 | A | 0.0.0a's record, accurate at its date: probe 15b, E15b, moves from compiles to NITPICK-ASSIGN-001 24:20 at 84f79d41 (PD-212), its move to refused/ owed to 0.0.1's step 7
 hit: meta/roadmap/0.0/0.0.0a.md:790 | d3 | A | 0.0.0a's record, accurate at its date: probe 15b, E15b, moves from compiles to NITPICK-ASSIGN-001 24:20 at 84f79d41 (PD-212), its move to refused/ owed to 0.0.1's step 7
 hit: meta/roadmap/0.0/0.0.0a.md:820 | d3 | A | 0.0.0a's record, accurate at its date: probe 15b, E15b, moves from compiles to NITPICK-ASSIGN-001 24:20 at 84f79d41 (PD-212), its move to refused/ owed to 0.0.1's step 7
 hit: meta/roadmap/0.0/0.0.0a.md:822 | d3 | A | 0.0.0a's record, accurate at its date: probe 15b, E15b, moves from compiles to NITPICK-ASSIGN-001 24:20 at 84f79d41 (PD-212), its move to refused/ owed to 0.0.1's step 7
 hit: meta/roadmap/0.0/0.0.0a.md:827 | item7 | N | Nk: the kernel as actor, or a tool's words, in 0.0.0a's account of probe 06 and its run; no structure credited
-hit: meta/roadmap/0.0/0.0.1.md:1 | d3 | A | E15b at 84f79d41: this re-cut's account of probe 15b, refused NITPICK-ASSIGN-001 at 24:20 since DEF-345's fix (landing 177b); the $$m face of D3 open at 2e1cb4a, closed at the pin
+hit: meta/roadmap/0.0/0.0.1.md:1 | d3 | N | E15b at 84f79d41: this re-cut's account of probe 15b, refused NITPICK-ASSIGN-001 at 24:20 since DEF-345's fix (landing 177b); the $$m face of D3 open at 2e1cb4a, closed at the pin
 hit: meta/roadmap/0.0/0.0.1.md:14 | d3 | A | E15b; E16ss, E16cm, E16pc; E02sz
 hit: meta/roadmap/0.0/0.0.1.md:15 | item7+d3 | A | E15b; E16ss, E16cm, E16pc; sockaddr_un's 110 handed on (§8)
 hit: meta/roadmap/0.0/0.0.1.md:16 | item7 | A | as :15
@@ -641,12 +641,12 @@ hit: meta/roadmap/0.0/0.0.1.md:47 | d3 | N | Nh: names the withdrawn claims
 hit: meta/roadmap/0.0/0.0.1.md:48 | item7 | N | Nh: as :47
 hit: meta/roadmap/0.0/0.0.1.md:49 | d3 | N | Nn: probes named
 hit: meta/roadmap/0.0/0.0.1.md:50 | item7 | A | E16ss, E16cm, E16pc; the 110 handed on in §8
-hit: meta/roadmap/0.0/0.0.1.md:64 | d3 | A | E15b at 84f79d41: this re-cut's account of probe 15b, refused NITPICK-ASSIGN-001 at 24:20 since DEF-345's fix (landing 177b); the $$m face of D3 open at 2e1cb4a, closed at the pin
+hit: meta/roadmap/0.0/0.0.1.md:64 | d3 | N | E15b at 84f79d41: this re-cut's account of probe 15b, refused NITPICK-ASSIGN-001 at 24:20 since DEF-345's fix (landing 177b); the $$m face of D3 open at 2e1cb4a, closed at the pin
 hit: meta/roadmap/0.0/0.0.1.md:78 | item7 | N | Nw: the comparator reads a label back
-hit: meta/roadmap/0.0/0.0.1.md:89 | d3 | A | E15b at 84f79d41: this re-cut's account of probe 15b, refused NITPICK-ASSIGN-001 at 24:20 since DEF-345's fix (landing 177b); the $$m face of D3 open at 2e1cb4a, closed at the pin
+hit: meta/roadmap/0.0/0.0.1.md:89 | d3 | N | E15b at 84f79d41: this re-cut's account of probe 15b, refused NITPICK-ASSIGN-001 at 24:20 since DEF-345's fix (landing 177b); the $$m face of D3 open at 2e1cb4a, closed at the pin
 hit: meta/roadmap/0.0/0.0.1.md:91 | d3 | A | E15b at 84f79d41: this re-cut's account of probe 15b, refused NITPICK-ASSIGN-001 at 24:20 since DEF-345's fix (landing 177b); the $$m face of D3 open at 2e1cb4a, closed at the pin
 hit: meta/roadmap/0.0/0.0.1.md:109 | d3 | N | Nw: a stale row
-hit: meta/roadmap/0.0/0.0.1.md:165 | item7+d3 | A | E15b at 84f79d41: this re-cut's account of probe 15b, refused NITPICK-ASSIGN-001 at 24:20 since DEF-345's fix (landing 177b); the $$m face of D3 open at 2e1cb4a, closed at the pin
+hit: meta/roadmap/0.0/0.0.1.md:165 | item7+d3 | N | E15b at 84f79d41: this re-cut's account of probe 15b, refused NITPICK-ASSIGN-001 at 24:20 since DEF-345's fix (landing 177b); the $$m face of D3 open at 2e1cb4a, closed at the pin
 hit: meta/roadmap/0.0/0.0.1.md:180 | d3 | N | Nn: a reading list naming DEF-345's rule
 hit: meta/roadmap/0.0/0.0.1.md:205 | d3 | A | E15b at 84f79d41: this re-cut's account of probe 15b, refused NITPICK-ASSIGN-001 at 24:20 since DEF-345's fix (landing 177b); the $$m face of D3 open at 2e1cb4a, closed at the pin
 hit: meta/roadmap/0.0/0.0.1.md:214 | d3 | N | Nn: probes named
@@ -935,7 +935,7 @@ hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:252 | item7 | A | the patch's copy
 hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:253 | item7 | A | the patch's copy of meta/specs/ADDRESS_MODEL.md:114, classed there
 hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:254 | item7 | A | the patch's copy of meta/specs/ADDRESS_MODEL.md:115, classed there
 hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:255 | item7 | A | the patch's copy of meta/specs/ADDRESS_MODEL.md:116, classed there
-hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:261 | d3 | D | this re-cut's dated note as re-worded at 84f79d41 (step7.patch): the $$m face of D3 open at 2e1cb4a, refused at the pin by DEF-345's fix (landing 177b; probe15b, E15b); not every road (Eroads)
+hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:261 | d3 | N | this re-cut's dated note as re-worded at 84f79d41 (step7.patch): the $$m face of D3 open at 2e1cb4a, refused at the pin by DEF-345's fix (landing 177b; probe15b, E15b); not every road (Eroads)
 hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:262 | d3 | D | the patch's copy of meta/specs/ADDRESS_MODEL.md:282, classed there [989cead: S]
 hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:263 | d3 | D | the patch's copy of meta/specs/ADDRESS_MODEL.md:283, classed there [989cead: S]
 hit: meta/roadmap/0.0/0.0.1_tools/step7.patch:265 | d3 | D | the patch's copy of meta/specs/ADDRESS_MODEL.md:285, classed there [989cead: S]
@@ -1379,7 +1379,7 @@ hit: meta/roadmap/0.0/0.0.5_tools/step2.patch:37 | item7 | N | Nn: the patch's c
 hit: meta/roadmap/0.0/0.0.5_tools/step2.patch:48 | item7 | N | Na: the patch's copy of meta/roadmap/ROADMAP.md:101, classed there
 hit: meta/roadmap/0.0/0.0.5_tools/sweep_patterns.txt:1 | d3 | N | Nw: "stale" or "defined" in another sense (a tool's class, a stale document or digest, defined or undefined symbols and rules)
 hit: meta/roadmap/0.0/README.md:18 | d3 | N | Nw: "stale" or "defined" in another sense (a tool's class, a stale document or digest, defined or undefined symbols and rules)
-hit: meta/roadmap/0.0/README.md:24 | d3 | A | the cycle README's note of 2026-12-17: 0.0.0a, the adoption of 84f79d41, DONE; probe 15b listed NEW there
+hit: meta/roadmap/0.0/README.md:24 | d3 | N | the cycle README's note of 2026-12-17: 0.0.0a, the adoption of 84f79d41, DONE; probe 15b listed NEW there
 hit: meta/roadmap/0.0/README.md:30 | item7 | N | Nw: filled Expects
 hit: meta/roadmap/0.0/README.md:31 | item7 | N | Nw: filled Expects
 hit: meta/roadmap/0.0/README.md:32 | item7 | N | Nw: filled Expects
