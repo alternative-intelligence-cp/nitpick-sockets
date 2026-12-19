@@ -85,7 +85,7 @@ index acb3d2c..bee273d 100644
 +question as O-N42, registered on 2026-10-25, and the compiler settled its five
 +names that day: `InProgress` (115), `AlreadyInProgress` (114), `ConnAborted`
 +(103), `TooManyOpenFiles` (24) and `FileTableFull` (23). They reach this
-+library with the re-pin that carries DEF-286's fix, so at `2e1cb4a` everything
++library with the re-pin that carries DEF-286's fix, so at `934cb5c2` everything
 +under **Until then** stands, and `STREAM_MODEL.md` T-12's sketch names them in
 +specification text only.)*
  
