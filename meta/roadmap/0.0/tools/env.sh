@@ -24,8 +24,8 @@ NPK_TREE="${NPK_TREE:-$(realpath "$WB/../nitpick")}"
 # substitution, which makes every fact of a block empty and every block "pass" (measured 2026-12-17).
 OLD_PIN=2e1cb4a
 OLD_PIN_FULL=2e1cb4adef795488c0530be297e441f923bbe090
-PIN=84f79d41
-PIN_FULL=84f79d41956c7264b1c4d2f0c6a1a1941cf67d35
+PIN=934cb5c2
+PIN_FULL=934cb5c2bbb03c7e7d8886961cd4c083a0105cd1
 if [ "${NPK_PIN_LEG:-}" = old ]; then PIN=$OLD_PIN; PIN_FULL=$OLD_PIN_FULL; fi
 if ! git --no-optional-locks -C "$NPK_TREE" cat-file -e "$PIN_FULL^{commit}" 2>/dev/null; then
   echo "STOP: the compiler tree has no commit $PIN ($PIN_FULL): NPK_TREE names a tree that lacks the pin this block reads" >&2
