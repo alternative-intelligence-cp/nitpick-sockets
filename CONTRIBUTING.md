@@ -27,7 +27,7 @@ A settled decision's text is never rewritten — supersede it with a new one.
 **Every change is green under the full harness.** `--only` is for iterating and
 never for concluding.
 
-## The four things that will surprise you
+## The things that will surprise you
 
 1. **Every send must carry `MSG_NOSIGNAL`.** Not "should" — the floor's runtime
    catches `SIGPIPE`, so on it a plain send to a dead peer answers `EPIPE`, but
@@ -56,6 +56,19 @@ never for concluding.
    did not create is not a library's business. Use the abstract namespace, or
    call `unix_unlink` yourself. It is the one thing this library asks you to
    clean up after it.
+
+5. **A keyword cannot name anything, and nor can a name the prelude declares.**
+   From the compiler's landing 113 a keyword declared as a name of any kind is
+   `NITPICK-PARSE-001` — `ucred`'s `pid`, `uid` and `gid`, a local `old`, a
+   module named `raw` — and a prelude name declared again, such as `O_CLOEXEC`,
+   is `NITPICK-RESOLVE-001` (SK-102). `meta/specs/BUILD.md` §7 is the measured
+   table, with the substitutes this library uses.
+
+6. **An errno the prelude does not name can be forwarded, but not named or
+   compared.** A program's `error:X = 115i32;` is `NITPICK-RESOLVE-010`, and an
+   error read as a number is `NITPICK-TYPE-032`, so an errno compares only with
+   the prelude's five — `WouldBlock`, `Interrupted`, `NotFound`, `Exists`,
+   `CrossDevice` — or with another error, and this library names none (SK-104).
 
 ## Tests
 

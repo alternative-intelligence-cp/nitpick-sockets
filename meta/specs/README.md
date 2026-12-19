@@ -28,7 +28,7 @@ proposals that look reasonable in the abstract die on one of them.
 | 8 | [`ANCILLARY_MODEL.md`](ANCILLARY_MODEL.md) | `SCM_RIGHTS`, `SCM_CREDENTIALS`, and the one `msghdr` |
 | 9 | [`CONCURRENCY_MODEL.md`](CONCURRENCY_MODEL.md) | the reactor, the server loop, and why a connection cannot cross a channel |
 | 10 | [`TESTING.md`](TESTING.md) | the harness, the headless double, loopback and `socketpair`, the `network` stage |
-| 11 | [`VERIFICATION.md`](VERIFICATION.md) | the proof obligations this library carries into the compiler's cycle 1.5 |
+| 11 | [`VERIFICATION.md`](VERIFICATION.md) | the proof obligations this library carries into the compiler's verification |
 | 12 | [`COMPAT.md`](COMPAT.md) | the kernel and platform matrix, and what is tested on what |
 | 13 | [`GLOSSARY.md`](GLOSSARY.md) | the words, used one way each |
 

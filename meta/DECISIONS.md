@@ -60,6 +60,11 @@ relationship to `npkg`, and retires the same way.
 *Not a dependency violation:* zero-dependency governs the artifact, not the
 workbench — the compiler's `ORCHESTRATION.md` §6 says so in as many words.
 
+*(2026-12-19, cycle 0.0.1: re-read at compiler `934cb5c2`, the measurement holds
+for every build — nothing that builds a program calls `rootlist_add`, though one
+of the compiler's own tests does; `specs/BUILD.md` §1's note of that date says
+where.)*
+
 ### SK-005 — `nsockets` declares its own storage primitives
 **2026-09-03.** `Vec<T>`, `Bytes` and `limits.npk` live in `src/core/` and are
 ours. The compiler's `List<T>` is a compiler internal whose own header says it

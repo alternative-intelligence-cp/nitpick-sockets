@@ -4,6 +4,11 @@ Guidance for Claude Code sessions working in this repository.
 
 ## What this is
 
+`nsockets` — a BSD sockets library for **Nitpick**, the safety-critical systems
+language at `../../nitpick`. **Status: cycle 0.0** — the language probes are in
+`tests/probe/` and the module skeleton in `src/`, placeholders that compile; no
+library code yet. The specifications and the plan are in `meta/`.
+
 ## Before starting a session here
 
 Check **[`../BOARD.md`](../BOARD.md)** — it says whether this repository
@@ -11,10 +16,6 @@ is claimed by a stream, and by which. **One writer per repository, always.**
 [`../WORKSTREAMS.md`](../WORKSTREAMS.md) is the dependency graph and the
 stream partition: what gates this repository, what this repository gates, and
 what to do when a cross-stream gate is not ready yet.
-
-`nsockets` — a BSD sockets library for **Nitpick**, the safety-critical systems
-language at `../../nitpick`. **Status: planning.** No library code exists yet.
-The specifications and the plan do.
 
 ## Read these first, in this order
 

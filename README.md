@@ -18,13 +18,15 @@ BSD sockets for **[Nitpick](https://github.com/alternative-intelligence-cp/nitpi
 the safety-critical systems language. The package is `nsockets` (`SK-001`). AF_UNIX, TCP and UDP over IPv4 and IPv6,
 straight to the kernel. No libc, no C, no dependency of any kind.
 
-> **Status: planning.** No code yet. The specification set is in
+> **Status: cycle 0.0, foundations.** No library code yet: the language
+> probes are in [`tests/probe/`](tests/probe/) and the module skeleton in
+> [`src/`](src/), placeholders that compile. The specification set is in
 > [`meta/specs/`](meta/specs/) and the plan in
 > [`meta/roadmap/`](meta/roadmap/), written in that order and by that
 > discipline — specs first, then a cycle map, then execution-grade subcycles,
-> then code. The compiler itself is at cycle 1.5 (verification); this library
-> is planned now so that implementation can start the day the language stops
-> moving.
+> then code. The plan is measured against the compiler at the workbench's pin,
+> `934cb5c2`; its cycle 1.5, verification,
+> closed on 2026-09-25.
 
 ---
 

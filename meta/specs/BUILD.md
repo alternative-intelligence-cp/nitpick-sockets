@@ -21,6 +21,14 @@ Read at the compiler's commit for cycle 1.5.0 (2026-09-03):
   `./` and `../` paths work.
 - **`npkg` has no `install` and no `update`.**
 
+*(Re-read 2026-12-19 at compiler `934cb5c2`, cycle 0.0.1: the first point holds.
+In the second, `rootlist_init` creates the list empty in
+`src/driver/pipeline.npk`, and `rootlist_add` is called from no file under
+`src/`, `npkg/` or `tools/` — only the compiler's own
+`tests/frontend/resolve_paths.npk` calls it. And `npkg update` exists, and
+refuses by name — "there is nothing to resolve in a single-repository world" —
+while there is no `install`.)*
+
 **Decision SK-004: `harness/` builds and tests `nsockets` until `npkg` can, and
 retires into it.** That is precisely the relationship `bootstrap/harness/` has
 to `npkg` in the compiler repository, including the part where both run side by

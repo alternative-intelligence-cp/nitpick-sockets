@@ -51,6 +51,10 @@ ecosystem audit's ED2.)*
 
 ### O-N2 — `npkg` cannot build a library, and `[dependencies]` resolves to nothing
 Measured at the compiler's 1.5.0 and recorded in `specs/BUILD.md` §1.
+*(Re-measured 2026-12-19 at compiler `934cb5c2`, cycle 0.0.1: it holds, but
+`rootlist_add` is called by one of the compiler's own tests, though from
+nothing that builds a program, as `specs/BUILD.md` §1's note of that date
+says.)*
 `npkg build` is the compiler's own bootstrap ladder; `target = "library"` is
 accepted by the schema and read by nothing; the loader's dependency-root list
 is created empty and `rootlist_add` is called from nowhere.

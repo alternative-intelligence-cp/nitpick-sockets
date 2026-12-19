@@ -58,4 +58,6 @@ tests/**/tmp/
 #   tests/fixtures/     — captured wire bytes and recorded kernel replies. They
 #                         are the input to the ancillary-data suite and must be
 #                         byte-stable.
-#   nitpick.lock        — read by every build, written only by `npkg update`.
+#   nitpick.lock        — read by every build, and written only by `npkg update`,
+#                         which refuses at compiler `934cb5c2`: nothing writes it
+#                         until dependencies resolve (meta/specs/BUILD.md §1).
