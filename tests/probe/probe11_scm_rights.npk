@@ -10,7 +10,7 @@
 // `fcntl(F_GETFD)` reports `FD_CLOEXEC` -- so the flag reached the kernel through `sys`.
 // DEPENDS ON THE ANSWER: `ANCILLARY_MODEL.md` end to end -- N-2's distinction between `CMSG_LEN`
 // and `CMSG_SPACE`, and the rule that every received descriptor is close-on-exec atomically.
-// EXPECTED: exit 0 at -O0 and through `opt -O2`. Codes 10 ... 39 are the assertions.
+// EXPECTED: exit 0 at -O0 and through `opt -O2`. Codes 10 ... 34 are the assertions.
 mod:probe11_scm_rights;
 
 fixed int64:SYS_READ = 0i64;

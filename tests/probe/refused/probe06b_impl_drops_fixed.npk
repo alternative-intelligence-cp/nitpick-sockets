@@ -6,7 +6,7 @@
 // where the prelude's trait spells `fixed uint8[]:wsrc`. The compiler's `IO_REFERENCE.md` says an
 // impl declares `wsrc` as the trait does; this asks it.
 // DEPENDS ON THE ANSWER: the pin audit's SL-4 -- the stream checklists name the `fixed`
-// (`STREAM_MODEL.md` T-6, cycle 0.3) -- and SK-027.
+// (`STREAM_MODEL.md` T-3, cycle 0.3) -- and SK-027.
 // EXPECTED: refused, `NITPICK-TYPE-014` at the implementation's `write`, and nothing else.
 mod:probe06b_impl_drops_fixed;
 

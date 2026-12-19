@@ -6,7 +6,7 @@
 // that it could compare it with a number where it cannot name an identity (probe 13)?
 // DEPENDS ON THE ANSWER: with probe 13, SK-014, SK-031 and S-6.
 // EXPECTED: refused, `NITPICK-TYPE-032` at the cast, and nothing else. An error compares only with
-// an identity the prelude declares, or with another error (probes 04, 05, 08 and 10 do both).
+// an identity the prelude declares, or with another error (probe 08 does both; 04, 05 and 10 the second).
 mod:probe13b_errno_number;
 
 fixed int64:SYS_CLOSE = 3i64;

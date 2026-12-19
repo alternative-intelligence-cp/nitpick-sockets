@@ -44,7 +44,7 @@ is to **terminate the process** — not to return an error, not to route through
 `failsafe`, not to run a `defer`. The program is gone, mid-transaction, with
 whatever it was holding.
 
-**What the floor's runtime does, measured at compiler `c9baa9e`** (probe 04,
+**What the floor's runtime does, measured at compiler `2e1cb4a`** (probe 04,
 `tests/probe/probe04_sigpipe.npk`, at `-O0` and through `opt -O2`). It catches
 `SIGPIPE` with a handler that returns: `runtime/npkrt.ll`'s `npk_fault_arm`
 installs it at startup (the compiler's DEF-68), and `rt_sigaction(SIGPIPE,

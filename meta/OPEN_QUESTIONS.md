@@ -13,7 +13,7 @@ A question that gets answered moves to `DECISIONS.md` as a numbered decision
 and is struck through here with the decision's number, **never deleted** — the
 question is part of the record of how the answer was reached.
 
-**One cycle's items wait on the compiler:** two rows of cycle 0.3's accept loop
+**Items of two cycles wait on the compiler:** two rows of cycle 0.3's accept loop
 and cycle 0.8.2's back-off wait on O-N5 (SK-104). Everything else below is
 open by design, and each entry says why — a measurement, a default that wants a
 number rather than a taste, or the compiler's. *(2026-10-29: this said "No cycle
@@ -110,6 +110,14 @@ second `connect` after the wait (probe 08), and `SOCKET_MODEL.md` K-19's
 `ECONNABORTED` and `EMFILE`/`ENFILE` rows, K-19.1 and cycle 0.8.2's back-off
 wait on this answer (SK-104). *(This id is this repository's own; a
 workbench registry id for it is the orchestrator's to assign — ED2.)*
+*(2026-12-18, cycle 0.0.1: the ask is answered in the compiler's text, not yet in
+the prelude this library is built with. The workbench registry holds this
+question as O-N42, registered on 2026-10-25, and the compiler settled its five
+names that day: `InProgress` (115), `AlreadyInProgress` (114), `ConnAborted`
+(103), `TooManyOpenFiles` (24) and `FileTableFull` (23). They reach this
+library with the re-pin that carries DEF-286's fix, so at `934cb5c2` everything
+under **Until then** stands, and `STREAM_MODEL.md` T-12's sketch names them in
+specification text only.)*
 
 ---
 

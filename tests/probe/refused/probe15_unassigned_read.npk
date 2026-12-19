@@ -37,3 +37,10 @@ func:failsafe = int32(Error:e) {
     }
     exit 9i32;
 };
+
+// (2026-12-18, cycle 0.0.1: the header's last clause is withdrawn in part. A direct read is refused, as EXPECTED
+// says, but a binding declared without an initialiser may be handed on, unassigned, by the handoff probe 15b pins,
+// to a callee that leaves part of it unwritten (the compiler's DEF-345), so a parser's result can carry such a byte
+// by that road. The research gate's D3 is closed for a direct read, not for every road to it, and was open for that
+// handoff at `2e1cb4a`; `84f79d41` carries DEF-345's fix and refuses it, probe 15b (ADDRESS_MODEL.md A-22's second
+// dated note, which names the roads).)

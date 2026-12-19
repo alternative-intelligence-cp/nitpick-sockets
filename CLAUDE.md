@@ -39,7 +39,7 @@ runtime catches `SIGPIPE` with a handler that returns, so on it a send to a
 dead peer answers `EPIPE`; under the default disposition — which a host may
 restore, and a runtime may stop overriding — the same send kills the process.
 `MSG_NOSIGNAL` answers `EPIPE` under both (probe 04, measured at compiler
-`c9baa9e`).
+`2e1cb4a`).
 
 The corollary that will be broken by accident: **this library does not use the
 runtime floor's `write` on a socket**, and neither may an impl of the prelude's

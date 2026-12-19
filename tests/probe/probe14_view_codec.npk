@@ -12,7 +12,7 @@
 // DEPENDS ON THE ANSWER: the pin audit's SL-1 -- every read-only byte parameter is `fixed uint8[]`
 // (A-5, A-22, Z-2's accessors, `unix_addr_path`) -- and SK-103, which takes for every slot a
 // reader's bytes reach the read-only view `nitpick-regex`'s RX-230 names.
-// EXPECTED: exit 0 at -O0 and through `opt -O2`. Codes 10 ... 19 are the assertions.
+// EXPECTED: exit 0 at -O0 and through `opt -O2`. Codes 10 ... 13 are the assertions.
 mod:probe14_view_codec;
 
 // The family a sockaddr's first two bytes hold, host order; -1 when there are fewer than two.

@@ -18,7 +18,7 @@
 // without naming `EINPROGRESS`: by readiness and a second `connect`, which answers success once the
 // connection is made and otherwise hands back the kernel's own error, to forward verbatim
 // (`SAFETY.md` S-6).
-// EXPECTED: exit 0 at -O0 and through `opt -O2`. Codes 10 ... 59 are the assertions. A loopback
+// EXPECTED: exit 0 at -O0 and through `opt -O2`. Codes 10 ... 47 are the assertions. A loopback
 // connect may complete or fail at once on another kernel; at this machine's it does neither.
 mod:probe08_connect_inprogress;
 

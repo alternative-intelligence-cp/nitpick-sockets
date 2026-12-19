@@ -50,7 +50,7 @@ And the two that shape the *design*:
 > (`SK-035`).
 
 Both were read in the compiler's own source and then run, by cycle 0.0.0's
-probes 04, 09 and 10 at compiler `c9baa9e` — the first contradicted its reading
+probes 04, 09 and 10 at compiler `2e1cb4a` — the first contradicted its reading
 (SK-101), the second confirmed it — and both are enforced mechanically
 rather than by discipline: `check_msg_nosignal` greps
 every send site, and the second is enforced by the compiler itself.
@@ -87,7 +87,7 @@ The **language probes** first: small programs that ask the compiler whether
 the shapes `meta/specs/` depends on are spellable, and the kernel whether its
 layouts are the tables'. Two of them are the
 reason this cycle exists — **probe 04 measures what `SIGPIPE` does** (at compiler
-`c9baa9e` the runtime catches it, so `SK-013` is belt-and-braces there and
+`2e1cb4a` the runtime catches it, so `SK-013` is belt-and-braces there and
 load-bearing under the default disposition, SK-101), and **probes 09 and 10
 run the `OwnedFd` channel refusal and the spawn move**, with their twins 09b and
 10b, which is `SK-035`'s entire foundation — confirmed. Then the harness, the

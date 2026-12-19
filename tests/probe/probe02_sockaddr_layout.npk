@@ -1,16 +1,16 @@
 // expect-exit: 0
 //
-// PROBE 02 -- THE `sockaddr` LAYOUTS, THROUGH THE KERNEL.
+// PROBE 02 -- THE `sockaddr` LAYOUTS: FOUR SIZES BY `#size_of`, AND THREE BINDS READ BACK.
 //
-// ASKS: `sockaddr_in`, `sockaddr_in6` and `sockaddr_un`, declared as Nitpick structs and laid over a
-// 64- or 128-byte `wild` block whose bytes past the structure hold a sentinel (0x5A): each is
-// filled, `bind`ed on loopback to port 0 (an `AF_UNIX` socket autobinds into the abstract
-// namespace), and read back with `getsockname` -- the length the kernel returns, the family, a
-// non-zero port, the loopback address, and the sentinel untouched. `#size_of` of each struct, and
-// of a 128-byte `sockaddr_storage`, is asserted beside it.
+// ASKS: `sockaddr_in` and `sockaddr_in6`, each over a 64-byte block of sentinel bytes, are filled,
+// `bind`ed on loopback to port 0 and read by `getsockname`: length, family, a non-zero port, the
+// address's first and last bytes, and the sentinel past the struct untouched. `sockaddr_un`'s 110
+// bytes are cast over a 64-byte block, its family alone set, so it autobinds: only `family` and
+// `path[0]` (0) are read through it, length 8 (2 + 1 + 5), and the sentinel from byte 8, inside it.
+// `#size_of` asserts each, the 110 alone (handed to 0.1.2), and `sockaddr_storage`'s 128.
 // DEPENDS ON THE ANSWER: SK-016 and `ADDRESS_MODEL.md` §2's tables (A-4): a size or an offset the
 // kernel disagrees with is a table that is wrong, and the kernel wins.
-// EXPECTED: exit 0 at -O0 and through `opt -O2`. Codes 10 ... 59 are the assertions.
+// EXPECTED: exit 0 at -O0 and through `opt -O2`. Codes 10 ... 43 are the assertions.
 mod:probe02_sockaddr_layout;
 
 fixed int64:SYS_CLOSE = 3i64;

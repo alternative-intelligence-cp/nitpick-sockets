@@ -1,0 +1,42 @@
+// expect-error: NITPICK-ASSIGN-001
+//
+// PROBE 15b -- AN ARRAY DECLARED WITHOUT AN INITIALISER, HANDED ON AS `$$m`.
+//
+// ASKS: may a program hand a local `uint8[16]` it declared without an initialiser, as an IPv6
+// parser's result is, to a callee as `$$m`; may the callee write its element 0 alone; and does the
+// caller then read element 0 as the value the callee wrote? Nothing reads the other fifteen: storage
+// a `$$m` callee may have left unwritten has no expectation, since DEF-345 left the previous
+// frame's bytes there (the workbench's `PLAYBOOK.md` section 2).
+// DEPENDS ON THE ANSWER: ADDRESS_MODEL.md A-22's dated notes, and the research gate's D3 (a
+// result's bytes initialised on the IPv4-in-IPv6 path), whose `$$m` face this probe held open.
+// EXPECTED: refused, `NITPICK-ASSIGN-001` at 24:20 and nothing else: the pin `84f79d41` carries DEF-345's
+// fix (the author's ruling (b) of 2026-10-29: a `uint8[16]` does not drop). At `2e1cb4a` it compiled and
+// exited 0 at -O0 and through `opt -O2` (code 10 the assertion); the ruling moved it here with the fix.
+mod:probe15b_unassigned_handoff;
+
+func:first = NIL(uint8[16]->:p) never fails {
+    (<-p)[0i64] = 7u8;
+    pass NIL;
+};
+
+func:main = int32(cstring[]:_~argv) {
+    uint8[16]:octets;
+    drop first($$m octets);
+    if (octets[0i64] != 7u8) { exit 10i32; }
+    exit 0i32;
+};
+
+func:failsafe = int32(Error:e) {
+    pick (e) {
+        (HeapBadRequest)    { exit 91i32; },
+        (HeapOom)           { exit 92i32; },
+        (IntOverflow)       { exit 93i32; },
+        (OutOfBounds)       { exit 94i32; },
+        (Unreachable)       { exit 95i32; },
+        (WildLeak)          { exit 96i32; },
+        (StackExhausted)    { exit 106i32; },
+        (MachineFault)      { exit 107i32; },
+        (*)                 { exit 99i32; }
+    }
+    exit 9i32;
+};

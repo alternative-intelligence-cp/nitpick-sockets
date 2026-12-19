@@ -161,6 +161,12 @@ the fields `cpid`, `cuid` and `cgid`: `pid`, `uid` and `gid` are keywords at the
 pin, and a keyword declared as a name of any kind is `NITPICK-PARSE-001`
 (SK-102). The library's `Ucred` uses the same three names.
 
+*(2026-12-18, cycle 0.0.1: corrected in part — probe 03 sends no control payload, so it asserts `ucred`'s 12 by
+`#size_of` alone, and the offsets above only as its Nitpick mirror declares them. Probe 16, cycle 0.0.1's,
+round-trips `ucred` through the kernel at compiler `2e1cb4a`: an `SCM_CREDENTIALS` payload sent and received with
+`cpid`, `cuid` and `cgid` read back as sent, and `SO_PEERCRED`, given room for 16, writing 12 bytes whose three
+fields are the process's own pid, uid and gid (`SK-016`'s second dated note).)*
+
 **Rule N-14 — the receiver must have set `SO_PASSCRED` (16) first**, or no
 credentials arrive. It is not automatic and there is no error to tell you: the
 message simply has no `SCM_CREDENTIALS` header. The library's

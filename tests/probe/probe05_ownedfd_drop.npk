@@ -11,7 +11,7 @@
 // DEPENDS ON THE ANSWER: SK-011 (`SAFETY.md` S-17): the drop is the whole lifetime story, and there
 // is no `close` in the surface; `close(release_fd(move s))` is the spelling for a caller that must
 // see close's verdict, with no double close spellable.
-// EXPECTED: exit 0 at -O0 and through `opt -O2`. Codes 10 ... 29 are the assertions.
+// EXPECTED: exit 0 at -O0 and through `opt -O2`. Codes 10 ... 19 are the assertions.
 mod:probe05_ownedfd_drop;
 
 fixed int64:SYS_CLOSE = 3i64;

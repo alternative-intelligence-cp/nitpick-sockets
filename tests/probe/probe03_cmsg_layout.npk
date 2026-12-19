@@ -9,7 +9,7 @@
 // a keyword declared as a name of any kind is `NITPICK-PARSE-001`).
 // DEPENDS ON THE ANSWER: `ANCILLARY_MODEL.md` §1's layouts, and SK-016. The compiler's Bridge
 // (`lib/nbridge.npk`) depends on the same numbers; this measures them independently.
-// EXPECTED: exit 0 at -O0 and through `opt -O2`. Codes 10 ... 29 are the assertions.
+// EXPECTED: exit 0 at -O0 and through `opt -O2`. Codes 10 ... 24 are the assertions.
 mod:probe03_cmsg_layout;
 
 fixed int64:SYS_CLOSE = 3i64;

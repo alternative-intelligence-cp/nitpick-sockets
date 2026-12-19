@@ -112,9 +112,10 @@ socket `connect` almost never completes immediately. The sequence is:
    of `SO_ERROR`'s number, nor name `EINPROGRESS` to compare step 2's answer
    with (probes 13 and 13b). Probe 08 measures the spelling that needs neither:
    after the wait, a SECOND `connect` answers success once the connection is
-   made and otherwise hands back the kernel's own error — `ECONNREFUSED` for a
-   closed port — to forward verbatim, leaving `SO_ERROR` at 0. Cycle 0.3.1
-   writes steps 2 and 4 by it.)*
+   made, and against a closed port an error unlike its first answer, to forward
+   verbatim, leaving `SO_ERROR` at 0 (leg B); read instead of that second
+   `connect`, `SO_ERROR` holds 111, `ECONNREFUSED` (leg A). Cycle 0.3.1 writes
+   steps 2 and 4 by it.)*
 5. **`EINTR`** — the handshake continues in the background. Do **not** re-call
    `connect`; go to step 3. A second `connect` on a socket already connecting
    returns `EALREADY`, and a loop that retries on `EINTR` by re-calling

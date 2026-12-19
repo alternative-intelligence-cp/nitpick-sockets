@@ -10,7 +10,7 @@
 // DEPENDS ON THE ANSWER: SK-035 -- with probe 09's refusal, accept-then-spawn is the only server
 // model the language permits (`CONCURRENCY_MODEL.md` §3). Refused, it would leave only "one
 // connection at a time, inline", and the server story would be re-planned from scratch.
-// EXPECTED: exit 0 at -O0 and through `opt -O2`. Codes 10 ... 19 are the assertions: the byte the
+// EXPECTED: exit 0 at -O0 and through `opt -O2`. Codes 10 ... 18 are the assertions: the byte the
 // task sent arrives at the other end, and after the join the moved descriptor is closed -- its
 // `fcntl(F_GETFD)` answers the error a closed descriptor's does, measured against a witness.
 // Probe 10b is its pair: a BORROW across the spawn is refused.

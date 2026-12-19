@@ -10,7 +10,7 @@
 // reactor's `int32` -- `(o.value) =>! int32` at each call.
 // DEPENDS ON THE ANSWER: `CONCURRENCY_MODEL.md` §1 -- every wait in the library is one of these --
 // and `io_ready2` is what makes fan-in expressible without a `select` the language does not have.
-// EXPECTED: exit 0 at -O0 and through `opt -O2`. Codes 10 ... 29 are the assertions; the time
+// EXPECTED: exit 0 at -O0 and through `opt -O2`. Codes 10 ... 20 are the assertions; the time
 // bounds are wide (a ready wait under 900 ms of a 1 s deadline; an expired one no sooner than its
 // 20 ms), so the probe states a verdict, not a rate.
 mod:probe07_io_ready;

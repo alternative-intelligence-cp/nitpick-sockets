@@ -11,7 +11,7 @@
 // precisely so this works) and `ADDRESS_MODEL.md` §1's declarations. A `#size_of` is measured,
 // never summed (`PLAYBOOK.md` §2).
 // EXPECTED: exit 32 -- `#size_of<SocketAddr>()`, the probe's subject -- at -O0 and through
-// `opt -O2`. Codes 10 ... 29 are the assertions, the other sizes among them: `Ipv4Addr` 4,
+// `opt -O2`. Codes 10 ... 17 are the assertions, the other sizes among them: `Ipv4Addr` 4,
 // `Ipv6Addr` 20, `IpAddr` 24, `SocketAddrV4` 6, `SocketAddrV6` 28, `UnixAddr` 110.
 mod:probe12_pod_addr_array;
 

@@ -148,6 +148,7 @@ created with `SOCK_NONBLOCK | SOCK_CLOEXEC` in the creating call, read back non-
 ### SK-013 — every send carries `MSG_NOSIGNAL`, without exception
 > **SUPERSEDED IN PART by SK-101 (2026-10-29): its stated fact.** At compiler `2e1cb4a` the floor catches
 > `SIGPIPE` with a handler that returns (probe 04); the rule stands, with its reason restated there.
+
 **2026-09-03. The library's headline safety rule.**
 
 *The fact it rests on, measured rather than assumed:* **the Nitpick runtime
@@ -186,6 +187,7 @@ rule about every call site is a rule that will be broken by the twentieth one.
 ### SK-014 — connect's `EINPROGRESS` protocol, including the `SO_ERROR` read
 > **SUPERSEDED IN PART by SK-104 (2026-10-29): its mechanism.** At compiler `2e1cb4a` no program can name
 > `EINPROGRESS` or make an error of `SO_ERROR`'s number; a second `connect` after the wait answers the outcome (probe 08).
+
 **2026-09-03.** On a non-blocking socket, `connect` returning `EINPROGRESS`
 means the handshake is running; the socket becomes **writable** on both success
 and failure, so writability is not the answer. The library waits for
@@ -238,6 +240,16 @@ program that round-trips it through the kernel is a measurement.
 `getsockname` with a sentinel past each end (probe 02), `msghdr` 56, `iovec` 16, `cmsghdr` 16 and `ucred` 12 through
 `sendmsg` and `recvmsg` (probe 03), and the address types' own sizes (probe 12) — every one as the specifications
 state it.)*
+
+*(2026-12-18, cycle 0.0.1: the note above is corrected in part — probe 02 asserts `sockaddr_storage`'s 128 by
+`#size_of` alone, and `sockaddr_un`'s 110 the same way, since its round trip is the 8 bytes of an autobound abstract
+name, with the sentinel checked from byte 8; and probe 03 sends no control payload, so it asserts `cmsghdr`'s 16 and
+`ucred`'s 12 the same way. Measured at compiler `2e1cb4a`, probe 16 round-trips `sockaddr_storage`, `cmsghdr` and
+`ucred`: a `sockaddr_storage` bound with length 128, which the
+kernel takes where it refuses 129, and read back by `getsockname` with the sentinel at 128 untouched; a `cmsghdr`
+carrying a `ucred`, `cmsg_len` 28 in a control buffer of 32, sent and received over a `socketpair` with the sentinel
+at 32 untouched; and `SO_PEERCRED`, given room for 16, writing 12. No probe yet round-trips `sockaddr_un` at its 110.
+Every size is as the specifications state it.)*
 
 ### SK-017 — byte-order conversion lives in one module
 **2026-09-03.** `src/addr/order.npk`, four functions, and every port, every
@@ -595,6 +607,14 @@ payload enum is an `int32` tag and then its widest payload (probe 12). And three
 the prelude declares, such as `O_CLOEXEC`, is `NITPICK-RESOLVE-001` when declared again.
 
 *(Re-measured at `2e1cb4a`, 2026-10-23, in the adoption: the same.)*
+
+*(2026-12-18, cycle 0.0.1: the measurement above is corrected in part — `sockaddr_in` and `sockaddr_in6` round-trip
+at their full lengths, the sentinel past each untouched (probe 02), and `msghdr` and `iovec` through `sendmsg` and
+`recvmsg` (probe 03); but probe 02 sizes `sockaddr_storage`'s 128 by `#size_of` alone, and `sockaddr_un`'s 110 the
+same way, since its round trip is the 8 bytes of an autobound abstract name, with the sentinel checked from byte 8;
+and probe 03 sends no control payload, so it sizes `cmsghdr`'s 16 and `ucred`'s 12 by `#size_of` alone. Probe 16,
+cycle 0.0.1's, round-trips `sockaddr_storage`, `cmsghdr` and `ucred` through the kernel at compiler `2e1cb4a`; no
+probe yet round-trips `sockaddr_un` at its 110 (`SK-016`'s second dated note).)*
 
 *So:* `ADDRESS_MODEL.md` §1 states each address type's measured size and derives `Copy` on each; probe 02 and probe
 12, not probe 03, are the programs that assert them (its first sentence said probe 03); the library's `Ucred` names

@@ -10,9 +10,9 @@
 // gives a syscall), never the floor's `write` (SK-013's corollary, `SAFETY.md` S-2); a would-block
 // waits on `io_ready` with what remains of the deadline, the descriptor converted `fd` -> `int32`
 // at the reactor.
-// DEPENDS ON THE ANSWER: SK-027 (`STREAM_MODEL.md` T-6), the library's interoperability property;
+// DEPENDS ON THE ANSWER: SK-027 (`STREAM_MODEL.md` T-3), the library's interoperability property;
 // `TYPE-014` holds an impl to its trait's spelling (probe 06b refuses the dropped `fixed`).
-// EXPECTED: exit 0 at -O0 and through `opt -O2`. Codes 10 ... 29 are the assertions.
+// EXPECTED: exit 0 at -O0 and through `opt -O2`. Codes 10 ... 21 are the assertions.
 mod:probe06_reader_writer;
 
 fixed int64:SYS_SENDTO = 44i64;

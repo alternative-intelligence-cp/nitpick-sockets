@@ -38,7 +38,7 @@ pub struct:UnixAddr = {     // 110 bytes
 };
 ```
 
-Each size is `#size_of`, **measured by probe 12** at compiler `c9baa9e`, never summed from field widths
+Each size is `#size_of`, **measured by probe 12** at compiler `2e1cb4a`, never summed from field widths
 (`SK-102`). Each type derives `Copy`, so a container bounded `T: Copy` holds it and a generic read copies it
 (probe 12 reads one through `func:same<T: Copy>`).
 
@@ -109,6 +109,12 @@ reading `family` at offset 0 first.
 structure, hands it to the kernel, reads it back, and checks a sentinel written
 one byte past the end is untouched. A comment stating a size is a comment; a
 program that round-trips it is a measurement.
+
+*(2026-12-18, cycle 0.0.1: measured at compiler `2e1cb4a` as A-4 asks — `sockaddr_in` and `sockaddr_in6` by probe
+02, and `sockaddr_storage` by probe 16, bound with length 128, which the kernel takes where it refuses 129, and read
+back with the sentinel at 128 untouched. `sockaddr_un` is not yet: probe 02 round-trips the 8 bytes of an autobound
+abstract name, with the sentinel checked from byte 8, and asserts its 110 by `#size_of` alone (`SK-016`'s second
+dated note).)*
 
 ---
 
@@ -275,6 +281,23 @@ initialiser, a local of sixteen (an IPv6 result's size) or a struct's field of 1
 read before it is written: each read is `NITPICK-ASSIGN-001` (`tests/probe/refused/probe15_unassigned_read.npk`).
 So no parser's result can carry a byte its path never wrote, and the research gate's D3, a result's bytes on the
 IPv4-in-IPv6 path (`meta/research/security-defects.md`), is closed by the language.)*
+
+*(2026-12-18, cycle 0.0.1: withdrawn in part — the language closes D3 for a direct read, not for every path. A `$$m`
+handoff assigns a binding declared without an initialiser and does not bind the callee to write it, and a local whose
+type does not drop is never zeroed, so a callee that writes part of a `uint8[16]` leaves the previous frame's bytes in
+the rest (the compiler's DEF-345, open HIGH, 85/85 at both legs; the workbench `PLAYBOOK.md` §2). At compiler
+`2e1cb4a` the handoff compiles, the part-write compiles, and element 0 reads back as the callee wrote it
+(`probe15b_unassigned_handoff.npk`, which reads nothing else). So D3 was closed for a direct read (probe 15,
+`NITPICK-ASSIGN-001`) and open for the `$$m` face (probe 15b, DEF-345) at `2e1cb4a`, until a re-pin carried DEF-345's
+fix, the author's ruling (b) of 2026-10-29. At `84f79d41`, which carries it (landing 177b, D-366), the handoff is
+refused, `NITPICK-ASSIGN-001` at 24:20 of probe 15b, which has moved to `tests/probe/refused/`: D3 is closed for the
+`$$m` face too, and still not for every road to it. At
+compiler `2e1cb4a` the analysis doesn't follow a `give` from an inner `if` or loop, or a write in an operand that may
+not run (the compiler's DEF-526 and DEF-527, pre-existing: `int64:x;` read after such a `give` compiles, where
+`int64:x; pass x;` is `NITPICK-ASSIGN-001`). The workbench `PLAYBOOK.md` §2 :351's rules 81, 82, 94 and 96 keep
+library code off these roads and the others they name: the pin carries DEF-526/527 (177d2b); rules 81 and 82 still apply until DEF-581's read (rulings l.58311), and the
+libraries' live rules at `84f79d41` keep rules 81, 82, 94 and 96 live. The house rule, never to hand
+an unassigned binding on as `$$m`, and its grep stay a belt after any fix, never the guarantee.)*
 
 ---
 

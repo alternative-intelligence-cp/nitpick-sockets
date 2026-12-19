@@ -14,7 +14,7 @@ are never rows here; they are read in the compiler's tree at the pinned commit. 
 | LLVM's release asset by content — its sha256 and size | not pinned: CI fetches the asset by its version and asserts each tool's `--version` (SK-109) | not yet — cycle 0.0.2, which pins it: the asset's sha256 and size from a research digest its dispatch carries, which CI then checks every download against before unpacking it | github.com/llvm/llvm-project/releases | SK-109 |
 | Python — the harness's interpreter | none chosen yet; the runner's version is printed by CI's first step | not yet — cycle 0.0.2, which writes the harness, names the version it needs | python.org | `SK-004` |
 | The x86-64 socket syscall numbers (`SOCKET_MODEL.md` §1) | the fifteen in its table, "measured on the target platform on 2026-09-03", no kernel release named | not yet — cycle 0.2.0, which writes `src/sys/`, against the kernel's table at a named release; cycle 0.0.0's probes ran on them | the kernel's `arch/x86/entry/syscalls/syscall_64.tbl` | `SK-016`, `SK-007` |
-| The kernel's structure layouts (`ADDRESS_MODEL.md` §2, `ANCILLARY_MODEL.md` §1) | `sockaddr_in` 16, `sockaddr_in6` 28, `sockaddr_un` 110, `msghdr` 56, `iovec` 16, `cmsghdr` 16, `ucred` 12 | by cycle 0.0.0's probes 02 and 03, which assert each by running | the kernel's uapi headers; the probes | `SK-016`, SK-102 |
+| The kernel's structure layouts (`ADDRESS_MODEL.md` §2, `ANCILLARY_MODEL.md` §1) | `sockaddr_in` 16, `sockaddr_in6` 28, `sockaddr_un` 110, `sockaddr_storage` 128, `msghdr` 56, `iovec` 16, `cmsghdr` 16, `ucred` 12 | by cycle 0.0.0's probes 02 and 03, which assert each by running, and cycle 0.0.1's probe 16, which round-trips `sockaddr_storage`, `cmsghdr` and `ucred` through the kernel as A-4 asks; `sockaddr_un`'s 110 is asserted by `#size_of` alone, its round trip handed to cycle 0.1.2 | the kernel's uapi headers; the probes | `SK-016`, SK-102 |
 | The kernel feature floor (`COMPAT.md` W-3) | `accept4` 2.6.28, `SOCK_NONBLOCK`/`SOCK_CLOEXEC` 2.6.27, `MSG_CMSG_CLOEXEC` 2.6.23, `SO_REUSEPORT` 3.9; the floor Linux 3.9 | not yet — cycle 0.2.0, before it starts | man-pages at a named release | `SK-003`, `SK-007` |
 | `net.core.somaxconn`'s default (`SOCKET_MODEL.md` K-16) | 4096 "since Linux 5.4" | not yet — cycle 0.2.3, which writes `listen` and its note | the kernel's documentation at a named release | none; K-16 states it |
 | `SCM_MAX_FD` (`ANCILLARY_MODEL.md` N-5) | 253 | not yet — cycle 0.5, which writes the descriptor-passing path | the kernel's source at a named release | none; N-5 states it |
@@ -62,7 +62,9 @@ workbench plan skill's note of 2026-10-16). What each digest found, and where ea
   octet's leading zero read as octal (CVE-2021-29921, -29922 and -29923) is held by `ADDRESS_MODEL.md` A-19 and
   `SK-036`'s dated note; `::` and group counting by A-20 and A-22, with `TESTING.md` V-9's fixed cases; an overlong
   `sun_path` by A-13. Initialisation on the IPv4-in-IPv6 path asked the language, and probe 15 answers its direct read:
-  refused, `NITPICK-ASSIGN-001` (A-22's dated note). The `cmsghdr` walk's arithmetic, its final empty header and its
+  refused, `NITPICK-ASSIGN-001` (A-22's dated note), which closes D3 for that read, not for every road to it (A-22's
+  second dated note names the roads); its `$$m` face, open at `2e1cb4a`, is closed at `84f79d41`, which carries the
+  compiler's DEF-345 fix (probe 15b, the same note). The `cmsghdr` walk's arithmetic, its final empty header and its
   tail padding, which no rule held, are `ANCILLARY_MODEL.md` N-19, with V-12's fixed cases, and the `uint64`
   subtraction N-19 relies on traps as `IntOverflow` (cycle 0.0.0's §1.4, the gate's P1'). The credential defects are
   held by N-13 … N-17.

@@ -2,7 +2,7 @@
 
 Small programs, one question each, asking the compiler whether a shape `meta/specs/` depends on is spellable and
 correct, and the kernel whether a layout or a behaviour is what the specifications say. Cycle 0.0.0 wrote and ran
-them at compiler `c9baa9e`; its file, `meta/roadmap/0.0/0.0.0.md` (from cycle 0.0's close,
+them at compiler `2e1cb4a`; its file, `meta/roadmap/0.0/0.0.0.md` (from cycle 0.0's close,
 `meta/roadmap/done/0.0/0.0.0.md`), records every verdict.
 
 **They stay, permanently.** A probe is a regression test for a fact this library is built on, so a compiler or
@@ -41,4 +41,13 @@ cycle adds, `DeadlineExceeded` 111 and `IoEof` 112 (SK-105).
 - **No byte is read before it is written** (probe 15): an element of an array declared without an initialiser is
   `NITPICK-ASSIGN-001` where it is read, once for each of the probe's two reads, so its first two lines state the
   code twice; a parser's result carries no byte its path never wrote (`meta/specs/ADDRESS_MODEL.md` A-22's dated
-  note).
+  note). *(2026-12-18, cycle 0.0.1: withdrawn in part. A direct read is refused, but an array declared without an
+  initialiser may be handed on as `$$m` to a callee that leaves part of it unwritten, holding the previous frame's
+  bytes (the compiler's DEF-345). Probe 15b pinned that handoff at `2e1cb4a` and reads only the element its callee wrote: the
+  research gate's D3 is closed for a direct read, not for every road to it, and was open for the `$$m` face until a
+  re-pin carried DEF-345's fix. `84f79d41` carries it, and probe 15b is in `refused/`, `NITPICK-ASSIGN-001` at 24:20,
+  as A-22's second dated note says, which names the roads.)*
+- **`sockaddr_storage`, `cmsghdr` and `ucred` round-trip through the kernel** (probe 16, cycle 0.0.1's): a 128-byte
+  `sockaddr_storage` bound and read back, a `cmsghdr` carrying a `ucred` sent and received, and `SO_PEERCRED`'s 12
+  bytes, each with a sentinel past its end untouched, so every size A-4 names is measured as it asks but
+  `sockaddr_un`'s 110, which probe 02 asserts by `#size_of` alone (`SK-016`'s second dated note).
