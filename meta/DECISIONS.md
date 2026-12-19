@@ -799,3 +799,33 @@ currency row for cycle 0.0.2.
 
 *Reversal:* to cache, or to use any action, name it by full commit sha with its release beside it, as a currency row
 checked at the action's own repository on a named date, and restore the cached steps `nitpick-regex`'s workflow has.
+
+### SK-110 — one currency table; the library is security-sensitive, and its three research items gate cycle 0.0's work
+**2026-12-18, cycle 0.0.1 step 5.**
+
+*What was read* — the workbench plan skill: every outside fact a plan rests on is a row of `meta/research/CURRENCY.md`,
+"a cycle whose currency rows are unchecked is not ready to start", and a security-sensitive library owes three
+research items before its cycle map — known defects in the prior art and the reference implementations, the standards
+bodies' current guidance, and the current test vectors — re-run at hardening. Until cycle 0.0.0's research gate,
+this repository had no `CURRENCY.md` and no digest, and no specification or decision said whether the library is
+security-sensitive; cycle 0.0.0's plan applied the rule at its gate item 7, by the libraries' reviewer's ruling (the
+early ecosystem audit's E2-13; the planning guide's G14 and its open point 11).
+
+*So:* `meta/research/CURRENCY.md` holds one row per outside fact the specifications state, and each row not yet
+checked names the cycle that checks it. **`nsockets` is security-sensitive**: it parses addresses from text, walks
+control messages another process sent, passes descriptors between processes and reads a peer's credentials, and
+`SK-036` already treats its parser's refusals as a security claim. So the three research items are owed, and, by the
+libraries' reviewer's ruling of 2026-10-15, **they gated cycle 0.0's first work dispatch**, cycle 0.0.0's, which
+filed their digests on 2026-10-29 before any probe ran, so that a finding which asked the language a question became
+a cycle-0.0 probe before it was anything else; every other finding is held where its subject is decided, and
+`CURRENCY.md` says where. Each is a `security` digest, stale ninety days after its date, so a later cycle reads the
+three dates before it starts.
+
+*Alternatives declined:* **count the library routine** — its input is what a peer sends, and the research would be
+skipped where it matters most; **gate cycle 0.1, through cycle 0.0.5's close** — a finding that arrives after cycle
+0.0 is archived has no cycle 0.0 to become a probe in; **a table per subject** — the workbench's checks and its
+research skill read one.
+
+*Reversal:* to count the library routine, strike `CURRENCY.md`'s research section and its three research rows, and
+re-run none of the three at hardening; the digests stay filed, as what was read on their date. The gate itself has
+run, so no reversal moves it.
