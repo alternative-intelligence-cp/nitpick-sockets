@@ -765,3 +765,37 @@ links nor runs a program; **one probe entry** — one entry judges every file it
 0.0.0's twenty probes are refusals.
 
 *Reversal:* none for the rows; a re-pin moves the LLVM row only if a landing moves the compiler's D-349.
+
+### SK-109 — CI runs no third-party action; it pins the compiler by commit, LLVM by version and the runner image by name
+**2026-12-18, cycle 0.0.1 step 4.**
+
+*What was read* — the early ecosystem audit's EK2, re-checked on 2026-10-15: the two libraries with a workflow,
+`nitpick-regex` and `nitpick-time`, run `actions/checkout@v4` and `actions/cache@v4`, floating tags; and, read on
+2026-10-21 at their `main`s on GitHub, `14817a1` and `1cc801f`, both fetch LLVM's release tarball by its version and
+assert only `llvm-config --version`. `nitpick-regex`'s workflow quotes GitHub's annotation on its first green run
+that both actions target a deprecated Node 20, and leaves their bump to a research request of the workbench's. And
+the planning guide's G2: LLVM from the release tarball, asserted; the compiler checkout asserted at the pin and
+clean; the emission asserted against the pin's row; every hex value quoted; actions pinned.
+
+*So:* `.github/workflows/ci.yml` runs no action at all. Its two checkouts are `git` — this repository at the commit
+the run is for, and the compiler at `NITPICK_COMMIT` by full sha, each asserted; the compiler is built from its
+commit by the compiler's build road, `npkg build` (its `INSTALL.md` sections 3 and 6), and its `npkc.ll` asserted, digest
+and size, against the pin's row, which is that road's emission: a bare `npkc src/npkc.npk -o` emits another file, by
+design, and is not the row. LLVM is pinned by its version: the
+`llvmorg-20.1.8` release tarball, fetched by name, with `llc`, `opt` and `ld.lld` each asserted at 20.1.8 by
+`--version`; the tarball's own digest and size are not pinned at this step: cycle 0.0.2 pins them by content, and
+`CURRENCY.md` holds them as a row until then.
+The runner image is pinned by name, `ubuntu-24.04`: the first step prints its release and kernel, and binds a
+TCP socket to port 0 on `127.0.0.1` and on `::1`, which the `loopback` stage runs over; every tool a step calls but
+LLVM's and the compiler's own is the image's. Nothing is cached, so every run downloads and builds what it uses.
+`harness/run.py` is a stub until cycle 0.0.2, and says so.
+
+*Alternatives declined:* **`@v4`, as the two libraries' workflows** — EK2's finding, repeated; **each action pinned
+by a full commit sha** — the pin an action should have, but each sha is an outside fact, and this plan ran no
+research to check one; **a cache, through a pinned action** — it saves a download and a build per run, and the action
+it needs is the input this decision removes; **LLVM's tarball pinned now by its sha256 and size** — the content pin
+it should have, but its digest is an outside fact this plan neither downloaded nor researched, so it waits as a
+currency row for cycle 0.0.2.
+
+*Reversal:* to cache, or to use any action, name it by full commit sha with its release beside it, as a currency row
+checked at the action's own repository on a named date, and restore the cached steps `nitpick-regex`'s workflow has.
