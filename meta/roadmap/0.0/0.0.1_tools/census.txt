@@ -112,10 +112,10 @@ plant: census-in | the census file, a file beside it | in | meta/roadmap/0.0/0.0
 
 # THE HITS, by path and line
 hit: .github/workflows/ci.yml:11 | item7 | N | Nk
-hit: .github/workflows/ci.yml:57 | item7 | N | Nk
-hit: .github/workflows/ci.yml:64 | item7 | N | Nw: CI's loopback check reads a port back through Python's socket module (ci.yml:74); no structure of this library credited
-hit: .github/workflows/ci.yml:69 | item7 | N | Nk
-hit: .github/workflows/ci.yml:76 | item7 | N | Nt
+hit: .github/workflows/ci.yml:60 | item7 | N | Nk
+hit: .github/workflows/ci.yml:67 | item7 | N | Nw: CI's loopback check reads a port back through Python's socket module (ci.yml:74); no structure of this library credited
+hit: .github/workflows/ci.yml:72 | item7 | N | Nk
+hit: .github/workflows/ci.yml:79 | item7 | N | Nt
 hit: .gitignore:53 | item7 | N | Nk
 hit: .gitignore:56 | item7 | A | every structure size asserted by #size_of in running probes: E02sz (probe02:70-73), E03 (probe03:37-40)
 hit: .gitignore:58 | item7 | N | Nk
@@ -127,11 +127,11 @@ hit: CONTRIBUTING.md:50 | item7 | N | Nk
 hit: CONTRIBUTING.md:62 | item7 | N | Nn: ucred's field names refused as keywords
 hit: CONTRIBUTING.md:79 | item7 | N | Na: a test rule, bind to port 0 and read the port back
 hit: LICENSE:10 | d3 | N | Nw: "defined by Sections"
-hit: README.md:5 | item7 | N | Nk
-hit: README.md:63 | item7 | N | Nn: the addr module's subject
-hit: README.md:68 | item7 | N | Nn: the ancillary module's subject
-hit: README.md:83 | item7 | N | Nk
-hit: README.md:84 | item7 | N | Nn: the addr folder's subject
+hit: README.md:19 | item7 | N | Nk
+hit: README.md:77 | item7 | N | Nn: the addr module's subject
+hit: README.md:82 | item7 | N | Nn: the ancillary module's subject
+hit: README.md:97 | item7 | N | Nk
+hit: README.md:98 | item7 | N | Nn: the addr folder's subject
 hit: meta/DECISIONS.md:89 | item7 | N | Nn: BSD's sockaddr differs (sa_len)
 hit: meta/DECISIONS.md:135 | item7 | N | Nk
 hit: meta/DECISIONS.md:137 | item7 | N | Nk
