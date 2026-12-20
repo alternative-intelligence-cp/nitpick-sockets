@@ -360,7 +360,7 @@ states its own acceptance when it reaches the pin, and where the two differ, the
 - [x] CI: a workflow running no action — `harness/run.py`'s stub on push, LLVM 20.1.8 asserted, the compiler at the pinned commit and its emission asserted, the runner's loopback bound, every hex value quoted (@@PD-167@@) — green on the push
 - [x] `meta/research/CURRENCY.md`, its three research rows and every external fact the specifications state (@@PD-168@@)
 - [x] `CLAUDE.md` and `CONTRIBUTING.md` re-read against 0.0.0's verdicts and extended; `CLAUDE.md`'s empty heading filled
-- [x] 0.0.0's texts corrected where its review found them wrong, and probes 15b (the `$$m` face of D3) and 16 (A-4's three round trips) exit 0 at both legs
+- [x] 0.0.0's texts corrected where its review found them wrong; of probes 15b and 16, the second exits 0 at both legs and 15b, the tree's one `$$m`, is refused `NITPICK-ASSIGN-001` at 24:20 in `tests/probe/refused/`
 
 ### 0.0.2 — the harness, part 1
 - [ ] the research gate's LLVM digest filed before any block runs (`0.0.2.md` gate item 7, §13)
