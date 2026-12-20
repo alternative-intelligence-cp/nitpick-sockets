@@ -352,15 +352,15 @@ states its own acceptance when it reaches the pin, and where the two differ, the
 - [x] `tests/probe/README.md`; block 6's sweep read
 
 ### 0.0.1 — the skeleton
-- [ ] `BUILD.md` B-18 as a table of what each module may import (@@PD-164@@); the generic option form's file `src/option/sockopt.npk` (@@PD-165@@, EC7)
-- [ ] `src/lib.npk` exists and `pub use`s nothing yet (`use` is not transitive, so the surface is a deliberate list)
-- [ ] every `src/` subdirectory has a placeholder module that compiles, its header stating its row of the table
-- [ ] `nitpick.toml`'s `[toolchain]` at LLVM 20.1.8 with the `triple` and `datalayout` rows, and three `[[test]]` entries — `conformance`, `probe` and `probe-refused` (@@PD-166@@)
-- [ ] a consumer program under `tests/conformance/` imports `src/lib.npk` by relative path and compiles, links, runs and exits 0
-- [ ] CI: a workflow running no action — `harness/run.py`'s stub on push, LLVM 20.1.8 asserted, the compiler at the pinned commit and its emission asserted, the runner's loopback bound, every hex value quoted (@@PD-167@@) — green on the push
-- [ ] `meta/research/CURRENCY.md`, its three research rows and every external fact the specifications state (@@PD-168@@)
-- [ ] `CLAUDE.md` and `CONTRIBUTING.md` re-read against 0.0.0's verdicts and extended; `CLAUDE.md`'s empty heading filled
-- [ ] 0.0.0's texts corrected where its review found them wrong, and probes 15b (the `$$m` face of D3) and 16 (A-4's three round trips) exit 0 at both legs
+- [x] `BUILD.md` B-18 as a table of what each module may import (@@PD-164@@); the generic option form's file `src/option/sockopt.npk` (@@PD-165@@, EC7)
+- [x] `src/lib.npk` exists and `pub use`s nothing yet (`use` is not transitive, so the surface is a deliberate list)
+- [x] every `src/` subdirectory has a placeholder module that compiles, its header stating its row of the table
+- [x] `nitpick.toml`'s `[toolchain]` at LLVM 20.1.8 with the `triple` and `datalayout` rows, and three `[[test]]` entries — `conformance`, `probe` and `probe-refused` (@@PD-166@@)
+- [x] a consumer program under `tests/conformance/` imports `src/lib.npk` by relative path and compiles, links, runs and exits 0
+- [x] CI: a workflow running no action — `harness/run.py`'s stub on push, LLVM 20.1.8 asserted, the compiler at the pinned commit and its emission asserted, the runner's loopback bound, every hex value quoted (@@PD-167@@) — green on the push
+- [x] `meta/research/CURRENCY.md`, its three research rows and every external fact the specifications state (@@PD-168@@)
+- [x] `CLAUDE.md` and `CONTRIBUTING.md` re-read against 0.0.0's verdicts and extended; `CLAUDE.md`'s empty heading filled
+- [x] 0.0.0's texts corrected where its review found them wrong, and probes 15b (the `$$m` face of D3) and 16 (A-4's three round trips) exit 0 at both legs
 
 ### 0.0.2 — the harness, part 1
 - [ ] the research gate's LLVM digest filed before any block runs (`0.0.2.md` gate item 7, §13)
