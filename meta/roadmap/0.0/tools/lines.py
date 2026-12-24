@@ -68,7 +68,7 @@ sys.path.insert(0, HERE)
 from apply import numbers  # noqa: E402 -- the one reading of decisions.txt
 from sweep import strip  # noqa: E402 -- the one transform of a line, the sweep's
 
-PIN = "934cb5c2"
+PIN = "f3143f65"
 # The step after which each subcycle's sweep block runs: its last patch, but 0.0.5's, whose step2.patch is the close's.
 SWEEP_AT = {"0.0.0": 5, "0.0.1": 6, "0.0.2": 3, "0.0.3": 2, "0.0.4": 3, "0.0.5": 1}
 SKIP_NAMES = ("twins.tsv", "twins_classes.txt")

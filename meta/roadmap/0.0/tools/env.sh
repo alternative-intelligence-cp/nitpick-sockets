@@ -8,7 +8,7 @@
 # workbench, `../BOARD.md` and `../WORKSTREAMS.md` -- so a block run in a relocated copy finds another workbench or
 # none (and, without those two files, two `broken-link` findings in every `refs`), and the blocks are run in the
 # checkout the dispatch names. `$NPK_TREE` is read with `git show` and `git rev-parse`
-# alone. The toolchain is the pin's (`934cb5c2`; `84f79d41` for the old-pin leg), LLVM 20.1.8, the machine's own: `llc`, `opt`, `ld.lld` are
+# alone. The toolchain is the pin's (`f3143f65`; `934cb5c2` for the old-pin leg), LLVM 20.1.8, the machine's own: `llc`, `opt`, `ld.lld` are
 # found on PATH, and every step 0 block prints what each reports -- anything but 20.1.8 is a stop. `$NPKC` and
 # `$NPKRT` come from the dispatch's TOOLCHAIN line when it sets them, and from the workbench's copy of the pin when it
 # does not. TMPDIR is this cycle's scratch, `$A/tmp`; every `rm` names its target through `${VAR:?}`; nothing printed
@@ -23,10 +23,11 @@ NPK_TREE="${NPK_TREE:-$(realpath "$WB/../nitpick")}"
 # with a message, because `git show` of a missing object prints nothing and exits 0 inside a command
 # substitution, which makes every fact of a block empty and every block "pass" (measured 2026-12-17).
 # 2026-12-21 (the re-pin to 934cb5c2): the pin is 934cb5c2 and the old-pin leg 84f79d41, as PIN and OLD_PIN below.
-OLD_PIN=84f79d41
-OLD_PIN_FULL=84f79d41956c7264b1c4d2f0c6a1a1941cf67d35
-PIN=934cb5c2
-PIN_FULL=934cb5c2bbb03c7e7d8886961cd4c083a0105cd1
+# 2026-12-24 (the re-pin to f3143f65): the pin is f3143f65 and the old-pin leg 934cb5c2, as PIN and OLD_PIN below; the line above is the re-pin before.
+OLD_PIN=934cb5c2
+OLD_PIN_FULL=934cb5c2bbb03c7e7d8886961cd4c083a0105cd1
+PIN=f3143f65
+PIN_FULL=f3143f6549a9680c60dab31c4f8e60c7b2386e7b
 if [ "${NPK_PIN_LEG:-}" = old ]; then PIN=$OLD_PIN; PIN_FULL=$OLD_PIN_FULL; fi
 if ! git --no-optional-locks -C "$NPK_TREE" cat-file -e "$PIN_FULL^{commit}" 2>/dev/null; then
   echo "STOP: the compiler tree has no commit $PIN ($PIN_FULL): NPK_TREE names a tree that lacks the pin this block reads" >&2

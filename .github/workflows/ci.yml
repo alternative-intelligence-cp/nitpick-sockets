@@ -38,19 +38,22 @@ permissions:
   contents: read
 
 env:
-  # The workbench's pinned compiler, by FULL sha (`934cb5c2` in the roadmap).
-  NITPICK_COMMIT: "934cb5c2bbb03c7e7d8886961cd4c083a0105cd1"
+  # The workbench's pinned compiler, by FULL sha (`f3143f65` in the roadmap).
+  NITPICK_COMMIT: "f3143f6549a9680c60dab31c4f8e60c7b2386e7b"
   NITPICK_REPO: "https://github.com/alternative-intelligence-cp/nitpick"
   # THE EMISSION AT THAT COMMIT, as the compiler's own BUILD ROAD recorded it -- the
-  # workbench's PIN.md `npkc.ll` row for `934cb5c2`, which is `npkg build`'s `build/npkc.ll`
+  # workbench's PIN.md `npkc.ll` row for `f3143f65`, which is `npkg build`'s `build/npkc.ll`
   # (snapshot -> builder -> build/npkc.ll). A bare `npkc src/npkc.npk -o` emits another
   # file, by design, and is NOT this row. The emission step below ASSERTS it: the compiler's
   # D-265 says the emission, not the binary, is the cross-machine claim. Moved with every pin.
   # *(2026-12-19, the re-pin to `934cb5c2`, by the manager's ruling on run 3: `step4.patch` wrote this file at
   # `84f79d41`; the pinned sha and the `npkc.ll` row move to `934cb5c2`'s, `PIN.md`'s BUILD-road row, copied by
   # script. LLVM 20.1.8 holds: it is the compiler's `[toolchain] llvm` at `934cb5c2`.)*
-  NPKC_LL_SHA256: "cf5b4dc79c0c92181d7f377b47ce524f6e86032041a89430ecd1dfd844562686"
-  NPKC_LL_BYTES: "40594888"
+  # *(2026-12-24, the re-pin to `f3143f65`: the pinned sha and the `npkc.ll` row move to `f3143f65`'s, the BUILD-road
+  # row of the staged toolchain's `LADDER.txt` (equal to `PIN.md`'s), copied by script; the note above is the re-pin
+  # before. LLVM 20.1.8 holds: it is the compiler's `[toolchain] llvm` at `f3143f65`.)*
+  NPKC_LL_SHA256: "65d94846d854989d0db91d3b7d2a0ec87a54f3882c8211a6808c61288b6cac19"
+  NPKC_LL_BYTES: "41762751"
   # nitpick.toml's [toolchain] llvm: an exact patch release. Upstream publishes
   # `LLVM-20.1.8-Linux-X64.tar.xz` at its `llvmorg-20.1.8` release.
   LLVM_VERSION: "20.1.8"
